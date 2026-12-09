@@ -62,9 +62,14 @@ def load():
             continue
         ink = binarise(img)
         shapes = {t["id"]: enclosing_box(ink, t["box"]) for t in texts}
+        # ink is kept bit-packed (8x less memory: ~1 GB unpacked for 1,000 diagrams) and unpacked on use
         rows.append({"id": r["image_id"], "texts": texts, "shapes": shapes, "gold": gold_ids(texts, ann),
-                     "size": img.size, "ink": ink})
+                     "size": img.size, "ink": np.packbits(ink, axis=1), "ink_w": ink.shape[1]})
     return rows
+
+
+def ink_of(r) -> np.ndarray:
+    return np.unpackbits(r["ink"], axis=1, count=r["ink_w"]).astype(bool)
 
 
 def pairs_xy(rows):
@@ -72,11 +77,12 @@ def pairs_xy(rows):
     for r in rows:
         heights = sorted(t["box"][3] - t["box"][1] for t in r["texts"])
         med_h = heights[len(heights) // 2]
+        ink = ink_of(r)
         for a, b in candidate_pairs(r["texts"], r["shapes"], med_h):
             ga, gb = r["gold"][a["id"]], r["gold"][b["id"]]
             if ga is None or gb is None:
                 continue
-            X.append(pair_features(a, b, r["shapes"], max(1.0, med_h), r["size"], r["ink"]))
+            X.append(pair_features(a, b, r["shapes"], max(1.0, med_h), r["size"], ink))
             y.append(int(ga == gb))
     return np.array(X, dtype=float), np.array(y)
 
@@ -85,7 +91,7 @@ def label_scores(rows, model):
     """Exact label recovery: a gold label counts if some predicted part has exactly its OCR lines."""
     found = total = 0
     for r in rows:
-        parts, _ = group_parts(r["texts"], r["ink"], r["size"], model=model)
+        parts, _ = group_parts(r["texts"], ink_of(r), r["size"], model=model)
         pred = {frozenset(p["text_ids"]) for p in parts}
         by_gold: dict[str, set] = {}
         for tid, g in r["gold"].items():

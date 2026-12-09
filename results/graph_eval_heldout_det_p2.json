@@ -1,0 +1,37 @@
+{
+ "set": "heldout",
+ "n_diagrams": 150,
+ "arrows": "det",
+ "parts": "gold",
+ "weights": "arrow_detector.pt",
+ "score": 0.7,
+ "score_head": null,
+ "linkers": {
+  "v1": {
+   "precision": 0.675,
+   "recall": 0.793,
+   "f1": 0.729,
+   "tp": 199,
+   "pred": 295,
+   "gold": 251,
+   "f1_ci95": [
+    0.618,
+    0.821
+   ],
+   "per_arrow": {}
+  },
+  "v2": {
+   "precision": 0.693,
+   "recall": 0.781,
+   "f1": 0.734,
+   "tp": 196,
+   "pred": 283,
+   "gold": 251,
+   "f1_ci95": [
+    0.627,
+    0.823
+   ],
+   "per_arrow": {}
+  }
+ }
+}

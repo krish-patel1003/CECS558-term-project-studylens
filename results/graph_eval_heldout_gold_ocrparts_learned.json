@@ -1,0 +1,122 @@
+{
+ "set": "heldout",
+ "n_diagrams": 150,
+ "arrows": "gold",
+ "parts": "ocr",
+ "weights": null,
+ "score": null,
+ "score_head": null,
+ "systems": {
+  "grouping": "learned",
+  "exact": {
+   "gold_edges_with_both_labels_found": 0.534,
+   "p2: shapes + v1": {
+    "precision": 0.371,
+    "recall": 0.351,
+    "f1": 0.361,
+    "tp": 88,
+    "pred": 237,
+    "gold": 251,
+    "f1_ci95": [
+     0.231,
+     0.489
+    ]
+   },
+   "shapes + v2": {
+    "precision": 0.39,
+    "recall": 0.331,
+    "f1": 0.358,
+    "tp": 83,
+    "pred": 213,
+    "gold": 251,
+    "f1_ci95": [
+     0.217,
+     0.49
+    ]
+   },
+   "pictures + v1": {
+    "precision": 0.355,
+    "recall": 0.386,
+    "f1": 0.37,
+    "tp": 97,
+    "pred": 273,
+    "gold": 251,
+    "f1_ci95": [
+     0.248,
+     0.494
+    ]
+   },
+   "p3: pictures + v2": {
+    "precision": 0.369,
+    "recall": 0.382,
+    "f1": 0.376,
+    "tp": 96,
+    "pred": 260,
+    "gold": 251,
+    "f1_ci95": [
+     0.254,
+     0.499
+    ]
+   },
+   "p3_minus_p2_f1_ci95": [
+    -0.02,
+    0.057
+   ]
+  },
+  "lenient": {
+   "gold_edges_with_both_labels_found": 0.554,
+   "p2: shapes + v1": {
+    "precision": 0.371,
+    "recall": 0.351,
+    "f1": 0.361,
+    "tp": 88,
+    "pred": 237,
+    "gold": 251,
+    "f1_ci95": [
+     0.231,
+     0.489
+    ]
+   },
+   "shapes + v2": {
+    "precision": 0.39,
+    "recall": 0.331,
+    "f1": 0.358,
+    "tp": 83,
+    "pred": 213,
+    "gold": 251,
+    "f1_ci95": [
+     0.217,
+     0.49
+    ]
+   },
+   "pictures + v1": {
+    "precision": 0.355,
+    "recall": 0.386,
+    "f1": 0.37,
+    "tp": 97,
+    "pred": 273,
+    "gold": 251,
+    "f1_ci95": [
+     0.248,
+     0.494
+    ]
+   },
+   "p3: pictures + v2": {
+    "precision": 0.369,
+    "recall": 0.382,
+    "f1": 0.376,
+    "tp": 96,
+    "pred": 260,
+    "gold": 251,
+    "f1_ci95": [
+     0.254,
+     0.499
+    ]
+   },
+   "p3_minus_p2_f1_ci95": [
+    -0.02,
+    0.057
+   ]
+  }
+ }
+}

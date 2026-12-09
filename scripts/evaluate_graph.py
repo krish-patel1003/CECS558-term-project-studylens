@@ -201,8 +201,10 @@ def run_ocr(set_name, ids, arrows_src, score, weights="", score_head=None) -> di
     grouping = load_grouping_model()
     det = arrows_mod.ArrowDetector(weights or arrows_mod.DEFAULT_WEIGHTS, score=score, score_head=score_head) \
         if arrows_src == "det" else None
-    per = {name: [] for name, _, _ in OCR_SYSTEMS}
-    found = [0, 0]  # gold edges with both labels among our parts, all gold edges
+    # Two label matches: "exact" (normalised text, as in Phase 2) and "lenient" (spaces also ignored, so an OCR
+    # reading such as "310 days" for "3-10 days" is not counted as a missing part). Same rule for every system.
+    per = {(name, m): [] for name, _, _ in OCR_SYSTEMS for m in ("exact", "lenient")}
+    found = {"exact": [0, 0], "lenient": [0, 0]}  # gold edges with both labels among our parts, all gold edges
     t0 = time.time()
     for k, iid in enumerate(ids):
         ann = annotation(iid)
@@ -212,32 +214,37 @@ def run_ocr(set_name, ids, arrows_src, score, weights="", score_head=None) -> di
         lines = ocr_lines(set_name, iid, img, cache, client)
         for pictures in (False, True):
             nodes = our_parts(lines, img, A, H, pictures, grouping)
-            lab = {n.id: norm(n.label) for n in nodes}
-            if not pictures:
-                labels = set(lab.values())
-                found[0] += sum(s in labels and t in labels for s, t in gold)
-                found[1] += len(gold)
-            for name, pic, linker in OCR_SYSTEMS:
-                if pic == pictures:
-                    pred = {(lab[s], lab[t]) for s, t in LINKERS[linker](A, H, nodes, img.size)}
-                    per[name].append((len(pred & gold), len(pred), len(gold)))
+            for m, key in (("exact", lambda x: x), ("lenient", lambda x: x.replace(" ", ""))):
+                lab = {n.id: key(norm(n.label)) for n in nodes}
+                g = {(key(a), key(b)) for a, b in gold}
+                if not pictures:
+                    labels = set(lab.values())
+                    found[m][0] += sum(a in labels and b in labels for a, b in g)
+                    found[m][1] += len(g)
+                for name, pic, linker in OCR_SYSTEMS:
+                    if pic == pictures:
+                        pred = {(lab[a], lab[b]) for a, b in LINKERS[linker](A, H, nodes, img.size)}
+                        per[(name, m)].append((len(pred & g), len(pred), len(g)))
         if k % 25 == 0:
             print(f"[{k + 1}/{len(ids)}] {time.time() - t0:.0f}s", flush=True)
-    res = {"grouping": "learned" if grouping else "hand rule",
-           "gold_edges_with_both_labels_found": round(found[0] / max(1, found[1]), 3)}
-    for name in per:
-        tp, np_, ng = (sum(x[i] for x in per[name]) for i in range(3))
-        res[name] = {**prf(tp, np_, ng), "f1_ci95": bootstrap_f1(per[name])}
-    # paired bootstrap: Phase 3 minus Phase 2 F1, resampling diagrams
-    a, b = per[OCR_SYSTEMS[0][0]], per[OCR_SYSTEMS[-1][0]]
-    rng, diffs = random.Random(1), []
-    for _ in range(1000):
-        idx = [rng.randrange(len(a)) for _ in a]
-        fa = prf(*(sum(a[i][j] for i in idx) for j in range(3)))["f1"]
-        fb = prf(*(sum(b[i][j] for i in idx) for j in range(3)))["f1"]
-        diffs.append(fb - fa)
-    diffs.sort()
-    res["p3_minus_p2_f1_ci95"] = [round(diffs[25], 3), round(diffs[974], 3)]
+    res = {"grouping": "learned" if grouping else "hand rule"}
+    for m in ("exact", "lenient"):
+        r = {"gold_edges_with_both_labels_found": round(found[m][0] / max(1, found[m][1]), 3)}
+        for name, _, _ in OCR_SYSTEMS:
+            v = per[(name, m)]
+            tp, np_, ng = (sum(x[i] for x in v) for i in range(3))
+            r[name] = {**prf(tp, np_, ng), "f1_ci95": bootstrap_f1(v)}
+        # paired bootstrap: Phase 3 minus Phase 2 F1, resampling diagrams
+        a, b = per[(OCR_SYSTEMS[0][0], m)], per[(OCR_SYSTEMS[-1][0], m)]
+        rng, diffs = random.Random(1), []
+        for _ in range(1000):
+            idx = [rng.randrange(len(a)) for _ in a]
+            fa = prf(*(sum(a[i][j] for i in idx) for j in range(3)))["f1"]
+            fb = prf(*(sum(b[i][j] for i in idx) for j in range(3)))["f1"]
+            diffs.append(fb - fa)
+        diffs.sort()
+        r["p3_minus_p2_f1_ci95"] = [round(diffs[25], 3), round(diffs[974], 3)]
+        res[m] = r
     return res
 
 

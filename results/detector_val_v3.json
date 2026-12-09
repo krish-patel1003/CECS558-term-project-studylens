@@ -1,0 +1,41 @@
+{
+ "n_diagrams": 150,
+ "score_threshold": 0.6,
+ "detection_iou50": {
+  "arrow": {
+   "precision": 0.82,
+   "recall": 0.921,
+   "f1": 0.868,
+   "tp": 879,
+   "pred": 1072,
+   "gold": 954
+  },
+  "arrowhead": {
+   "precision": 0.837,
+   "recall": 0.852,
+   "f1": 0.845,
+   "tp": 427,
+   "pred": 510,
+   "gold": 501
+  }
+ },
+ "arrow_f1_on_gold_parts": {
+  "detector": {
+   "precision": 0.678,
+   "recall": 0.797,
+   "f1": 0.733,
+   "tp": 200,
+   "pred": 295,
+   "gold": 251
+  },
+  "gold_outlines": {
+   "precision": 0.749,
+   "recall": 0.869,
+   "f1": 0.804,
+   "tp": 218,
+   "pred": 291,
+   "gold": 251
+  }
+ },
+ "note": "arrow_f1_on_gold_parts: detected (or true) arrow outlines attached to the GOLD parts with studylens.arrows.link_arrows; gold_outlines is the ceiling of the linking rule."
+}

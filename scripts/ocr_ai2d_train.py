@@ -29,6 +29,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=1500)
     ap.add_argument("--seed", type=int, default=458)
+    ap.add_argument("--exclude-heldout", action="store_true",
+                    help="skip the arrow detector's 150 held-out train diagrams (scripts/evaluate_graph.py --set heldout), "
+                         "so the grouping model never sees the diagrams the extraction is evaluated on")
     args = ap.parse_args(argv)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     done = set()
@@ -36,6 +39,11 @@ def main(argv=None) -> int:
         done = {json.loads(l)["image_id"] for l in OUT.read_text().splitlines() if l.strip()}
     train = sorted(ai2d.load("train"), key=lambda d: d.image_id)
     random.Random(args.seed).shuffle(train)
+    if args.exclude_heldout:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from train_arrow_detector import split
+        held = set(split(150)[1])
+        train = [d for d in train if d.image_id not in held]
     todo = [d for d in train[: args.n] if d.image_id not in done]
     ocr = get_ocr()
     t0 = time.perf_counter()
