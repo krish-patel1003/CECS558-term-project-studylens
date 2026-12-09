@@ -362,8 +362,7 @@
       "Grasshopper"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -381,8 +380,7 @@
       "Frog"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -997,8 +995,7 @@
       "Zooplankton"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -1016,8 +1013,7 @@
       "Small fish"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -1592,8 +1588,7 @@
       "Condensation"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -1611,8 +1606,7 @@
       "Precipitation"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -2140,8 +2134,7 @@
       "Caterpillar"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -2159,8 +2152,7 @@
       "Pupa"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -2722,8 +2714,7 @@
       "Adult plant"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -2741,8 +2732,7 @@
       "Flower"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -3327,8 +3317,7 @@
       "R. ventricle"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -3346,8 +3335,7 @@
       "Lungs"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -3962,8 +3950,7 @@
       "Esophagus"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -3981,8 +3968,7 @@
       "Stomach"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -4557,8 +4543,7 @@
       "S phase"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -4576,8 +4561,7 @@
       "G2 phase"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -5111,8 +5095,7 @@
       "mRNA"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -5130,8 +5113,7 @@
       "Ribosome"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -5723,8 +5705,7 @@
       "Sediment"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -5742,8 +5723,7 @@
       "Sed. rock"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -6328,8 +6308,7 @@
       "Protostar"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -6347,8 +6326,7 @@
       "Main sequence"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -6963,8 +6941,7 @@
       "Transformer"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -6982,8 +6959,7 @@
       "Power lines"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -7598,8 +7574,7 @@
       "Lexer"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -7617,8 +7592,7 @@
       "Parser"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -8199,8 +8173,7 @@
       "DNS server"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -8218,8 +8191,7 @@
       "Web server"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -8817,8 +8789,7 @@
       "Design"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -8836,8 +8807,7 @@
       "Implement"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -9452,8 +9422,7 @@
       "Hypothesis"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",
@@ -9471,8 +9440,7 @@
       "Experiment"
      ],
      "gold": {
-      "type": "set",
-      "value": []
+      "type": "abstain"
      },
      "textbook_gold": {
       "type": "set",

@@ -363,3 +363,60 @@ What does not hold:
   was optimistic. v2 vs v2d pointing (58.7% vs 57.3%) is within noise.
 - **Multiple choice.** E3 ties E2; the graph answers few AI2D questions (12–21 of 127), so it cannot move
   accuracy much on this benchmark.
+
+## 6. Counterfactual consistency (Phase 3, E-B)
+
+Does an answer follow the arrows **in the figure**, or the textbook version the model has memorised?
+`scripts/make_counterfactual.py` draws 16 well-known processes (food chains, blood flow through the heart,
+digestion, life cycles, the rock cycle, a compiler, a web request, ...) three times. Each version has the
+same caption and layout: **as taught**, with **one arrow reversed** (the middle one), and with **all arrows
+reversed**. That gives 48 diagrams and 273 questions; the same questions are asked on every version. On
+166 of them the drawn answer differs from the textbook answer. Where reversing an arrow leaves a node
+with no arrow in or out, the correct answer is "not shown".
+
+Run on a Colab T4 (`notebooks/colab_eval_counterfactual.ipynb`). E3 is the frozen Phase 3 system:
+PaddleOCR, learned grouping, the v3 arrow detector and picture regions. The scene graph took 2.6 s per
+diagram. Results are in `results/counterfactual_eval.json`, which includes the questions and answers
+(the data is synthetic).
+
+| Condition | As taught | One reversed | All reversed | Consistency* | Textbook answer on reversed** |
+|---|---|---|---|---|---|
+| E2: Qwen2.5-VL-3B, image only | 89.0% | 30.8% | 11.0% | 9.3% / 5.5% | **80.1%** (133/166) |
+| E3: StudyLens, routed (app default) | 98.9% | 64.8% | 98.9% | 57.3% / 98.9% | 15.1% (25/166) |
+| E3-abs: StudyLens, graph abstentions kept | 98.9% | **98.9%** | 98.9% | **98.7% / 98.9%** | **0%** |
+| E3\*: true graph, routed | 100% | 65.9% | 100% | 58.7% / 100% | 14.5% |
+| E3\*-abs: true graph, abstentions kept | 100% | 100% | 100% | 100% / 100% | 0% |
+
+91 questions per version. \*Correct on the textbook version **and** on the modified one, for questions
+whose answer changes (one reversed / all reversed). \*\*On the modified versions, the share of the 166
+changed questions answered with the textbook answer.
+
+Paired tests on the modified versions (exact McNemar):
+- E2 vs E3: E3 is right on 111 questions where E2 is wrong, and never the reverse (p < 0.001).
+- E2 vs E3-abs: 142 vs 0 (p < 0.001).
+- E3 vs E3\*: 2 vs 0. Extraction costs almost nothing on clean diagrams.
+
+The model is not confused in general. Control questions about an arrow that is never reversed are 16/16
+correct under every condition.
+
+**What this shows.**
+1. **The plain VLM answers from memory.** It gets 89% of the textbook versions right, but on reversed
+   figures it gives the textbook answer 80% of the time. With all arrows reversed, it is right on 11%.
+   Example: in a food chain where the grasshopper→frog arrow is reversed, asked "What eats the
+   grasshopper?", it still answers "Frog".
+2. **The graph follows the figure.** On every question the graph query answered, StudyLens matched the
+   drawing. With all arrows reversed it scores 98.9% against E2's 11.0%. The detected graph is about as
+   good as the true graph here (one error in 273 questions).
+3. **The remaining memory answers come from the routing policy, not from the graph.** When a reversal
+   leaves a node with no outgoing arrow, the graph query correctly finds no supporting arrow. The routed
+   policy then passes the question to the image-only model, which answers from the textbook. That
+   accounts for all 31 one-reversed errors. Honouring the graph's abstention for rule-parsed questions
+   (E3-abs) removes them.
+   - The routed policy was chosen on AI2D, where a missing arrow is more often a detection miss than a
+     true absence (Phase 2 dev: 91 vs 88 of 96). So the right policy depends on how confident the
+     extraction is. Making the abstention conditional on detector confidence, or showing "the figure
+     shows no arrow from X" alongside the model answer, is on the roadmap.
+4. **Caveat.** These are clean, synthetic box-and-arrow drawings. They isolate the memory-versus-figure
+   question but are easier to extract than textbook figures: on AI2D, only 53% of arrows have both
+   labels recovered (§2 of the Phase 3 spec). The size of the E3 advantage on real figures is bounded by
+   extraction, which E-C measures.

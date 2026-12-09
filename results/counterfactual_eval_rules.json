@@ -8,13 +8,44 @@
   "n_diagrams": 48,
   "n_questions": 273,
   "conditions": [
-   "E3*"
+   "E3*",
+   "E3*-abs"
   ],
   "coverage": {
-   "E3*": 241
+   "E3*": 241,
+   "E3*-abs": 241
   },
   "accuracy": {
    "E3*": {
+    "original": {
+     "correct": 91,
+     "n": 91,
+     "accuracy": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "one_reversed": {
+     "correct": 59,
+     "n": 59,
+     "accuracy": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "all_reversed": {
+     "correct": 91,
+     "n": 91,
+     "accuracy": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "E3*-abs": {
     "original": {
      "correct": 91,
      "n": 91,
@@ -56,6 +87,18 @@
      "both_correct": 91,
      "rate": 1.0
     }
+   },
+   "E3*-abs": {
+    "one_reversed": {
+     "n_pairs": 43,
+     "both_correct": 43,
+     "rate": 1.0
+    },
+    "all_reversed": {
+     "n_pairs": 91,
+     "both_correct": 91,
+     "rate": 1.0
+    }
    }
   },
   "memory_rate": {
@@ -65,10 +108,26 @@
     "drawn_answer": 134,
     "rate_textbook": 0.0,
     "rate_drawn": 1.0
+   },
+   "E3*-abs": {
+    "n": 134,
+    "textbook_answer": 0,
+    "drawn_answer": 134,
+    "rate_textbook": 0.0,
+    "rate_drawn": 1.0
    }
   },
   "control_accuracy_one_reversed": {
    "E3*": {
+    "correct": 16,
+    "n": 16,
+    "accuracy": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "E3*-abs": {
     "correct": 16,
     "n": 16,
     "accuracy": 1.0,
@@ -103,6 +162,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Frog"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Grasshopper -> Frog.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Frog"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -129,6 +202,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Frog -> Grasshopper; the arrow between them goes the other way (Grasshopper -> Frog).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -159,6 +242,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Frog"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Grasshopper directly feeds into: Frog.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Frog"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -189,6 +286,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Grasshopper"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Grasshopper \u2014 directly feeds into Frog.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Grasshopper"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -215,6 +326,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Grasshopper"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Grass -> Grasshopper.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Grasshopper"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -241,6 +366,28 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Grass",
+     "Grasshopper",
+     "Frog",
+     "Snake",
+     "Hawk"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. Path: Grass -> Grasshopper -> Frog -> Snake -> Hawk.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Grass",
+     "Grasshopper",
+     "Frog",
+     "Snake",
+     "Hawk"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -267,6 +414,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Grasshopper -> Frog; the arrow between them goes the other way (Frog -> Grasshopper).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -293,6 +450,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Grasshopper"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Frog -> Grasshopper.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Grasshopper"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -306,8 +477,7 @@
    "role": "changed",
    "question": "What eats the Grasshopper?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -326,8 +496,7 @@
    "role": "changed",
    "question": "What does the Frog eat?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -359,6 +528,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Grasshopper"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Grass -> Grasshopper.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Grasshopper"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -385,6 +568,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Grass to Hawk.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -411,6 +604,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Grasshopper -> Frog; the arrow between them goes the other way (Frog -> Grasshopper).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -437,6 +640,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Grasshopper"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Frog -> Grasshopper.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Grasshopper"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -467,6 +684,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Grass"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Grasshopper directly feeds into: Grass.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Grass"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -497,6 +728,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Snake"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Snake \u2014 directly feeds into Frog.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Snake"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -523,6 +768,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Grass -> Grasshopper; the arrow between them goes the other way (Grasshopper -> Grass).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -549,6 +804,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Grass to Hawk.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -575,6 +840,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Small fish"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Zooplankton -> Small fish.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Small fish"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -601,6 +880,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Small fish -> Zooplankton; the arrow between them goes the other way (Zooplankton -> Small fish).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -631,6 +920,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Small fish"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Zooplankton directly feeds into: Small fish.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Small fish"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -661,6 +964,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Zooplankton"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Zooplankton \u2014 directly feeds into Small fish.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Zooplankton"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -687,6 +1004,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Zooplankton"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Phytoplankton -> Zooplankton.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Zooplankton"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -713,6 +1044,28 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Phytoplankton",
+     "Zooplankton",
+     "Small fish",
+     "Seal",
+     "Shark"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. Path: Phytoplankton -> Zooplankton -> Small fish -> Seal -> Shark.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Phytoplankton",
+     "Zooplankton",
+     "Small fish",
+     "Seal",
+     "Shark"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -739,6 +1092,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Zooplankton -> Small fish; the arrow between them goes the other way (Small fish -> Zooplankton).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -765,6 +1128,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Zooplankton"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Small fish -> Zooplankton.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Zooplankton"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -778,8 +1155,7 @@
    "role": "changed",
    "question": "What eats the Zooplankton?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -798,8 +1174,7 @@
    "role": "changed",
    "question": "What does the Small fish eat?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -831,6 +1206,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Zooplankton"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Phytoplankton -> Zooplankton.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Zooplankton"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -857,6 +1246,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Phytoplankton to Shark.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -883,6 +1282,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Zooplankton -> Small fish; the arrow between them goes the other way (Small fish -> Zooplankton).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -909,6 +1318,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Zooplankton"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Small fish -> Zooplankton.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Zooplankton"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -939,6 +1362,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Phytoplankton"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Zooplankton directly feeds into: Phytoplankton.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Phytoplankton"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -969,6 +1406,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Seal"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Seal \u2014 directly feeds into Small fish.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "answer_nodes": [
+     "Seal"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -995,6 +1446,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Phytoplankton -> Zooplankton; the arrow between them goes the other way (Zooplankton -> Phytoplankton).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -1021,6 +1482,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Phytoplankton to Shark.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -1047,6 +1518,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Precipitation"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Condensation -> Precipitation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Precipitation"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1073,6 +1558,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Precipitation -> Condensation; the arrow between them goes the other way (Condensation -> Precipitation).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -1103,6 +1598,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Precipitation"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Condensation directly feeds into: Precipitation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Precipitation"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1133,6 +1642,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Condensation"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Condensation \u2014 directly feeds into Precipitation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Condensation"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1159,6 +1682,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Condensation"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Evaporation -> Condensation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Condensation"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1185,6 +1722,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Condensation -> Precipitation; the arrow between them goes the other way (Precipitation -> Condensation).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -1211,6 +1758,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Condensation"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Precipitation -> Condensation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Condensation"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -1224,8 +1785,7 @@
    "role": "changed",
    "question": "What comes right after Condensation?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -1244,8 +1804,7 @@
    "role": "changed",
    "question": "What comes right before Precipitation?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -1277,6 +1836,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Condensation"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Evaporation -> Condensation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Condensation"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1303,6 +1876,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Condensation -> Precipitation; the arrow between them goes the other way (Precipitation -> Condensation).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -1329,6 +1912,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Condensation"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Precipitation -> Condensation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Condensation"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -1359,6 +1956,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Evaporation"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Condensation directly feeds into: Evaporation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Evaporation"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -1389,6 +2000,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Collection"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Collection \u2014 directly feeds into Precipitation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Collection"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -1415,6 +2040,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Evaporation -> Condensation; the arrow between them goes the other way (Condensation -> Evaporation).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -1441,6 +2076,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Pupa"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Caterpillar -> Pupa.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Pupa"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1467,6 +2116,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Pupa -> Caterpillar; the arrow between them goes the other way (Caterpillar -> Pupa).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -1497,6 +2156,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Pupa"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Caterpillar directly feeds into: Pupa.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Pupa"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1527,6 +2200,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Caterpillar"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Caterpillar \u2014 directly feeds into Pupa.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Caterpillar"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1553,6 +2240,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Caterpillar"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Egg -> Caterpillar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Caterpillar"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1579,6 +2280,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Caterpillar -> Pupa; the arrow between them goes the other way (Pupa -> Caterpillar).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -1605,6 +2316,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Caterpillar"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Pupa -> Caterpillar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Caterpillar"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -1618,8 +2343,7 @@
    "role": "changed",
    "question": "What comes right after Caterpillar?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -1638,8 +2362,7 @@
    "role": "changed",
    "question": "What comes right before Pupa?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -1671,6 +2394,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Caterpillar"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Egg -> Caterpillar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Caterpillar"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1697,6 +2434,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Caterpillar -> Pupa; the arrow between them goes the other way (Pupa -> Caterpillar).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -1723,6 +2470,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Caterpillar"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Pupa -> Caterpillar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Caterpillar"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -1753,6 +2514,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Egg"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Caterpillar directly feeds into: Egg.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Egg"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -1783,6 +2558,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Butterfly"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Butterfly \u2014 directly feeds into Pupa.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Butterfly"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -1809,6 +2598,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Egg -> Caterpillar; the arrow between them goes the other way (Caterpillar -> Egg).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -1835,6 +2634,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Flower"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Adult plant -> Flower.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Flower"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1861,6 +2674,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Flower -> Adult plant; the arrow between them goes the other way (Adult plant -> Flower).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -1891,6 +2714,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Flower"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Adult plant directly feeds into: Flower.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Flower"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1921,6 +2758,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Adult plant"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Adult plant \u2014 directly feeds into Flower.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Adult plant"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1947,6 +2798,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Seedling"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Seed -> Seedling.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Seedling"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -1973,6 +2838,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Adult plant -> Flower; the arrow between them goes the other way (Flower -> Adult plant).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -1999,6 +2874,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Adult plant"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Flower -> Adult plant.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Adult plant"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -2012,8 +2901,7 @@
    "role": "changed",
    "question": "What comes right after Adult plant?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -2032,8 +2920,7 @@
    "role": "changed",
    "question": "What comes right before Flower?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -2065,6 +2952,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Seedling"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Seed -> Seedling.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Seedling"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2091,6 +2992,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Adult plant -> Flower; the arrow between them goes the other way (Flower -> Adult plant).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -2117,6 +3028,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Adult plant"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Flower -> Adult plant.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Adult plant"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -2147,6 +3072,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Seedling"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Adult plant directly feeds into: Seedling.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Seedling"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -2177,6 +3116,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Fruit"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Fruit \u2014 directly feeds into Flower.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Fruit"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -2203,6 +3156,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Seed -> Seedling; the arrow between them goes the other way (Seedling -> Seed).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -2229,6 +3192,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Lungs"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow R. ventricle -> Lungs.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Lungs"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2255,6 +3232,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Lungs -> R. ventricle; the arrow between them goes the other way (R. ventricle -> Lungs).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -2285,6 +3272,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Lungs"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "R. ventricle directly feeds into: Lungs.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Lungs"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2315,6 +3316,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "R. ventricle"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "R. ventricle \u2014 directly feeds into Lungs.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "R. ventricle"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2341,6 +3356,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "R. ventricle"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Right atrium -> R. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "R. ventricle"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2367,6 +3396,28 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Right atrium",
+     "R. ventricle",
+     "Lungs",
+     "Left atrium",
+     "L. ventricle"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. Path: Right atrium -> R. ventricle -> Lungs -> Left atrium -> L. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Right atrium",
+     "R. ventricle",
+     "Lungs",
+     "Left atrium",
+     "L. ventricle"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2393,6 +3444,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow R. ventricle -> Lungs; the arrow between them goes the other way (Lungs -> R. ventricle).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -2419,6 +3480,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "R. ventricle"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Lungs -> R. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "R. ventricle"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -2432,8 +3507,7 @@
    "role": "changed",
    "question": "What comes right after R. ventricle?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -2452,8 +3526,7 @@
    "role": "changed",
    "question": "What comes right before Lungs?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -2485,6 +3558,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "R. ventricle"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Right atrium -> R. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "R. ventricle"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2511,6 +3598,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Right atrium to L. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -2537,6 +3634,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow R. ventricle -> Lungs; the arrow between them goes the other way (Lungs -> R. ventricle).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -2563,6 +3670,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "R. ventricle"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Lungs -> R. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "R. ventricle"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -2593,6 +3714,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Right atrium"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "R. ventricle directly feeds into: Right atrium.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Right atrium"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -2623,6 +3758,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Left atrium"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Left atrium \u2014 directly feeds into Lungs.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Left atrium"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -2649,6 +3798,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Right atrium -> R. ventricle; the arrow between them goes the other way (R. ventricle -> Right atrium).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -2675,6 +3834,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Right atrium to L. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -2701,6 +3870,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Stomach"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Esophagus -> Stomach.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Stomach"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2727,6 +3910,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Stomach -> Esophagus; the arrow between them goes the other way (Esophagus -> Stomach).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -2757,6 +3950,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Stomach"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Esophagus directly feeds into: Stomach.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Stomach"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2787,6 +3994,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Esophagus"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Esophagus \u2014 directly feeds into Stomach.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Esophagus"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2813,6 +4034,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Esophagus"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Mouth -> Esophagus.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Esophagus"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2839,6 +4074,28 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Mouth",
+     "Esophagus",
+     "Stomach",
+     "Small intestine",
+     "Large intestine"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. Path: Mouth -> Esophagus -> Stomach -> Small intestine -> Large intestine.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Mouth",
+     "Esophagus",
+     "Stomach",
+     "Small intestine",
+     "Large intestine"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2865,6 +4122,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Esophagus -> Stomach; the arrow between them goes the other way (Stomach -> Esophagus).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -2891,6 +4158,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Esophagus"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Stomach -> Esophagus.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Esophagus"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -2904,8 +4185,7 @@
    "role": "changed",
    "question": "What comes right after Esophagus?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -2924,8 +4204,7 @@
    "role": "changed",
    "question": "What comes right before Stomach?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -2957,6 +4236,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Esophagus"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Mouth -> Esophagus.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Esophagus"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -2983,6 +4276,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Mouth to Large intestine.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -3009,6 +4312,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Esophagus -> Stomach; the arrow between them goes the other way (Stomach -> Esophagus).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -3035,6 +4348,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Esophagus"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Stomach -> Esophagus.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Esophagus"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -3065,6 +4392,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Mouth"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Esophagus directly feeds into: Mouth.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Mouth"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -3095,6 +4436,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Small intestine"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Small intestine \u2014 directly feeds into Stomach.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Small intestine"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -3121,6 +4476,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Mouth -> Esophagus; the arrow between them goes the other way (Esophagus -> Mouth).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -3147,6 +4512,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Mouth to Large intestine.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -3173,6 +4548,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "G2 phase"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow S phase -> G2 phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "G2 phase"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -3199,6 +4588,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow G2 phase -> S phase; the arrow between them goes the other way (S phase -> G2 phase).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -3229,6 +4628,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "G2 phase"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "S phase directly feeds into: G2 phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "G2 phase"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -3259,6 +4672,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "S phase"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "S phase \u2014 directly feeds into G2 phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "S phase"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -3285,6 +4712,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "S phase"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow G1 phase -> S phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "S phase"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -3311,6 +4752,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow S phase -> G2 phase; the arrow between them goes the other way (G2 phase -> S phase).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -3337,6 +4788,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "S phase"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow G2 phase -> S phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "S phase"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -3350,8 +4815,7 @@
    "role": "changed",
    "question": "What comes right after S phase?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -3370,8 +4834,7 @@
    "role": "changed",
    "question": "What comes right before G2 phase?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -3403,6 +4866,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "S phase"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow G1 phase -> S phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "S phase"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -3429,6 +4906,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow S phase -> G2 phase; the arrow between them goes the other way (G2 phase -> S phase).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -3455,6 +4942,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "S phase"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow G2 phase -> S phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "S phase"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -3485,6 +4986,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "G1 phase"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "S phase directly feeds into: G1 phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "G1 phase"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -3515,6 +5030,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Mitosis"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Mitosis \u2014 directly feeds into G2 phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Mitosis"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -3541,6 +5070,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow G1 phase -> S phase; the arrow between them goes the other way (S phase -> G1 phase).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -3567,6 +5106,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Ribosome"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow mRNA -> Ribosome.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Ribosome"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -3593,6 +5146,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Ribosome -> mRNA; the arrow between them goes the other way (mRNA -> Ribosome).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -3623,6 +5186,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Ribosome"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "mRNA directly feeds into: Ribosome.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Ribosome"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -3653,6 +5230,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "mRNA"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "mRNA \u2014 directly feeds into Ribosome.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "mRNA"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -3679,6 +5270,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "mRNA"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow DNA -> mRNA.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "mRNA"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -3705,6 +5310,26 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "DNA",
+     "mRNA",
+     "Ribosome",
+     "Protein"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. Path: DNA -> mRNA -> Ribosome -> Protein.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "DNA",
+     "mRNA",
+     "Ribosome",
+     "Protein"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -3731,6 +5356,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow mRNA -> Ribosome; the arrow between them goes the other way (Ribosome -> mRNA).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -3757,6 +5392,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "mRNA"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Ribosome -> mRNA.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "mRNA"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -3770,8 +5419,7 @@
    "role": "changed",
    "question": "What comes right after mRNA?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -3790,8 +5438,7 @@
    "role": "changed",
    "question": "What comes right before Ribosome?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -3823,6 +5470,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "mRNA"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow DNA -> mRNA.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "mRNA"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -3849,6 +5510,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from DNA to Protein.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -3875,6 +5546,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow mRNA -> Ribosome; the arrow between them goes the other way (Ribosome -> mRNA).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -3901,6 +5582,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "mRNA"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Ribosome -> mRNA.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "mRNA"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -3931,6 +5626,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "DNA"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "mRNA directly feeds into: DNA.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "DNA"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -3961,6 +5670,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Protein"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Protein \u2014 directly feeds into Ribosome.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Protein"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -3987,6 +5710,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow DNA -> mRNA; the arrow between them goes the other way (mRNA -> DNA).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -4013,6 +5746,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from DNA to Protein.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -4039,6 +5782,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Sed. rock"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Sediment -> Sed. rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Sed. rock"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4065,6 +5822,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Sed. rock -> Sediment; the arrow between them goes the other way (Sediment -> Sed. rock).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -4095,6 +5862,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Sed. rock"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Sediment directly feeds into: Sed. rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Sed. rock"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4125,6 +5906,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Sediment"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Sediment \u2014 directly feeds into Sed. rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Sediment"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4151,6 +5946,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Igneous rock"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Magma -> Igneous rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Igneous rock"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4177,6 +5986,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Sediment -> Sed. rock; the arrow between them goes the other way (Sed. rock -> Sediment).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -4203,6 +6022,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Sediment"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Sed. rock -> Sediment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Sediment"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -4216,8 +6049,7 @@
    "role": "changed",
    "question": "What comes right after Sediment?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -4236,8 +6068,7 @@
    "role": "changed",
    "question": "What comes right before Sed. rock?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -4269,6 +6100,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Igneous rock"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Magma -> Igneous rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Igneous rock"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4295,6 +6140,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Sediment -> Sed. rock; the arrow between them goes the other way (Sed. rock -> Sediment).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -4321,6 +6176,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Sediment"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Sed. rock -> Sediment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Sediment"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -4351,6 +6220,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Igneous rock"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Sediment directly feeds into: Igneous rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Igneous rock"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -4381,6 +6264,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Metam. rock"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Metam. rock \u2014 directly feeds into Sed. rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Metam. rock"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -4407,6 +6304,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Magma -> Igneous rock; the arrow between them goes the other way (Igneous rock -> Magma).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -4433,6 +6340,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Main sequence"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Protostar -> Main sequence.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Main sequence"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4459,6 +6380,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Main sequence -> Protostar; the arrow between them goes the other way (Protostar -> Main sequence).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -4489,6 +6420,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Main sequence"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Protostar directly feeds into: Main sequence.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Main sequence"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4519,6 +6464,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Protostar"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Protostar \u2014 directly feeds into Main sequence.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Protostar"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4545,6 +6504,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Protostar"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Nebula -> Protostar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Protostar"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4571,6 +6544,28 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Nebula",
+     "Protostar",
+     "Main sequence",
+     "Red giant",
+     "White dwarf"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. Path: Nebula -> Protostar -> Main sequence -> Red giant -> White dwarf.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Nebula",
+     "Protostar",
+     "Main sequence",
+     "Red giant",
+     "White dwarf"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4597,6 +6592,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Protostar -> Main sequence; the arrow between them goes the other way (Main sequence -> Protostar).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -4623,6 +6628,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Protostar"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Main sequence -> Protostar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Protostar"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -4636,8 +6655,7 @@
    "role": "changed",
    "question": "What comes right after Protostar?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -4656,8 +6674,7 @@
    "role": "changed",
    "question": "What comes right before Main sequence?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -4689,6 +6706,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Protostar"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Nebula -> Protostar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Protostar"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4715,6 +6746,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Nebula to White dwarf.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -4741,6 +6782,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Protostar -> Main sequence; the arrow between them goes the other way (Main sequence -> Protostar).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -4767,6 +6818,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Protostar"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Main sequence -> Protostar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Protostar"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -4797,6 +6862,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Nebula"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Protostar directly feeds into: Nebula.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Nebula"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -4827,6 +6906,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Red giant"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Red giant \u2014 directly feeds into Main sequence.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Red giant"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -4853,6 +6946,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Nebula -> Protostar; the arrow between them goes the other way (Protostar -> Nebula).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -4879,6 +6982,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Nebula to White dwarf.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -4905,6 +7018,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Power lines"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Transformer -> Power lines.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Power lines"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4931,6 +7058,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Power lines -> Transformer; the arrow between them goes the other way (Transformer -> Power lines).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -4961,6 +7098,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Power lines"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Transformer directly feeds into: Power lines.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Power lines"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -4991,6 +7142,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Transformer"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Transformer \u2014 directly feeds into Power lines.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Transformer"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5017,6 +7182,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Transformer"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Power plant -> Transformer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Transformer"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5043,6 +7222,28 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Power plant",
+     "Transformer",
+     "Power lines",
+     "Substation",
+     "Homes"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. Path: Power plant -> Transformer -> Power lines -> Substation -> Homes.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Power plant",
+     "Transformer",
+     "Power lines",
+     "Substation",
+     "Homes"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5069,6 +7270,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Transformer -> Power lines; the arrow between them goes the other way (Power lines -> Transformer).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -5095,6 +7306,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Transformer"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Power lines -> Transformer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Transformer"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -5108,8 +7333,7 @@
    "role": "changed",
    "question": "What comes right after Transformer?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -5128,8 +7352,7 @@
    "role": "changed",
    "question": "What comes right before Power lines?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -5161,6 +7384,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Transformer"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Power plant -> Transformer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Transformer"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5187,6 +7424,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Power plant to Homes.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -5213,6 +7460,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Transformer -> Power lines; the arrow between them goes the other way (Power lines -> Transformer).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -5239,6 +7496,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Transformer"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Power lines -> Transformer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Transformer"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -5269,6 +7540,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Power plant"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Transformer directly feeds into: Power plant.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Power plant"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -5299,6 +7584,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Substation"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Substation \u2014 directly feeds into Power lines.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Substation"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -5325,6 +7624,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Power plant -> Transformer; the arrow between them goes the other way (Transformer -> Power plant).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -5351,6 +7660,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Power plant to Homes.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -5377,6 +7696,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Parser"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Lexer -> Parser.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Parser"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5403,6 +7736,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Parser -> Lexer; the arrow between them goes the other way (Lexer -> Parser).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -5433,6 +7776,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Parser"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Lexer directly feeds into: Parser.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Parser"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5463,6 +7820,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Lexer"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Lexer \u2014 directly feeds into Parser.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Lexer"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5489,6 +7860,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Lexer"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Source code -> Lexer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Lexer"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5515,6 +7900,28 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Source code",
+     "Lexer",
+     "Parser",
+     "Code gen",
+     "Machine code"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. Path: Source code -> Lexer -> Parser -> Code gen -> Machine code.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Source code",
+     "Lexer",
+     "Parser",
+     "Code gen",
+     "Machine code"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5541,6 +7948,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Lexer -> Parser; the arrow between them goes the other way (Parser -> Lexer).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -5567,6 +7984,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Lexer"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Parser -> Lexer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Lexer"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -5580,8 +8011,7 @@
    "role": "changed",
    "question": "What comes right after Lexer?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -5600,8 +8030,7 @@
    "role": "changed",
    "question": "What comes right before Parser?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -5633,6 +8062,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Lexer"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Source code -> Lexer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Lexer"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5659,6 +8102,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Source code to Machine code.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -5685,6 +8138,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Lexer -> Parser; the arrow between them goes the other way (Parser -> Lexer).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -5711,6 +8174,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Lexer"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Parser -> Lexer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Lexer"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -5741,6 +8218,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Source code"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Lexer directly feeds into: Source code.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Source code"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -5771,6 +8262,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Code gen"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Code gen \u2014 directly feeds into Parser.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Code gen"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -5797,6 +8302,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Source code -> Lexer; the arrow between them goes the other way (Lexer -> Source code).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -5823,6 +8338,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Source code to Machine code.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -5849,6 +8374,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Web server"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow DNS server -> Web server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Web server"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5875,6 +8414,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Web server -> DNS server; the arrow between them goes the other way (DNS server -> Web server).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -5905,6 +8454,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Web server"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "DNS server directly feeds into: Web server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Web server"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5935,6 +8498,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "DNS server"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "DNS server \u2014 directly feeds into Web server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "DNS server"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5961,6 +8538,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "DNS server"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Browser -> DNS server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "DNS server"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -5987,6 +8578,26 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Browser",
+     "DNS server",
+     "Web server",
+     "Database"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. Path: Browser -> DNS server -> Web server -> Database.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Browser",
+     "DNS server",
+     "Web server",
+     "Database"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6013,6 +8624,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow DNS server -> Web server; the arrow between them goes the other way (Web server -> DNS server).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -6039,6 +8660,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "DNS server"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Web server -> DNS server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "DNS server"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -6052,8 +8687,7 @@
    "role": "changed",
    "question": "What comes right after DNS server?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -6072,8 +8706,7 @@
    "role": "changed",
    "question": "What comes right before Web server?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -6105,6 +8738,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "DNS server"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Browser -> DNS server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "DNS server"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6131,6 +8778,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Browser to Database.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -6157,6 +8814,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow DNS server -> Web server; the arrow between them goes the other way (Web server -> DNS server).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -6183,6 +8850,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "DNS server"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Web server -> DNS server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "DNS server"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -6213,6 +8894,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Browser"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "DNS server directly feeds into: Browser.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Browser"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -6243,6 +8938,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Database"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Database \u2014 directly feeds into Web server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Database"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -6269,6 +8978,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Browser -> DNS server; the arrow between them goes the other way (DNS server -> Browser).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -6295,6 +9014,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Browser to Database.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -6321,6 +9050,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Implement"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Design -> Implement.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Implement"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6347,6 +9090,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Implement -> Design; the arrow between them goes the other way (Design -> Implement).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -6377,6 +9130,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Implement"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Design directly feeds into: Implement.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Implement"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6407,6 +9174,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Design"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Design \u2014 directly feeds into Implement.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Design"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6433,6 +9214,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Design"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Requirements -> Design.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Design"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6459,6 +9254,28 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Requirements",
+     "Design",
+     "Implement",
+     "Testing",
+     "Deployment"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. Path: Requirements -> Design -> Implement -> Testing -> Deployment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Requirements",
+     "Design",
+     "Implement",
+     "Testing",
+     "Deployment"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6485,6 +9302,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Design -> Implement; the arrow between them goes the other way (Implement -> Design).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -6511,6 +9338,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Design"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Implement -> Design.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Design"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -6524,8 +9365,7 @@
    "role": "changed",
    "question": "What comes right after Design?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -6544,8 +9384,7 @@
    "role": "changed",
    "question": "What comes right before Implement?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -6577,6 +9416,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Design"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Requirements -> Design.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Design"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6603,6 +9456,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Requirements to Deployment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -6629,6 +9492,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Design -> Implement; the arrow between them goes the other way (Implement -> Design).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -6655,6 +9528,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Design"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Implement -> Design.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Design"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -6685,6 +9572,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Requirements"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Design directly feeds into: Requirements.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Requirements"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -6715,6 +9616,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Testing"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Testing \u2014 directly feeds into Implement.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Testing"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -6741,6 +9656,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Requirements -> Design; the arrow between them goes the other way (Design -> Requirements).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -6767,6 +9692,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Requirements to Deployment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -6793,6 +9728,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Experiment"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Hypothesis -> Experiment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Experiment"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6819,6 +9768,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Experiment -> Hypothesis; the arrow between them goes the other way (Hypothesis -> Experiment).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 1
    }
@@ -6849,6 +9808,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Experiment"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Hypothesis directly feeds into: Experiment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Experiment"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6879,6 +9852,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Hypothesis"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Hypothesis \u2014 directly feeds into Experiment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Hypothesis"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6905,6 +9892,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Hypothesis"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Question -> Hypothesis.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Hypothesis"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6931,6 +9932,28 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Question",
+     "Hypothesis",
+     "Experiment",
+     "Analysis",
+     "Conclusion"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. Path: Question -> Hypothesis -> Experiment -> Analysis -> Conclusion.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Question",
+     "Hypothesis",
+     "Experiment",
+     "Analysis",
+     "Conclusion"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -6957,6 +9980,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Hypothesis -> Experiment; the arrow between them goes the other way (Experiment -> Hypothesis).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -6983,6 +10016,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Hypothesis"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Experiment -> Hypothesis.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Hypothesis"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -6996,8 +10043,7 @@
    "role": "changed",
    "question": "What comes right after Hypothesis?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -7016,8 +10062,7 @@
    "role": "changed",
    "question": "What comes right before Experiment?",
    "gold": {
-    "type": "set",
-    "value": []
+    "type": "abstain"
    },
    "textbook_gold": {
     "type": "set",
@@ -7049,6 +10094,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Hypothesis"
+    ],
+    "correct": 1,
+    "textbook": 1
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Question -> Hypothesis.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Hypothesis"
+    ],
     "correct": 1,
     "textbook": 1
    }
@@ -7075,6 +10134,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Question to Conclusion.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -7101,6 +10170,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Hypothesis -> Experiment; the arrow between them goes the other way (Experiment -> Hypothesis).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -7127,6 +10206,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Hypothesis"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Yes. The graph has a direct arrow Experiment -> Hypothesis.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Hypothesis"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -7157,6 +10250,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Question"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Hypothesis directly feeds into: Question.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Question"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -7187,6 +10294,20 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [
+     "Analysis"
+    ],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "Analysis \u2014 directly feeds into Experiment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [
+     "Analysis"
+    ],
     "correct": 1,
     "textbook": 0
    }
@@ -7213,6 +10334,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. There is no arrow Question -> Hypothesis; the arrow between them goes the other way (Hypothesis -> Question).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }
@@ -7239,6 +10370,16 @@
     "source": "graph_query",
     "query_status": "answered",
     "parser": "rules",
+    "answer_nodes": [],
+    "correct": 1,
+    "textbook": 0
+   },
+   "E3*-abs": {
+    "answer": "No. The extracted graph has no directed path from Question to Conclusion.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "answer_nodes": [],
     "correct": 1,
     "textbook": 0
    }

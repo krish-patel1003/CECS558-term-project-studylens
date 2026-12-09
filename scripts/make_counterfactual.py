@@ -114,9 +114,9 @@ def gold_for(q: dict, G: nx.DiGraph) -> dict:
         return {"type": "yesno", "value": G.has_edge(*q["args"])}
     if q["kind"] == "path":
         return {"type": "yesno", "value": nx.has_path(G, *q["args"])}
-    if q["kind"] == "successors":
-        return {"type": "set", "value": sorted(G.successors(q["args"][0]))}
-    return {"type": "set", "value": sorted(G.predecessors(q["args"][0]))}
+    nb = sorted(G.successors(q["args"][0]) if q["kind"] == "successors" else G.predecessors(q["args"][0]))
+    # no arrow leaves / enters the node in this drawing: the right answer is "not shown", not a guess
+    return {"type": "set", "value": nb} if nb else {"type": "abstain"}
 
 
 def main() -> int:

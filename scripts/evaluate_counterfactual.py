@@ -46,7 +46,7 @@ from studylens.schema import DiagramGraph  # noqa: E402
 
 DATA = ROOT / "data" / "counterfactual"
 CACHE = ROOT / "external" / "counterfactual_runs" / "cache.jsonl"
-CONDS = ("E2", "E3", "E3*")
+CONDS = ("E2", "E3", "E3*", "E3-abs", "E3*-abs")
 
 
 def run(diagrams, cache: Cache, no_model: bool) -> None:
@@ -108,12 +108,43 @@ def summarize(diagrams, cache: Cache, no_model: bool) -> dict:
                 res = route_e3(s, e2)
                 g = graphs[gk]
                 r[c] = {"answer": res["answer"], "source": res["source"], "query_status": s["status"], "parser": s.get("parser"),
+                        "answer_nodes": [g.label_of(n) for n in res.get("answer_nodes") or []],
                         "correct": int(score_e3(res, q["gold"], q["entities"], labels, g)),
                         "textbook": int(score_e3(res, q["textbook_gold"], q["entities"], labels, g))}
             recs.append(r)
+    add_abstain_policy(recs)
+    summary = stats(recs, len(diagrams))
+    lat = [cache.get(f"dsg|{d['file']}")["latency_s"] for d in diagrams if cache.get(f"dsg|{d['file']}")]
+    if lat:
+        summary["scene_graph_latency_s_mean"] = round(sum(lat) / len(lat), 1)
+    return {"title": "Counterfactual set: textbook processes with reversed arrows (E2 vs E3 vs E3*)",
+            "dataset": "data/counterfactual (synthetic)", "created": str(date.today()),
+            "model": "Qwen/Qwen2.5-VL-3B-Instruct", "mode": "rules only, no model" if no_model else "full",
+            "summary": summary, "records": recs}
 
+
+def rule_abstained(c: dict) -> bool:
+    return c["query_status"] == "abstained" and str(c.get("parser") or "").startswith("rules")
+
+
+def add_abstain_policy(recs: list[dict]) -> None:
+    """E3-abs / E3*-abs: as routed, but when a rule-parsed question's graph query finds no supporting arrow the
+    system says "not shown" instead of handing the question to the image-only model (which answers from memory)."""
+    for r in recs:
+        for c in ("E3", "E3*"):
+            if c not in r:
+                continue
+            if rule_abstained(r[c]):
+                r[c + "-abs"] = {"answer": None, "source": "graph_query", "query_status": "abstained",
+                                 "parser": r[c].get("parser"), "correct": int(r["gold"]["type"] == "abstain"),
+                                 "textbook": int(r["textbook_gold"]["type"] == "abstain")}
+            else:
+                r[c + "-abs"] = dict(r[c])
+
+
+def stats(recs: list[dict], n_diagrams: int) -> dict:
     conds = [c for c in CONDS if any(c in r for r in recs)]
-    out = {"n_diagrams": len(diagrams), "n_questions": len(recs), "conditions": conds,
+    out = {"n_diagrams": n_diagrams, "n_questions": len(recs), "conditions": conds,
            "coverage": {c: sum(c in r for r in recs) for c in conds}}
     out["accuracy"] = {c: {v: accuracy([r[c]["correct"] for r in recs if r["variant"] == v and c in r])
                            for v in ("original", "one_reversed", "all_reversed")} for c in conds}
@@ -143,24 +174,58 @@ def summarize(diagrams, cache: Cache, no_model: bool) -> dict:
                                                          and r["role"] == "control" and c in r]) for c in conds}
     out["paired_tests"] = {}
     mod = [r for r in recs if r["variant"] != "original"]
-    for a, b in (("E2", "E3"), ("E2", "E3*"), ("E3", "E3*")):
+    for a, b in (("E2", "E3"), ("E2", "E3*"), ("E3", "E3*"), ("E2", "E3-abs"), ("E3", "E3-abs"), ("E3-abs", "E3*-abs")):
         both = [r for r in mod if a in r and b in r]
         if both:
             out["paired_tests"][f"{a} vs {b} (modified variants)"] = mcnemar_exact([r[a]["correct"] for r in both],
                                                                                     [r[b]["correct"] for r in both])
-    lat = [cache.get(f"dsg|{d['file']}")["latency_s"] for d in diagrams if cache.get(f"dsg|{d['file']}")]
-    if lat:
-        out["scene_graph_latency_s_mean"] = round(sum(lat) / len(lat), 1)
-    return {"title": "Counterfactual set: textbook processes with reversed arrows (E2 vs E3 vs E3*)",
-            "dataset": "data/counterfactual (synthetic)", "created": str(date.today()),
-            "model": "Qwen/Qwen2.5-VL-3B-Instruct", "mode": "rules only, no model" if no_model else "full",
-            "summary": out, "records": recs}
+    return out
+
+
+def rescore(diagrams, path: Path) -> dict:
+    """Re-score a saved full run against the current manifest gold, without the model or the cache
+    (the records keep every answer). Used after the gold fix for nodes left without an arrow."""
+    old = json.loads(path.read_text())
+    by_file = {d["file"]: d for d in diagrams}
+    for r in old["records"]:
+        file, qi = r["qid"].split("#")
+        d = by_file[file]
+        q = d["questions"][int(qi)]
+        labels = [n["label"] for n in d["graph"]["nodes"]]
+        if q["gold"] == r["gold"] and q["textbook_gold"] == r["textbook_gold"]:
+            continue
+        r["gold"], r["textbook_gold"] = q["gold"], q["textbook_gold"]
+        r["differs_from_textbook"] = q["gold"] != q["textbook_gold"]
+        for c in ("E2", "E3", "E3*"):
+            x = r.get(c)
+            if x is None:
+                continue
+            if x.get("source") == "graph_query":
+                if "answer_nodes" not in x and "set" in (q["gold"]["type"], q["textbook_gold"]["type"]):
+                    raise SystemExit(f"{r['qid']}: graph answer without answer_nodes; rerun the full evaluation")
+                res = {"answer": x["answer"], "source": "graph_query", "answer_nodes": x.get("answer_nodes", []),
+                       "status": "abstained" if x["query_status"] == "abstained" else "graph_answer"}
+                g = DiagramGraph.from_dict({"nodes": [{"id": l, "label": l, "bbox": None} for l in res["answer_nodes"]], "edges": []})
+                res["answer_nodes"] = [n.id for n in g.nodes]
+            else:
+                res, g = {"answer": x["answer"], "source": "model_direct", "status": "image_only", "answer_nodes": []}, None
+            x["correct"] = int(score_e3(res, q["gold"], q["entities"], labels, g))
+            x["textbook"] = int(score_e3(res, q["textbook_gold"], q["entities"], labels, g))
+    recs = [{k: v for k, v in r.items() if not k.endswith("-abs")} for r in old["records"]]
+    add_abstain_policy(recs)
+    summary = stats(recs, len(diagrams))
+    if "scene_graph_latency_s_mean" in old["summary"]:
+        summary["scene_graph_latency_s_mean"] = old["summary"]["scene_graph_latency_s_mean"]
+    old.update(summary=summary, records=recs, rescored=str(date.today()))
+    return old
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-model", action="store_true", help="E3* with the keyword rules only")
     ap.add_argument("--summarize-only", action="store_true")
+    ap.add_argument("--rescore", action="store_true",
+                    help="re-score results/counterfactual_eval.json against the current manifest (no model, no cache)")
     ap.add_argument("--limit", type=int, default=None, help="first N diagrams only")
     args = ap.parse_args(argv)
     manifest = json.loads((DATA / "manifest.json").read_text())
@@ -168,6 +233,12 @@ def main(argv=None) -> int:
     for d in diagrams:
         if hashlib.sha256((DATA / d["file"]).read_bytes()).hexdigest() != d["sha256"]:
             raise SystemExit(f"{d['file']} does not match manifest.json; regenerate with scripts/make_counterfactual.py")
+    if args.rescore:
+        R = ROOT / "results" / "counterfactual_eval.json"
+        out = rescore(diagrams, R)
+        R.write_text(json.dumps(out, indent=1))
+        print(json.dumps(out["summary"], indent=1))
+        return 0
     cache = Cache(CACHE)
     if not args.summarize_only:
         run(diagrams, cache, args.no_model)
