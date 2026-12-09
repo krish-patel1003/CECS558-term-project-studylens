@@ -199,6 +199,9 @@ report as history.
 
   Output: a count table, 3 illustrated cases, and what each cause would need to fix. Save to
   `results/failure_analysis.json` (ids and labels only).
+  - **Done (Dec 9):** all 85 failures on the pilot and counterfactual set, reviewed by hand. Routing 43,
+    missing arrow 34, missing part 3, OCR misread 3, rule gap 2. All 13 missed arrows cross another
+    arrow (4% of found arrows do). See docs/evaluation.md §9 and docs/figures/failure_case_*.png.
 - **E-F. Hallucination audit** (P1): 50 cached explanations, each claim hand-labelled as supported,
   contradicted or absent. Re-label 10 after at least 24 h and report Cohen's κ, noting that the gap is
   shorter than Phase 1's one week.

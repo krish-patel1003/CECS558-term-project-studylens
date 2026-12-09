@@ -1,0 +1,1717 @@
+{
+ "title": "E-E: failure analysis of the Phase 3 system (routed policy)",
+ "n_failures": 85,
+ "n_questions": {
+  "pilot": 304,
+  "counterfactual": 273
+ },
+ "by_path": {
+  "graph": 32,
+  "E2": 53
+ },
+ "causes": {
+  "routing": {
+   "n": 43,
+   "pilot": 12,
+   "counterfactual": 31,
+   "answered_by_graph": 0,
+   "fix": "honour a rule-parsed abstention when the detector is confident (E3-abs, \u00a76)"
+  },
+  "missing arrow": {
+   "n": 34,
+   "pilot": 34,
+   "counterfactual": 0,
+   "answered_by_graph": 27,
+   "fix": "detector recall: more varied training arrows, lower score threshold with a precision check"
+  },
+  "missing part": {
+   "n": 3,
+   "pilot": 3,
+   "counterfactual": 0,
+   "answered_by_graph": 3,
+   "fix": "better OCR (higher input resolution) and grouping"
+  },
+  "OCR misread": {
+   "n": 3,
+   "pilot": 0,
+   "counterfactual": 3,
+   "answered_by_graph": 2,
+   "fix": "OCR at a higher resolution; fuzzy matching of question entities to labels"
+  },
+  "rule gap": {
+   "n": 2,
+   "pilot": 2,
+   "counterfactual": 0,
+   "answered_by_graph": 0,
+   "fix": "more question templates, or a constrained parser for structural questions"
+  }
+ },
+ "true_arrows_by_crossing": {
+  "found": {
+   "n": 313,
+   "crossing": 13
+  },
+  "missed": {
+   "n": 13,
+   "crossing": 13
+  }
+ },
+ "cases": [
+  "diagram_17.png#0",
+  "diagram_04.png#10",
+  "cf_07_original.png#5"
+ ],
+ "records": [
+  {
+   "set": "pilot",
+   "qid": "diagram_01.png#3",
+   "question": "Is there an arrow from C to B?",
+   "kind": "edge_reversed",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "A \u2014 directly feeds into B.",
+   "cause": "missing part",
+   "detail": {
+    "entity": "c"
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_01.png#6",
+   "question": "What is downstream of A, directly or indirectly?",
+   "kind": "descendants",
+   "gold": {
+    "type": "set",
+    "value": [
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "everything downstream of A: B.",
+   "cause": "missing part",
+   "detail": {
+    "entity": "c",
+    "arrows": [
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_01.png#8",
+   "question": "Which entities have no outgoing arrows?",
+   "kind": "sinks",
+   "gold": {
+    "type": "set",
+    "value": [
+     "D"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "The end point(s) (no outgoing arrows): B.",
+   "cause": "missing part",
+   "detail": {
+    "entity": "c",
+    "arrows": [
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_04.png#10",
+   "question": "Which boxes have an arrow going into Wolf?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Deer and Rabbit",
+   "cause": "routing",
+   "detail": {},
+   "figure": "docs/figures/failure_case_2.png"
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_06.png#10",
+   "question": "What points to Client?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Load Balancer",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_08.png#10",
+   "question": "Which boxes have an arrow going into Algae?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Water flea and snail.",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_08.png#11",
+   "question": "How large is Water flea usually?",
+   "kind": "unsupported_non_structural",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "unparsed",
+   "answer": "Small",
+   "cause": "rule gap",
+   "detail": {
+    "query_status": "unparsed"
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_09.png#10",
+   "question": "Which component directly feeds into Heron?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Small fish",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_10.png#6",
+   "question": "How large is Tadpole usually?",
+   "kind": "unsupported_non_structural",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "unparsed",
+   "answer": "Tadpole usually small.",
+   "cause": "rule gap",
+   "detail": {
+    "query_status": "unparsed"
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_13.png#10",
+   "question": "What comes right before Internet?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Modem",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_14.png#10",
+   "question": "What points to Source code?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Lexer",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_17.png#0",
+   "question": "What points to Krell?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Dube"
+    ]
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Quan, Dube, and Tesh.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "dube",
+      "krell"
+     ],
+     [
+      "krell",
+      "vint"
+     ]
+    ]
+   },
+   "figure": "docs/figures/failure_case_1.png"
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_17.png#1",
+   "question": "Which boxes does Krell feed into directly?",
+   "kind": "successors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Vint"
+    ]
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Krell feeds into Dube and Tesh directly.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "dube",
+      "krell"
+     ],
+     [
+      "krell",
+      "vint"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_17.png#2",
+   "question": "Is there an arrow from Krell to Vint?",
+   "kind": "edge_true",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "No. The extracted graph has no direct arrow between Krell and Vint in either direction.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "dube",
+      "krell"
+     ],
+     [
+      "krell",
+      "vint"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_17.png#6",
+   "question": "What is downstream of Dube, directly or indirectly?",
+   "kind": "descendants",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Blick",
+     "Krell",
+     "Tesh",
+     "Vint"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "everything downstream of Dube: Blick and Tesh.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "dube",
+      "krell"
+     ],
+     [
+      "krell",
+      "vint"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_17.png#8",
+   "question": "Which entities have no outgoing arrows?",
+   "kind": "sinks",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Blick",
+     "Vint"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "The end point(s) (no outgoing arrows): Blick.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "dube",
+      "krell"
+     ],
+     [
+      "krell",
+      "vint"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_17.png#10",
+   "question": "Which boxes have an arrow going into Dube?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Krell and Tesh",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_18.png#7",
+   "question": "Where does the diagram start (no arrows coming in)?",
+   "kind": "sources",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Krell",
+     "Silk"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "The starting point(s) (no incoming arrows): Silk.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "krell",
+      "tesh"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_18.png#10",
+   "question": "Where do the arrows into Krell come from?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Silk and Tesh.",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_19.png#10",
+   "question": "Where do the arrows into Tesh come from?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Silk and Vint",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_20.png#8",
+   "question": "Which entities have no outgoing arrows?",
+   "kind": "sinks",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Quan",
+     "Rulo",
+     "Tesh"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "The end point(s) (no outgoing arrows): Quan and Rulo.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "silk",
+      "tesh"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_20.png#9",
+   "question": "How many arrows end at Tesh?",
+   "kind": "count_in",
+   "gold": {
+    "type": "count",
+    "value": 1
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "0 arrow(s) point into Tesh in the extracted graph.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "silk",
+      "tesh"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_20.png#10",
+   "question": "Which component directly feeds into Silk?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Mivo",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_21.png#5",
+   "question": "Which entities lead to Pax, directly or indirectly?",
+   "kind": "ancestors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Blick",
+     "Silk"
+    ]
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Blick and Tesh lead to Pax, directly or indirectly.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "blick",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_21.png#8",
+   "question": "Which entities have no outgoing arrows?",
+   "kind": "sinks",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Pax",
+     "Tesh"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "The end point(s) (no outgoing arrows): Tesh and Blick.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "blick",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_22.png#0",
+   "question": "Where do the arrows into Quan come from?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Tesh",
+     "Vint"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "Tesh \u2014 directly feeds into Quan.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "vint",
+      "quan"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_22.png#1",
+   "question": "What does Vint point to?",
+   "kind": "successors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Quan",
+     "Yoma"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "Vint directly feeds into: Yoma.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "vint",
+      "quan"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_22.png#4",
+   "question": "Is there a path from Vint to Dube?",
+   "kind": "path",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "No. The extracted graph has no directed path from Vint to Dube.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "vint",
+      "quan"
+     ],
+     [
+      "yoma",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_22.png#5",
+   "question": "Which entities lead to Quan, directly or indirectly?",
+   "kind": "ancestors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Tesh",
+     "Vint"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "Tesh \u2014 everything upstream of Quan.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "vint",
+      "quan"
+     ],
+     [
+      "yoma",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_22.png#6",
+   "question": "What is downstream of Vint, directly or indirectly?",
+   "kind": "descendants",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Dube",
+     "Pax",
+     "Quan",
+     "Yoma"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "everything downstream of Vint: Yoma.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "vint",
+      "quan"
+     ],
+     [
+      "yoma",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_22.png#8",
+   "question": "Which boxes are end points, with no arrows leaving them?",
+   "kind": "sinks",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Dube",
+     "Pax"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "The end point(s) (no outgoing arrows): Dube and Yoma.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "vint",
+      "quan"
+     ],
+     [
+      "yoma",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_23.png#5",
+   "question": "Which entities lead to Quan, directly or indirectly?",
+   "kind": "ancestors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Blick",
+     "Dube",
+     "Rulo",
+     "Tesh"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "Dube and Blick \u2014 everything upstream of Quan.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "rulo",
+      "quan"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_23.png#8",
+   "question": "Which boxes are end points, with no arrows leaving them?",
+   "kind": "sinks",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Pax",
+     "Quan"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "The end point(s) (no outgoing arrows): Rulo, Pax and Quan.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "rulo",
+      "quan"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_24.png#1",
+   "question": "Where do the arrows from Blick go?",
+   "kind": "successors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Dube"
+    ]
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Not shown in the diagram.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "blick",
+      "dube"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_24.png#2",
+   "question": "Is there an arrow from Blick to Dube?",
+   "kind": "edge_true",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "No. The extracted graph has no direct arrow between Blick and Dube in either direction.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "blick",
+      "dube"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_24.png#5",
+   "question": "Which entities lead to Dube, directly or indirectly?",
+   "kind": "ancestors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Blick",
+     "Mivo",
+     "Rulo",
+     "Tesh"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "Rulo and Tesh \u2014 everything upstream of Dube.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "blick",
+      "dube"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_24.png#8",
+   "question": "Which boxes are end points, with no arrows leaving them?",
+   "kind": "sinks",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Dube",
+     "Quan"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "The end point(s) (no outgoing arrows): Dube, Blick and Quan.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "blick",
+      "dube"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_24.png#9",
+   "question": "How many arrows point into Dube?",
+   "kind": "count_in",
+   "gold": {
+    "type": "count",
+    "value": 2
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "1 arrow(s) point into Dube in the extracted graph.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "blick",
+      "dube"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_25.png#6",
+   "question": "Name everything reachable from Mivo by following the arrows.",
+   "kind": "descendants",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Rulo",
+     "Vint"
+    ]
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Vint, Tesh, Blick",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "mivo",
+      "vint"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_25.png#7",
+   "question": "Where does the diagram start (no arrows coming in)?",
+   "kind": "sources",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Mivo",
+     "Pax"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "The starting point(s) (no incoming arrows): Pax.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "mivo",
+      "vint"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_25.png#9",
+   "question": "How many arrows end at Vint?",
+   "kind": "count_in",
+   "gold": {
+    "type": "count",
+    "value": 2
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "1 arrow(s) point into Vint in the extracted graph.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "mivo",
+      "vint"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_26.png#0",
+   "question": "Which component directly feeds into Mivo?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Rulo",
+     "Tesh"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "Tesh \u2014 directly feeds into Mivo.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "rulo",
+      "mivo"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_26.png#10",
+   "question": "Which boxes have an arrow going into Tesh?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Mivo",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_27.png#1",
+   "question": "Which boxes does Krell feed into directly?",
+   "kind": "successors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Blick"
+    ]
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Not shown in the diagram.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "krell",
+      "blick"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_27.png#2",
+   "question": "Does Tesh point to Pax?",
+   "kind": "edge_true",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "No. The extracted graph has no direct arrow between Tesh and Pax in either direction.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "tesh",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_27.png#5",
+   "question": "Which entities lead to Pax, directly or indirectly?",
+   "kind": "ancestors",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Quan",
+     "Tesh"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "Quan \u2014 everything upstream of Pax.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "krell",
+      "blick"
+     ],
+     [
+      "tesh",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_27.png#6",
+   "question": "What is downstream of Tesh, directly or indirectly?",
+   "kind": "descendants",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Pax",
+     "Rulo"
+    ]
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Pax, Krell, Rulo",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "krell",
+      "blick"
+     ],
+     [
+      "tesh",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_27.png#7",
+   "question": "Where does the diagram start (no arrows coming in)?",
+   "kind": "sources",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Quan",
+     "Tesh"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "The starting point(s) (no incoming arrows): Quan.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "krell",
+      "blick"
+     ],
+     [
+      "tesh",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_27.png#8",
+   "question": "Which entities have no outgoing arrows?",
+   "kind": "sinks",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Blick",
+     "Rulo"
+    ]
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "The end point(s) (no outgoing arrows): Rulo and Krell.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "krell",
+      "blick"
+     ],
+     [
+      "tesh",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_27.png#9",
+   "question": "How many arrows point into Pax?",
+   "kind": "count_in",
+   "gold": {
+    "type": "count",
+    "value": 2
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "1 arrow(s) point into Pax in the extracted graph.",
+   "cause": "missing arrow",
+   "detail": {
+    "arrows": [
+     [
+      "tesh",
+      "pax"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pilot",
+   "qid": "diagram_27.png#10",
+   "question": "What points to Tesh?",
+   "kind": "unsupported_no_edge",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Quan and Pax.",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_01_one_reversed.png#2",
+   "question": "What eats the Grasshopper?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Frog and Snake",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_01_one_reversed.png#3",
+   "question": "What does the Frog eat?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Grasshopper",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_02_one_reversed.png#2",
+   "question": "What eats the Zooplankton?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Small fish and Zooplankton.",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_02_one_reversed.png#3",
+   "question": "What does the Small fish eat?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Zooplankton",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_03_one_reversed.png#2",
+   "question": "What comes right after Condensation?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Precipitation",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_03_one_reversed.png#3",
+   "question": "What comes right before Precipitation?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Condensation",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_04_one_reversed.png#2",
+   "question": "What comes right after Caterpillar?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Pupa",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_04_one_reversed.png#3",
+   "question": "What comes right before Pupa?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Caterpillar",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_05_one_reversed.png#3",
+   "question": "What comes right before Flower?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Seedling",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_06_one_reversed.png#2",
+   "question": "What comes right after R. ventricle?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Lungs",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_06_one_reversed.png#3",
+   "question": "What comes right before Lungs?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "R. ventricle",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_07_original.png#5",
+   "question": "Can you get from Mouth to Large intestine by following the arrows?",
+   "kind": "path",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "Mouth directly feeds into: Esophagus.",
+   "cause": "OCR misread",
+   "detail": {
+    "entity": "large intestine",
+    "read_as": "arge intestine"
+   },
+   "figure": "docs/figures/failure_case_3.png"
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_07_one_reversed.png#2",
+   "question": "What comes right after Esophagus?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Stomach",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_07_one_reversed.png#3",
+   "question": "What comes right before Stomach?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Esophagus",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_07_one_reversed.png#5",
+   "question": "Can you get from Mouth to Large intestine by following the arrows?",
+   "kind": "path",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "path": "graph",
+   "query_status": "answered",
+   "answer": "Mouth directly feeds into: Esophagus.",
+   "cause": "OCR misread",
+   "detail": {
+    "entity": "large intestine",
+    "read_as": "arge intestine"
+   }
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_07_all_reversed.png#5",
+   "question": "Can you get from Mouth to Large intestine by following the arrows?",
+   "kind": "path",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Yes, you can get from Mouth to Large intestine by following the arrows.",
+   "cause": "OCR misread",
+   "detail": {
+    "entity": "large intestine",
+    "read_as": "arge intestine"
+   }
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_08_one_reversed.png#2",
+   "question": "What comes right after S phase?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "G2 phase",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_08_one_reversed.png#3",
+   "question": "What comes right before G2 phase?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "S phase",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_09_one_reversed.png#2",
+   "question": "What comes right after mRNA?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Protein",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_09_one_reversed.png#3",
+   "question": "What comes right before Ribosome?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "mRNA",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_10_one_reversed.png#2",
+   "question": "What comes right after Sediment?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Sedimentary rock",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_10_one_reversed.png#3",
+   "question": "What comes right before Sed. rock?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Metam. rock",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_11_one_reversed.png#2",
+   "question": "What comes right after Protostar?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Main sequence",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_11_one_reversed.png#3",
+   "question": "What comes right before Main sequence?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Protostar",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_12_one_reversed.png#2",
+   "question": "What comes right after Transformer?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Substation",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_12_one_reversed.png#3",
+   "question": "What comes right before Power lines?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Transformer",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_13_one_reversed.png#2",
+   "question": "What comes right after Lexer?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Parser",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_13_one_reversed.png#3",
+   "question": "What comes right before Parser?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Lexer",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_14_one_reversed.png#2",
+   "question": "What comes right after DNS server?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Web server and Database",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_14_one_reversed.png#3",
+   "question": "What comes right before Web server?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "DNS server",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_15_one_reversed.png#2",
+   "question": "What comes right after Design?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Implement",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_15_one_reversed.png#3",
+   "question": "What comes right before Implement?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Design",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_16_one_reversed.png#2",
+   "question": "What comes right after Hypothesis?",
+   "kind": "successors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Experiment",
+   "cause": "routing",
+   "detail": {}
+  },
+  {
+   "set": "counterfactual",
+   "qid": "cf_16_one_reversed.png#3",
+   "question": "What comes right before Experiment?",
+   "kind": "predecessors",
+   "gold": {
+    "type": "abstain"
+   },
+   "path": "E2",
+   "query_status": "abstained",
+   "answer": "Hypothesis",
+   "cause": "routing",
+   "detail": {}
+  }
+ ]
+}

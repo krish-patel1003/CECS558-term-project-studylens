@@ -538,3 +538,62 @@ p < 0.001). For example, removing edges on the pilot loses 122 questions and gai
      0.346. This matches the grouping model's own validation (82.3% vs 70.0%, §2 of the spec).
    - Picture regions add +0.009 arrow F1 and the v2 linker +0.005. Each is small; together they are the
      +0.015 measured in §2. That difference is not significant: the P3 − P2 CI is [−0.017, 0.058].
+
+## 9. Failure analysis (Phase 3, E-E)
+
+I analysed every wrong answer of the full Phase 3 system, under the app's routed policy, on the two
+sets where the true graph and every answer are available. That is 85 failures out of 577 questions:
+51 of 304 on the pilot and 34 of 273 on the counterfactual set.
+
+The script is `scripts/failure_analysis.py`, and the results are in `results/failure_analysis.json`
+(the data is synthetic, so the questions and answers are included).
+
+Each failure records two things:
+- **the path:** whether the graph query answered (32) or the question fell back to the image-only
+  model, which then answered wrongly (53);
+- **the root cause**, checked against the true graph.
+
+I reviewed all 85 by hand. That review corrected two rules of the classifier:
+- An arrow whose end is a part OCR never read is a missing part, not a missing arrow.
+- A correct "not shown" from the graph counts as routing, whatever else is missing.
+
+| Root cause | Failures | Pilot | Counterfactual | Answered by the graph | What would fix it |
+|---|---|---|---|---|---|
+| **Routing:** the graph correctly found no arrow, but the question went to E2, which answered from memory | **43** (51%) | 12 | 31 | 0 | Keep a rule-parsed "not shown" when the detector is confident (E3-abs: 98.9% on every counterfactual version, §6) |
+| **Missing arrow** | **34** (40%) | 34 | 0 | 27 | Detector recall on **crossing arrows** (below) |
+| Missing part (OCR did not read a single-letter box) | 3 | 3 | 0 | 3 | OCR at a higher input resolution |
+| OCR misread ("_arge intestine") | 3 | 0 | 3 | 2 | Fuzzy matching of question entities to labels |
+| Rule gap ("How large is a water flea?": E2 guesses instead of "not shown") | 2 | 2 | 0 | 0 | An abstain rule for non-structural questions about a figure |
+| Reversed arrow, spurious arrow, merged label, parser misread | 0 | | | | |
+
+"Explanation contradicts the fact" needs the cached explanations from Colab and is covered by the
+hallucination audit (E-F).
+
+**Missed arrows are crossing arrows.** I counted every true arrow whose two parts we read:
+- all 13 missed arrows cross another arrow;
+- of the 313 arrows found, only 13 (4%) cross one.
+
+So the detector finds every arrow that crosses nothing, but only half of the crossing ones. Those 13
+missed arrows cause the 34 missing-arrow failures, because whole-graph questions ("what is
+downstream", "which boxes are end points") fail whenever any arrow is missing.
+
+The fix is specific: add crossing connectors to the synthetic training generator (`synth_arrows.py`
+draws none), and check that the mask head does not merge two crossing arrows into one.
+
+**The three cases** (green = arrow found, red = true arrow missed, orange = arrow not in the figure):
+1. `docs/figures/failure_case_1.png`, a missing arrow. "What points to Krell?" The two arrows into and
+   out of Krell cross the Quan→Tesh arrow and were not detected. The graph finds no supporting arrow,
+   so the question goes to E2, which answers "Quan, Dube and Tesh" (true answer: Dube).
+2. `docs/figures/failure_case_2.png`, routing. A reversed food chain from the Phase 2 pilot. The graph
+   is entirely correct and has no arrow into Wolf. The routed policy still lets E2 answer, and it says
+   "Deer and Rabbit", the textbook answer.
+3. `docs/figures/failure_case_3.png`, an OCR misread. "Large intestine" is read as "_arge intestine", so
+   the question's entity matches no part and the path question cannot be answered from the graph.
+
+**What it means.**
+- No failure on these sets comes from the query or reasoning layer on a correct graph, and none from a
+  reversed or spurious arrow. The detector's errors are only misses, and only on crossing arrows.
+- Half of the failures are a policy choice: the routed policy, tuned on AI2D. A confidence-gated "not
+  shown" would remove them.
+- On real AI2D figures, the picture is different (§7). There, the query layer (question coverage) and
+  label recovery dominate.
