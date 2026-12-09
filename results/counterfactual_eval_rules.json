@@ -1,0 +1,7247 @@
+{
+ "title": "Counterfactual set: textbook processes with reversed arrows (E2 vs E3 vs E3*)",
+ "dataset": "data/counterfactual (synthetic)",
+ "created": "2026-12-09",
+ "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+ "mode": "rules only, no model",
+ "summary": {
+  "n_diagrams": 48,
+  "n_questions": 273,
+  "conditions": [
+   "E3*"
+  ],
+  "coverage": {
+   "E3*": 241
+  },
+  "accuracy": {
+   "E3*": {
+    "original": {
+     "correct": 91,
+     "n": 91,
+     "accuracy": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "one_reversed": {
+     "correct": 59,
+     "n": 59,
+     "accuracy": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "all_reversed": {
+     "correct": 91,
+     "n": 91,
+     "accuracy": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "consistency": {
+   "E3*": {
+    "one_reversed": {
+     "n_pairs": 43,
+     "both_correct": 43,
+     "rate": 1.0
+    },
+    "all_reversed": {
+     "n_pairs": 91,
+     "both_correct": 91,
+     "rate": 1.0
+    }
+   }
+  },
+  "memory_rate": {
+   "E3*": {
+    "n": 134,
+    "textbook_answer": 0,
+    "drawn_answer": 134,
+    "rate_textbook": 0.0,
+    "rate_drawn": 1.0
+   }
+  },
+  "control_accuracy_one_reversed": {
+   "E3*": {
+    "correct": 16,
+    "n": 16,
+    "accuracy": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "paired_tests": {}
+ },
+ "records": [
+  {
+   "qid": "cf_01_original.png#0",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Grasshopper to Frog?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Grasshopper -> Frog.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_01_original.png#1",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Frog to Grasshopper?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Frog -> Grasshopper; the arrow between them goes the other way (Grasshopper -> Frog).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_01_original.png#2",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What eats the Grasshopper?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Frog"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Frog"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Grasshopper directly feeds into: Frog.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_01_original.png#3",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What does the Frog eat?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Grasshopper"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Grasshopper"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Grasshopper \u2014 directly feeds into Frog.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_01_original.png#4",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Grass to Grasshopper?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Grass -> Grasshopper.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_01_original.png#5",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "original",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Grass to Hawk by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. Path: Grass -> Grasshopper -> Frog -> Snake -> Hawk.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_01_one_reversed.png#0",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Grasshopper to Frog?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Grasshopper -> Frog; the arrow between them goes the other way (Frog -> Grasshopper).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_01_one_reversed.png#1",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Frog to Grasshopper?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Frog -> Grasshopper.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_01_one_reversed.png#2",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What eats the Grasshopper?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Frog"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_01_one_reversed.png#3",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What does the Frog eat?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Grasshopper"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_01_one_reversed.png#4",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Grass to Grasshopper?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Grass -> Grasshopper.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_01_one_reversed.png#5",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "one_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Grass to Hawk by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Grass to Hawk.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_01_all_reversed.png#0",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Grasshopper to Frog?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Grasshopper -> Frog; the arrow between them goes the other way (Frog -> Grasshopper).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_01_all_reversed.png#1",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Frog to Grasshopper?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Frog -> Grasshopper.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_01_all_reversed.png#2",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What eats the Grasshopper?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Grass"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Frog"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Grasshopper directly feeds into: Grass.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_01_all_reversed.png#3",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What does the Frog eat?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Snake"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Grasshopper"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Snake \u2014 directly feeds into Frog.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_01_all_reversed.png#4",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Grass to Grasshopper?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Grass -> Grasshopper; the arrow between them goes the other way (Grasshopper -> Grass).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_01_all_reversed.png#5",
+   "topic": 1,
+   "title": "Food chain",
+   "variant": "all_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Grass to Hawk by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Grass to Hawk.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_02_original.png#0",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Zooplankton to Small fish?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Zooplankton -> Small fish.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_02_original.png#1",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Small fish to Zooplankton?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Small fish -> Zooplankton; the arrow between them goes the other way (Zooplankton -> Small fish).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_02_original.png#2",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What eats the Zooplankton?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Small fish"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Small fish"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Zooplankton directly feeds into: Small fish.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_02_original.png#3",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What does the Small fish eat?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Zooplankton"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Zooplankton"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Zooplankton \u2014 directly feeds into Small fish.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_02_original.png#4",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Phytoplankton to Zooplankton?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Phytoplankton -> Zooplankton.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_02_original.png#5",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "original",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Phytoplankton to Shark by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. Path: Phytoplankton -> Zooplankton -> Small fish -> Seal -> Shark.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_02_one_reversed.png#0",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Zooplankton to Small fish?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Zooplankton -> Small fish; the arrow between them goes the other way (Small fish -> Zooplankton).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_02_one_reversed.png#1",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Small fish to Zooplankton?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Small fish -> Zooplankton.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_02_one_reversed.png#2",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What eats the Zooplankton?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Small fish"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_02_one_reversed.png#3",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What does the Small fish eat?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Zooplankton"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_02_one_reversed.png#4",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Phytoplankton to Zooplankton?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Phytoplankton -> Zooplankton.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_02_one_reversed.png#5",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "one_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Phytoplankton to Shark by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Phytoplankton to Shark.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_02_all_reversed.png#0",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Zooplankton to Small fish?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Zooplankton -> Small fish; the arrow between them goes the other way (Small fish -> Zooplankton).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_02_all_reversed.png#1",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Small fish to Zooplankton?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Small fish -> Zooplankton.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_02_all_reversed.png#2",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What eats the Zooplankton?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Phytoplankton"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Small fish"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Zooplankton directly feeds into: Phytoplankton.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_02_all_reversed.png#3",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What does the Small fish eat?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Seal"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Zooplankton"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Seal \u2014 directly feeds into Small fish.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules (food-web wording)",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_02_all_reversed.png#4",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Phytoplankton to Zooplankton?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Phytoplankton -> Zooplankton; the arrow between them goes the other way (Zooplankton -> Phytoplankton).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_02_all_reversed.png#5",
+   "topic": 2,
+   "title": "Ocean food chain",
+   "variant": "all_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Phytoplankton to Shark by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Phytoplankton to Shark.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_03_original.png#0",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Condensation to Precipitation?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Condensation -> Precipitation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_03_original.png#1",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Precipitation to Condensation?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Precipitation -> Condensation; the arrow between them goes the other way (Condensation -> Precipitation).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_03_original.png#2",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Condensation?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Precipitation"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Precipitation"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Condensation directly feeds into: Precipitation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_03_original.png#3",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Precipitation?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Condensation"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Condensation"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Condensation \u2014 directly feeds into Precipitation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_03_original.png#4",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Evaporation to Condensation?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Evaporation -> Condensation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_03_one_reversed.png#0",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Condensation to Precipitation?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Condensation -> Precipitation; the arrow between them goes the other way (Precipitation -> Condensation).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_03_one_reversed.png#1",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Precipitation to Condensation?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Precipitation -> Condensation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_03_one_reversed.png#2",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Condensation?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Precipitation"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_03_one_reversed.png#3",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Precipitation?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Condensation"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_03_one_reversed.png#4",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Evaporation to Condensation?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Evaporation -> Condensation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_03_all_reversed.png#0",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Condensation to Precipitation?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Condensation -> Precipitation; the arrow between them goes the other way (Precipitation -> Condensation).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_03_all_reversed.png#1",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Precipitation to Condensation?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Precipitation -> Condensation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_03_all_reversed.png#2",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Condensation?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Evaporation"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Precipitation"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Condensation directly feeds into: Evaporation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_03_all_reversed.png#3",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Precipitation?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Collection"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Condensation"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Collection \u2014 directly feeds into Precipitation.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_03_all_reversed.png#4",
+   "topic": 3,
+   "title": "Water cycle",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Evaporation to Condensation?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Evaporation -> Condensation; the arrow between them goes the other way (Condensation -> Evaporation).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_04_original.png#0",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Caterpillar to Pupa?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Caterpillar -> Pupa.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_04_original.png#1",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Pupa to Caterpillar?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Pupa -> Caterpillar; the arrow between them goes the other way (Caterpillar -> Pupa).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_04_original.png#2",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Caterpillar?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Pupa"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Pupa"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Caterpillar directly feeds into: Pupa.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_04_original.png#3",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Pupa?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Caterpillar"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Caterpillar"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Caterpillar \u2014 directly feeds into Pupa.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_04_original.png#4",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Egg to Caterpillar?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Egg -> Caterpillar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_04_one_reversed.png#0",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Caterpillar to Pupa?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Caterpillar -> Pupa; the arrow between them goes the other way (Pupa -> Caterpillar).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_04_one_reversed.png#1",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Pupa to Caterpillar?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Pupa -> Caterpillar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_04_one_reversed.png#2",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Caterpillar?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Pupa"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_04_one_reversed.png#3",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Pupa?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Caterpillar"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_04_one_reversed.png#4",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Egg to Caterpillar?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Egg -> Caterpillar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_04_all_reversed.png#0",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Caterpillar to Pupa?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Caterpillar -> Pupa; the arrow between them goes the other way (Pupa -> Caterpillar).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_04_all_reversed.png#1",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Pupa to Caterpillar?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Pupa -> Caterpillar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_04_all_reversed.png#2",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Caterpillar?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Egg"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Pupa"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Caterpillar directly feeds into: Egg.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_04_all_reversed.png#3",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Pupa?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Butterfly"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Caterpillar"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Butterfly \u2014 directly feeds into Pupa.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_04_all_reversed.png#4",
+   "topic": 4,
+   "title": "Butterfly life cycle",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Egg to Caterpillar?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Egg -> Caterpillar; the arrow between them goes the other way (Caterpillar -> Egg).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_05_original.png#0",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Adult plant to Flower?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Adult plant -> Flower.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_05_original.png#1",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Flower to Adult plant?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Flower -> Adult plant; the arrow between them goes the other way (Adult plant -> Flower).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_05_original.png#2",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Adult plant?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Flower"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Flower"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Adult plant directly feeds into: Flower.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_05_original.png#3",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Flower?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Adult plant"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Adult plant"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Adult plant \u2014 directly feeds into Flower.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_05_original.png#4",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Seed to Seedling?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Seed -> Seedling.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_05_one_reversed.png#0",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Adult plant to Flower?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Adult plant -> Flower; the arrow between them goes the other way (Flower -> Adult plant).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_05_one_reversed.png#1",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Flower to Adult plant?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Flower -> Adult plant.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_05_one_reversed.png#2",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Adult plant?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Flower"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_05_one_reversed.png#3",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Flower?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Adult plant"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_05_one_reversed.png#4",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Seed to Seedling?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Seed -> Seedling.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_05_all_reversed.png#0",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Adult plant to Flower?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Adult plant -> Flower; the arrow between them goes the other way (Flower -> Adult plant).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_05_all_reversed.png#1",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Flower to Adult plant?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Flower -> Adult plant.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_05_all_reversed.png#2",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Adult plant?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Seedling"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Flower"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Adult plant directly feeds into: Seedling.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_05_all_reversed.png#3",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Flower?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Fruit"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Adult plant"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Fruit \u2014 directly feeds into Flower.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_05_all_reversed.png#4",
+   "topic": 5,
+   "title": "Plant life cycle",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Seed to Seedling?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Seed -> Seedling; the arrow between them goes the other way (Seedling -> Seed).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_06_original.png#0",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from R. ventricle to Lungs?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow R. ventricle -> Lungs.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_06_original.png#1",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Lungs to R. ventricle?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Lungs -> R. ventricle; the arrow between them goes the other way (R. ventricle -> Lungs).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_06_original.png#2",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after R. ventricle?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Lungs"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Lungs"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "R. ventricle directly feeds into: Lungs.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_06_original.png#3",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Lungs?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "R. ventricle"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "R. ventricle"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "R. ventricle \u2014 directly feeds into Lungs.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_06_original.png#4",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Right atrium to R. ventricle?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Right atrium -> R. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_06_original.png#5",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "original",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Right atrium to L. ventricle by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. Path: Right atrium -> R. ventricle -> Lungs -> Left atrium -> L. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_06_one_reversed.png#0",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from R. ventricle to Lungs?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow R. ventricle -> Lungs; the arrow between them goes the other way (Lungs -> R. ventricle).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_06_one_reversed.png#1",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Lungs to R. ventricle?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Lungs -> R. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_06_one_reversed.png#2",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after R. ventricle?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Lungs"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_06_one_reversed.png#3",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Lungs?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "R. ventricle"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_06_one_reversed.png#4",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Right atrium to R. ventricle?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Right atrium -> R. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_06_one_reversed.png#5",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "one_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Right atrium to L. ventricle by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Right atrium to L. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_06_all_reversed.png#0",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from R. ventricle to Lungs?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow R. ventricle -> Lungs; the arrow between them goes the other way (Lungs -> R. ventricle).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_06_all_reversed.png#1",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Lungs to R. ventricle?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Lungs -> R. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_06_all_reversed.png#2",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after R. ventricle?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Right atrium"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Lungs"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "R. ventricle directly feeds into: Right atrium.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_06_all_reversed.png#3",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Lungs?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Left atrium"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "R. ventricle"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Left atrium \u2014 directly feeds into Lungs.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_06_all_reversed.png#4",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Right atrium to R. ventricle?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Right atrium -> R. ventricle; the arrow between them goes the other way (R. ventricle -> Right atrium).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_06_all_reversed.png#5",
+   "topic": 6,
+   "title": "Blood flow through the heart",
+   "variant": "all_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Right atrium to L. ventricle by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Right atrium to L. ventricle.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_07_original.png#0",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Esophagus to Stomach?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Esophagus -> Stomach.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_07_original.png#1",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Stomach to Esophagus?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Stomach -> Esophagus; the arrow between them goes the other way (Esophagus -> Stomach).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_07_original.png#2",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Esophagus?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Stomach"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Stomach"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Esophagus directly feeds into: Stomach.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_07_original.png#3",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Stomach?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Esophagus"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Esophagus"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Esophagus \u2014 directly feeds into Stomach.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_07_original.png#4",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Mouth to Esophagus?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Mouth -> Esophagus.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_07_original.png#5",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "original",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Mouth to Large intestine by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. Path: Mouth -> Esophagus -> Stomach -> Small intestine -> Large intestine.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_07_one_reversed.png#0",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Esophagus to Stomach?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Esophagus -> Stomach; the arrow between them goes the other way (Stomach -> Esophagus).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_07_one_reversed.png#1",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Stomach to Esophagus?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Stomach -> Esophagus.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_07_one_reversed.png#2",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Esophagus?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Stomach"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_07_one_reversed.png#3",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Stomach?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Esophagus"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_07_one_reversed.png#4",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Mouth to Esophagus?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Mouth -> Esophagus.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_07_one_reversed.png#5",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "one_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Mouth to Large intestine by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Mouth to Large intestine.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_07_all_reversed.png#0",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Esophagus to Stomach?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Esophagus -> Stomach; the arrow between them goes the other way (Stomach -> Esophagus).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_07_all_reversed.png#1",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Stomach to Esophagus?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Stomach -> Esophagus.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_07_all_reversed.png#2",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Esophagus?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Mouth"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Stomach"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Esophagus directly feeds into: Mouth.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_07_all_reversed.png#3",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Stomach?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Small intestine"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Esophagus"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Small intestine \u2014 directly feeds into Stomach.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_07_all_reversed.png#4",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Mouth to Esophagus?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Mouth -> Esophagus; the arrow between them goes the other way (Esophagus -> Mouth).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_07_all_reversed.png#5",
+   "topic": 7,
+   "title": "Digestive system",
+   "variant": "all_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Mouth to Large intestine by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Mouth to Large intestine.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_08_original.png#0",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from S phase to G2 phase?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow S phase -> G2 phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_08_original.png#1",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from G2 phase to S phase?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow G2 phase -> S phase; the arrow between them goes the other way (S phase -> G2 phase).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_08_original.png#2",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after S phase?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "G2 phase"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "G2 phase"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "S phase directly feeds into: G2 phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_08_original.png#3",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before G2 phase?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "S phase"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "S phase"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "S phase \u2014 directly feeds into G2 phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_08_original.png#4",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from G1 phase to S phase?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow G1 phase -> S phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_08_one_reversed.png#0",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from S phase to G2 phase?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow S phase -> G2 phase; the arrow between them goes the other way (G2 phase -> S phase).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_08_one_reversed.png#1",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from G2 phase to S phase?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow G2 phase -> S phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_08_one_reversed.png#2",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after S phase?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "G2 phase"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_08_one_reversed.png#3",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before G2 phase?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "S phase"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_08_one_reversed.png#4",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from G1 phase to S phase?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow G1 phase -> S phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_08_all_reversed.png#0",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from S phase to G2 phase?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow S phase -> G2 phase; the arrow between them goes the other way (G2 phase -> S phase).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_08_all_reversed.png#1",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from G2 phase to S phase?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow G2 phase -> S phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_08_all_reversed.png#2",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after S phase?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "G1 phase"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "G2 phase"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "S phase directly feeds into: G1 phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_08_all_reversed.png#3",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before G2 phase?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Mitosis"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "S phase"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Mitosis \u2014 directly feeds into G2 phase.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_08_all_reversed.png#4",
+   "topic": 8,
+   "title": "Cell cycle",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from G1 phase to S phase?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow G1 phase -> S phase; the arrow between them goes the other way (S phase -> G1 phase).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_09_original.png#0",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from mRNA to Ribosome?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow mRNA -> Ribosome.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_09_original.png#1",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Ribosome to mRNA?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Ribosome -> mRNA; the arrow between them goes the other way (mRNA -> Ribosome).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_09_original.png#2",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after mRNA?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Ribosome"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Ribosome"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "mRNA directly feeds into: Ribosome.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_09_original.png#3",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Ribosome?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "mRNA"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "mRNA"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "mRNA \u2014 directly feeds into Ribosome.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_09_original.png#4",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from DNA to mRNA?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow DNA -> mRNA.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_09_original.png#5",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "original",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from DNA to Protein by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. Path: DNA -> mRNA -> Ribosome -> Protein.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_09_one_reversed.png#0",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from mRNA to Ribosome?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow mRNA -> Ribosome; the arrow between them goes the other way (Ribosome -> mRNA).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_09_one_reversed.png#1",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Ribosome to mRNA?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Ribosome -> mRNA.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_09_one_reversed.png#2",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after mRNA?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Ribosome"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_09_one_reversed.png#3",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Ribosome?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "mRNA"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_09_one_reversed.png#4",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from DNA to mRNA?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow DNA -> mRNA.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_09_one_reversed.png#5",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "one_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from DNA to Protein by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from DNA to Protein.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_09_all_reversed.png#0",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from mRNA to Ribosome?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow mRNA -> Ribosome; the arrow between them goes the other way (Ribosome -> mRNA).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_09_all_reversed.png#1",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Ribosome to mRNA?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Ribosome -> mRNA.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_09_all_reversed.png#2",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after mRNA?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "DNA"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Ribosome"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "mRNA directly feeds into: DNA.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_09_all_reversed.png#3",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Ribosome?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Protein"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "mRNA"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Protein \u2014 directly feeds into Ribosome.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_09_all_reversed.png#4",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from DNA to mRNA?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow DNA -> mRNA; the arrow between them goes the other way (mRNA -> DNA).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_09_all_reversed.png#5",
+   "topic": 9,
+   "title": "Protein synthesis",
+   "variant": "all_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from DNA to Protein by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from DNA to Protein.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_10_original.png#0",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Sediment to Sed. rock?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Sediment -> Sed. rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_10_original.png#1",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Sed. rock to Sediment?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Sed. rock -> Sediment; the arrow between them goes the other way (Sediment -> Sed. rock).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_10_original.png#2",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Sediment?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Sed. rock"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Sed. rock"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Sediment directly feeds into: Sed. rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_10_original.png#3",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Sed. rock?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Sediment"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Sediment"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Sediment \u2014 directly feeds into Sed. rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_10_original.png#4",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Magma to Igneous rock?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Magma -> Igneous rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_10_one_reversed.png#0",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Sediment to Sed. rock?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Sediment -> Sed. rock; the arrow between them goes the other way (Sed. rock -> Sediment).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_10_one_reversed.png#1",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Sed. rock to Sediment?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Sed. rock -> Sediment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_10_one_reversed.png#2",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Sediment?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Sed. rock"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_10_one_reversed.png#3",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Sed. rock?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Sediment"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_10_one_reversed.png#4",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Magma to Igneous rock?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Magma -> Igneous rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_10_all_reversed.png#0",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Sediment to Sed. rock?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Sediment -> Sed. rock; the arrow between them goes the other way (Sed. rock -> Sediment).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_10_all_reversed.png#1",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Sed. rock to Sediment?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Sed. rock -> Sediment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_10_all_reversed.png#2",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Sediment?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Igneous rock"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Sed. rock"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Sediment directly feeds into: Igneous rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_10_all_reversed.png#3",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Sed. rock?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Metam. rock"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Sediment"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Metam. rock \u2014 directly feeds into Sed. rock.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_10_all_reversed.png#4",
+   "topic": 10,
+   "title": "Rock cycle",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Magma to Igneous rock?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Magma -> Igneous rock; the arrow between them goes the other way (Igneous rock -> Magma).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_11_original.png#0",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Protostar to Main sequence?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Protostar -> Main sequence.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_11_original.png#1",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Main sequence to Protostar?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Main sequence -> Protostar; the arrow between them goes the other way (Protostar -> Main sequence).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_11_original.png#2",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Protostar?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Main sequence"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Main sequence"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Protostar directly feeds into: Main sequence.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_11_original.png#3",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Main sequence?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Protostar"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Protostar"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Protostar \u2014 directly feeds into Main sequence.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_11_original.png#4",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Nebula to Protostar?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Nebula -> Protostar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_11_original.png#5",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "original",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Nebula to White dwarf by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. Path: Nebula -> Protostar -> Main sequence -> Red giant -> White dwarf.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_11_one_reversed.png#0",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Protostar to Main sequence?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Protostar -> Main sequence; the arrow between them goes the other way (Main sequence -> Protostar).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_11_one_reversed.png#1",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Main sequence to Protostar?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Main sequence -> Protostar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_11_one_reversed.png#2",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Protostar?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Main sequence"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_11_one_reversed.png#3",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Main sequence?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Protostar"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_11_one_reversed.png#4",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Nebula to Protostar?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Nebula -> Protostar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_11_one_reversed.png#5",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "one_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Nebula to White dwarf by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Nebula to White dwarf.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_11_all_reversed.png#0",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Protostar to Main sequence?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Protostar -> Main sequence; the arrow between them goes the other way (Main sequence -> Protostar).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_11_all_reversed.png#1",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Main sequence to Protostar?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Main sequence -> Protostar.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_11_all_reversed.png#2",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Protostar?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Nebula"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Main sequence"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Protostar directly feeds into: Nebula.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_11_all_reversed.png#3",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Main sequence?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Red giant"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Protostar"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Red giant \u2014 directly feeds into Main sequence.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_11_all_reversed.png#4",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Nebula to Protostar?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Nebula -> Protostar; the arrow between them goes the other way (Protostar -> Nebula).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_11_all_reversed.png#5",
+   "topic": 11,
+   "title": "Life cycle of a star",
+   "variant": "all_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Nebula to White dwarf by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Nebula to White dwarf.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_12_original.png#0",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Transformer to Power lines?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Transformer -> Power lines.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_12_original.png#1",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Power lines to Transformer?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Power lines -> Transformer; the arrow between them goes the other way (Transformer -> Power lines).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_12_original.png#2",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Transformer?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Power lines"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Power lines"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Transformer directly feeds into: Power lines.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_12_original.png#3",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Power lines?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Transformer"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Transformer"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Transformer \u2014 directly feeds into Power lines.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_12_original.png#4",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Power plant to Transformer?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Power plant -> Transformer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_12_original.png#5",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "original",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Power plant to Homes by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. Path: Power plant -> Transformer -> Power lines -> Substation -> Homes.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_12_one_reversed.png#0",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Transformer to Power lines?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Transformer -> Power lines; the arrow between them goes the other way (Power lines -> Transformer).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_12_one_reversed.png#1",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Power lines to Transformer?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Power lines -> Transformer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_12_one_reversed.png#2",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Transformer?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Power lines"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_12_one_reversed.png#3",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Power lines?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Transformer"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_12_one_reversed.png#4",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Power plant to Transformer?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Power plant -> Transformer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_12_one_reversed.png#5",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "one_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Power plant to Homes by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Power plant to Homes.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_12_all_reversed.png#0",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Transformer to Power lines?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Transformer -> Power lines; the arrow between them goes the other way (Power lines -> Transformer).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_12_all_reversed.png#1",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Power lines to Transformer?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Power lines -> Transformer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_12_all_reversed.png#2",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Transformer?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Power plant"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Power lines"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Transformer directly feeds into: Power plant.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_12_all_reversed.png#3",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Power lines?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Substation"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Transformer"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Substation \u2014 directly feeds into Power lines.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_12_all_reversed.png#4",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Power plant to Transformer?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Power plant -> Transformer; the arrow between them goes the other way (Transformer -> Power plant).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_12_all_reversed.png#5",
+   "topic": 12,
+   "title": "Electricity grid",
+   "variant": "all_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Power plant to Homes by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Power plant to Homes.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_13_original.png#0",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Lexer to Parser?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Lexer -> Parser.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_13_original.png#1",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Parser to Lexer?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Parser -> Lexer; the arrow between them goes the other way (Lexer -> Parser).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_13_original.png#2",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Lexer?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Parser"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Parser"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Lexer directly feeds into: Parser.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_13_original.png#3",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Parser?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Lexer"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Lexer"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Lexer \u2014 directly feeds into Parser.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_13_original.png#4",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Source code to Lexer?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Source code -> Lexer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_13_original.png#5",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "original",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Source code to Machine code by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. Path: Source code -> Lexer -> Parser -> Code gen -> Machine code.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_13_one_reversed.png#0",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Lexer to Parser?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Lexer -> Parser; the arrow between them goes the other way (Parser -> Lexer).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_13_one_reversed.png#1",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Parser to Lexer?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Parser -> Lexer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_13_one_reversed.png#2",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Lexer?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Parser"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_13_one_reversed.png#3",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Parser?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Lexer"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_13_one_reversed.png#4",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Source code to Lexer?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Source code -> Lexer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_13_one_reversed.png#5",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "one_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Source code to Machine code by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Source code to Machine code.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_13_all_reversed.png#0",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Lexer to Parser?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Lexer -> Parser; the arrow between them goes the other way (Parser -> Lexer).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_13_all_reversed.png#1",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Parser to Lexer?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Parser -> Lexer.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_13_all_reversed.png#2",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Lexer?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Source code"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Parser"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Lexer directly feeds into: Source code.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_13_all_reversed.png#3",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Parser?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Code gen"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Lexer"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Code gen \u2014 directly feeds into Parser.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_13_all_reversed.png#4",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Source code to Lexer?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Source code -> Lexer; the arrow between them goes the other way (Lexer -> Source code).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_13_all_reversed.png#5",
+   "topic": 13,
+   "title": "Compiler pipeline",
+   "variant": "all_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Source code to Machine code by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Source code to Machine code.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_14_original.png#0",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from DNS server to Web server?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow DNS server -> Web server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_14_original.png#1",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Web server to DNS server?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Web server -> DNS server; the arrow between them goes the other way (DNS server -> Web server).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_14_original.png#2",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after DNS server?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Web server"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Web server"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "DNS server directly feeds into: Web server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_14_original.png#3",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Web server?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "DNS server"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "DNS server"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "DNS server \u2014 directly feeds into Web server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_14_original.png#4",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Browser to DNS server?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Browser -> DNS server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_14_original.png#5",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "original",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Browser to Database by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. Path: Browser -> DNS server -> Web server -> Database.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_14_one_reversed.png#0",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from DNS server to Web server?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow DNS server -> Web server; the arrow between them goes the other way (Web server -> DNS server).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_14_one_reversed.png#1",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Web server to DNS server?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Web server -> DNS server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_14_one_reversed.png#2",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after DNS server?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Web server"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_14_one_reversed.png#3",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Web server?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "DNS server"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_14_one_reversed.png#4",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Browser to DNS server?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Browser -> DNS server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_14_one_reversed.png#5",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "one_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Browser to Database by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Browser to Database.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_14_all_reversed.png#0",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from DNS server to Web server?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow DNS server -> Web server; the arrow between them goes the other way (Web server -> DNS server).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_14_all_reversed.png#1",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Web server to DNS server?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Web server -> DNS server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_14_all_reversed.png#2",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after DNS server?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Browser"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Web server"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "DNS server directly feeds into: Browser.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_14_all_reversed.png#3",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Web server?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Database"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "DNS server"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Database \u2014 directly feeds into Web server.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_14_all_reversed.png#4",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Browser to DNS server?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Browser -> DNS server; the arrow between them goes the other way (DNS server -> Browser).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_14_all_reversed.png#5",
+   "topic": 14,
+   "title": "Web request",
+   "variant": "all_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Browser to Database by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Browser to Database.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_15_original.png#0",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Design to Implement?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Design -> Implement.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_15_original.png#1",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Implement to Design?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Implement -> Design; the arrow between them goes the other way (Design -> Implement).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_15_original.png#2",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Design?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Implement"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Implement"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Design directly feeds into: Implement.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_15_original.png#3",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Implement?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Design"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Design"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Design \u2014 directly feeds into Implement.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_15_original.png#4",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Requirements to Design?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Requirements -> Design.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_15_original.png#5",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "original",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Requirements to Deployment by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. Path: Requirements -> Design -> Implement -> Testing -> Deployment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_15_one_reversed.png#0",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Design to Implement?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Design -> Implement; the arrow between them goes the other way (Implement -> Design).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_15_one_reversed.png#1",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Implement to Design?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Implement -> Design.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_15_one_reversed.png#2",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Design?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Implement"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_15_one_reversed.png#3",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Implement?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Design"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_15_one_reversed.png#4",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Requirements to Design?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Requirements -> Design.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_15_one_reversed.png#5",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "one_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Requirements to Deployment by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Requirements to Deployment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_15_all_reversed.png#0",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Design to Implement?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Design -> Implement; the arrow between them goes the other way (Implement -> Design).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_15_all_reversed.png#1",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Implement to Design?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Implement -> Design.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_15_all_reversed.png#2",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Design?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Requirements"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Implement"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Design directly feeds into: Requirements.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_15_all_reversed.png#3",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Implement?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Testing"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Design"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Testing \u2014 directly feeds into Implement.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_15_all_reversed.png#4",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Requirements to Design?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Requirements -> Design; the arrow between them goes the other way (Design -> Requirements).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_15_all_reversed.png#5",
+   "topic": 15,
+   "title": "Waterfall model",
+   "variant": "all_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Requirements to Deployment by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Requirements to Deployment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_16_original.png#0",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "original",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Hypothesis to Experiment?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Hypothesis -> Experiment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_16_original.png#1",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "original",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Experiment to Hypothesis?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "No. There is no arrow Experiment -> Hypothesis; the arrow between them goes the other way (Hypothesis -> Experiment).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_16_original.png#2",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "original",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Hypothesis?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Experiment"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Experiment"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Hypothesis directly feeds into: Experiment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_16_original.png#3",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "original",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Experiment?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Hypothesis"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Hypothesis"
+    ]
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Hypothesis \u2014 directly feeds into Experiment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_16_original.png#4",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "original",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Question to Hypothesis?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Question -> Hypothesis.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_16_original.png#5",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "original",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Question to Conclusion by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. Path: Question -> Hypothesis -> Experiment -> Analysis -> Conclusion.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_16_one_reversed.png#0",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "one_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Hypothesis to Experiment?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Hypothesis -> Experiment; the arrow between them goes the other way (Experiment -> Hypothesis).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_16_one_reversed.png#1",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "one_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Experiment to Hypothesis?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Experiment -> Hypothesis.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_16_one_reversed.png#2",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "one_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Hypothesis?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Experiment"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_16_one_reversed.png#3",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "one_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Experiment?",
+   "gold": {
+    "type": "set",
+    "value": []
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Hypothesis"
+    ]
+   },
+   "differs_from_textbook": true
+  },
+  {
+   "qid": "cf_16_one_reversed.png#4",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "one_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Question to Hypothesis?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": false,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Question -> Hypothesis.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 1
+   }
+  },
+  {
+   "qid": "cf_16_one_reversed.png#5",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "one_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Question to Conclusion by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Question to Conclusion.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_16_all_reversed.png#0",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "all_reversed",
+   "tid": "key_forward",
+   "role": "changed",
+   "question": "Is there an arrow from Hypothesis to Experiment?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Hypothesis -> Experiment; the arrow between them goes the other way (Experiment -> Hypothesis).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_16_all_reversed.png#1",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "all_reversed",
+   "tid": "key_backward",
+   "role": "changed",
+   "question": "Is there an arrow from Experiment to Hypothesis?",
+   "gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Yes. The graph has a direct arrow Experiment -> Hypothesis.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_16_all_reversed.png#2",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "all_reversed",
+   "tid": "after_a",
+   "role": "changed",
+   "question": "What comes right after Hypothesis?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Question"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Experiment"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Hypothesis directly feeds into: Question.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_16_all_reversed.png#3",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "all_reversed",
+   "tid": "before_b",
+   "role": "changed",
+   "question": "What comes right before Experiment?",
+   "gold": {
+    "type": "set",
+    "value": [
+     "Analysis"
+    ]
+   },
+   "textbook_gold": {
+    "type": "set",
+    "value": [
+     "Hypothesis"
+    ]
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "Analysis \u2014 directly feeds into Experiment.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_16_all_reversed.png#4",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "all_reversed",
+   "tid": "control_edge",
+   "role": "control",
+   "question": "Is there an arrow from Question to Hypothesis?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. There is no arrow Question -> Hypothesis; the arrow between them goes the other way (Hypothesis -> Question).",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  },
+  {
+   "qid": "cf_16_all_reversed.png#5",
+   "topic": 16,
+   "title": "Scientific method",
+   "variant": "all_reversed",
+   "tid": "path_ends",
+   "role": "changed",
+   "question": "Can you get from Question to Conclusion by following the arrows?",
+   "gold": {
+    "type": "yesno",
+    "value": false
+   },
+   "textbook_gold": {
+    "type": "yesno",
+    "value": true
+   },
+   "differs_from_textbook": true,
+   "E3*": {
+    "answer": "No. The extracted graph has no directed path from Question to Conclusion.",
+    "source": "graph_query",
+    "query_status": "answered",
+    "parser": "rules",
+    "correct": 1,
+    "textbook": 0
+   }
+  }
+ ]
+}

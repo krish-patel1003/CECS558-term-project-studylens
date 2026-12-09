@@ -177,7 +177,10 @@ def pair_features(a: dict, b: dict, shapes: dict, med_h: float, size, ink=None) 
 def load_grouping_model(path=None) -> dict | None:
     from pathlib import Path
 
-    p = Path(path) if path else Path(__file__).resolve().parent.parent / "checkpoints" / "grouping_model.json"
+    import os
+
+    p = Path(path or os.environ.get("GROUPING_MODEL_PATH") or
+             Path(__file__).resolve().parent.parent / "checkpoints" / "grouping_model.json")
     try:
         return json.loads(p.read_text())
     except (OSError, ValueError):

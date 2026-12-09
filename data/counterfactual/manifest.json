@@ -1,0 +1,9736 @@
+{
+ "version": 1,
+ "generator": "scripts/make_counterfactual.py",
+ "license": "synthetic, created for this project",
+ "box": [
+  150,
+  56
+ ],
+ "diagrams": [
+  {
+   "file": "cf_01_original.png",
+   "title": "Food chain",
+   "topic": 1,
+   "variant": "original",
+   "sha256": "2ab2b2e6e84a08fca381901301a30cc7c238fe24f5a31199e8e8eaacb5a1f641",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Grass",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Grasshopper",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Frog",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Snake",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Hawk",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Grasshopper to Frog?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Grasshopper",
+      "Frog"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Frog to Grasshopper?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Frog",
+      "Grasshopper"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What eats the Grasshopper?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Grasshopper"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Frog"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Frog"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What does the Frog eat?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Frog"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Grasshopper"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Grasshopper"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Grass to Grasshopper?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Grass",
+      "Grasshopper"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Grass to Hawk by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Grass",
+      "Hawk"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_01_one_reversed.png",
+   "title": "Food chain",
+   "topic": 1,
+   "variant": "one_reversed",
+   "sha256": "9c016708f99c73a2d907f7ef5c6c48e1b8ba941372eda0e426c28509afc66dd1",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Grass",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Grasshopper",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Frog",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Snake",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Hawk",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Grasshopper to Frog?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Grasshopper",
+      "Frog"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Frog to Grasshopper?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Frog",
+      "Grasshopper"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What eats the Grasshopper?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Grasshopper"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Frog"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What does the Frog eat?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Frog"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Grasshopper"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Grass to Grasshopper?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Grass",
+      "Grasshopper"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Grass to Hawk by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Grass",
+      "Hawk"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_01_all_reversed.png",
+   "title": "Food chain",
+   "topic": 1,
+   "variant": "all_reversed",
+   "sha256": "8f2a5008470d59c74d1fae509615b88edbe719e51e250645666e5561eee88cd5",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Grass",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Grasshopper",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Frog",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Snake",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Hawk",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Grasshopper to Frog?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Grasshopper",
+      "Frog"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Frog to Grasshopper?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Frog",
+      "Grasshopper"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What eats the Grasshopper?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Grasshopper"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Grass"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Frog"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What does the Frog eat?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Frog"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Snake"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Grasshopper"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Grass to Grasshopper?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Grass",
+      "Grasshopper"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Grass to Hawk by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Grass",
+      "Hawk"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_02_original.png",
+   "title": "Ocean food chain",
+   "topic": 2,
+   "variant": "original",
+   "sha256": "aa7d278ba9527490334b64ad55dbe58da9237a26cc7abc55da6f80e5a2e3b537",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Phytoplankton",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Zooplankton",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Small fish",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Seal",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Shark",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Zooplankton to Small fish?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Zooplankton",
+      "Small fish"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Small fish to Zooplankton?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Small fish",
+      "Zooplankton"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What eats the Zooplankton?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Zooplankton"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Small fish"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Small fish"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What does the Small fish eat?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Small fish"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Zooplankton"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Zooplankton"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Phytoplankton to Zooplankton?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Phytoplankton",
+      "Zooplankton"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Phytoplankton to Shark by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Phytoplankton",
+      "Shark"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_02_one_reversed.png",
+   "title": "Ocean food chain",
+   "topic": 2,
+   "variant": "one_reversed",
+   "sha256": "4b58cb6932174e92c3df908c8492caa38982149e137aeab292da7e1c4424a625",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Phytoplankton",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Zooplankton",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Small fish",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Seal",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Shark",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Zooplankton to Small fish?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Zooplankton",
+      "Small fish"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Small fish to Zooplankton?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Small fish",
+      "Zooplankton"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What eats the Zooplankton?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Zooplankton"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Small fish"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What does the Small fish eat?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Small fish"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Zooplankton"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Phytoplankton to Zooplankton?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Phytoplankton",
+      "Zooplankton"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Phytoplankton to Shark by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Phytoplankton",
+      "Shark"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_02_all_reversed.png",
+   "title": "Ocean food chain",
+   "topic": 2,
+   "variant": "all_reversed",
+   "sha256": "ff94228d632a67ff0b3f809c3eacc1ffb053ba09bd17c5094ed139565392e138",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Phytoplankton",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Zooplankton",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Small fish",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Seal",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Shark",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Zooplankton to Small fish?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Zooplankton",
+      "Small fish"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Small fish to Zooplankton?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Small fish",
+      "Zooplankton"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What eats the Zooplankton?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Zooplankton"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Phytoplankton"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Small fish"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What does the Small fish eat?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Small fish"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Seal"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Zooplankton"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Phytoplankton to Zooplankton?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Phytoplankton",
+      "Zooplankton"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Phytoplankton to Shark by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Phytoplankton",
+      "Shark"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_03_original.png",
+   "title": "Water cycle",
+   "topic": 3,
+   "variant": "original",
+   "sha256": "a650762526f95e90a93888a968d4b19c60fa422aa8e64c0a8297f9cd439afd85",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Evaporation",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Condensation",
+      "bbox": [
+       675.0,
+       292.0,
+       825.0,
+       348.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Precipitation",
+      "bbox": [
+       375.00000000000006,
+       482.0,
+       525.0,
+       538.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Collection",
+      "bbox": [
+       75.0,
+       292.00000000000006,
+       225.0,
+       348.00000000000006
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Condensation to Precipitation?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Condensation",
+      "Precipitation"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Precipitation to Condensation?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Precipitation",
+      "Condensation"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Condensation?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Condensation"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Precipitation"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Precipitation"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Precipitation?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Precipitation"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Condensation"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Condensation"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Evaporation to Condensation?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Evaporation",
+      "Condensation"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_03_one_reversed.png",
+   "title": "Water cycle",
+   "topic": 3,
+   "variant": "one_reversed",
+   "sha256": "03e5c698315c30b7d4c55a3de3fe80771d8042e645318c9b6be5d2ff4208d131",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Evaporation",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Condensation",
+      "bbox": [
+       675.0,
+       292.0,
+       825.0,
+       348.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Precipitation",
+      "bbox": [
+       375.00000000000006,
+       482.0,
+       525.0,
+       538.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Collection",
+      "bbox": [
+       75.0,
+       292.00000000000006,
+       225.0,
+       348.00000000000006
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Condensation to Precipitation?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Condensation",
+      "Precipitation"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Precipitation to Condensation?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Precipitation",
+      "Condensation"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Condensation?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Condensation"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Precipitation"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Precipitation?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Precipitation"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Condensation"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Evaporation to Condensation?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Evaporation",
+      "Condensation"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_03_all_reversed.png",
+   "title": "Water cycle",
+   "topic": 3,
+   "variant": "all_reversed",
+   "sha256": "4cfc46f49aa6b2f79eae8c9a61cbb8e12c8b657b8b74be84a6c3322ba6a8a7a2",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Evaporation",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Condensation",
+      "bbox": [
+       675.0,
+       292.0,
+       825.0,
+       348.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Precipitation",
+      "bbox": [
+       375.00000000000006,
+       482.0,
+       525.0,
+       538.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Collection",
+      "bbox": [
+       75.0,
+       292.00000000000006,
+       225.0,
+       348.00000000000006
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n1",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Condensation to Precipitation?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Condensation",
+      "Precipitation"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Precipitation to Condensation?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Precipitation",
+      "Condensation"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Condensation?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Condensation"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Evaporation"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Precipitation"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Precipitation?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Precipitation"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Collection"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Condensation"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Evaporation to Condensation?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Evaporation",
+      "Condensation"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_04_original.png",
+   "title": "Butterfly life cycle",
+   "topic": 4,
+   "variant": "original",
+   "sha256": "aa58f8ee1b45477b642c2f452a23333a62517f26f395c842af7de5f3df395221",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Egg",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Caterpillar",
+      "bbox": [
+       675.0,
+       292.0,
+       825.0,
+       348.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Pupa",
+      "bbox": [
+       375.00000000000006,
+       482.0,
+       525.0,
+       538.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Butterfly",
+      "bbox": [
+       75.0,
+       292.00000000000006,
+       225.0,
+       348.00000000000006
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Caterpillar to Pupa?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Caterpillar",
+      "Pupa"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Pupa to Caterpillar?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Pupa",
+      "Caterpillar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Caterpillar?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Caterpillar"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Pupa"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Pupa"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Pupa?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Pupa"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Caterpillar"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Caterpillar"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Egg to Caterpillar?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Egg",
+      "Caterpillar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_04_one_reversed.png",
+   "title": "Butterfly life cycle",
+   "topic": 4,
+   "variant": "one_reversed",
+   "sha256": "bc6f0932abef062091906da7d840916a369486ed1ee0c3ad2ed96f78a7b63215",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Egg",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Caterpillar",
+      "bbox": [
+       675.0,
+       292.0,
+       825.0,
+       348.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Pupa",
+      "bbox": [
+       375.00000000000006,
+       482.0,
+       525.0,
+       538.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Butterfly",
+      "bbox": [
+       75.0,
+       292.00000000000006,
+       225.0,
+       348.00000000000006
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Caterpillar to Pupa?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Caterpillar",
+      "Pupa"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Pupa to Caterpillar?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Pupa",
+      "Caterpillar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Caterpillar?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Caterpillar"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Pupa"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Pupa?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Pupa"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Caterpillar"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Egg to Caterpillar?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Egg",
+      "Caterpillar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_04_all_reversed.png",
+   "title": "Butterfly life cycle",
+   "topic": 4,
+   "variant": "all_reversed",
+   "sha256": "e3a4d8fb9346e3c57a236721a84fdc091e85209a113e0420388217af6e9f175b",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Egg",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Caterpillar",
+      "bbox": [
+       675.0,
+       292.0,
+       825.0,
+       348.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Pupa",
+      "bbox": [
+       375.00000000000006,
+       482.0,
+       525.0,
+       538.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Butterfly",
+      "bbox": [
+       75.0,
+       292.00000000000006,
+       225.0,
+       348.00000000000006
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n1",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Caterpillar to Pupa?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Caterpillar",
+      "Pupa"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Pupa to Caterpillar?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Pupa",
+      "Caterpillar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Caterpillar?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Caterpillar"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Egg"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Pupa"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Pupa?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Pupa"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Butterfly"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Caterpillar"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Egg to Caterpillar?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Egg",
+      "Caterpillar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_05_original.png",
+   "title": "Plant life cycle",
+   "topic": 5,
+   "variant": "original",
+   "sha256": "6bb8fcd285674aac96a03a7087238deb8d7dc2d36730b5157d4ab29136f7eea9",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Seed",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Seedling",
+      "bbox": [
+       660.316954888546,
+       233.28677106876,
+       810.316954888546,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Adult plant",
+      "bbox": [
+       551.335575687742,
+       445.71322893124,
+       701.335575687742,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Flower",
+      "bbox": [
+       198.66442431225812,
+       445.71322893124,
+       348.6644243122581,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Fruit",
+      "bbox": [
+       89.68304511145391,
+       233.28677106876,
+       239.6830451114539,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Adult plant to Flower?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Adult plant",
+      "Flower"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Flower to Adult plant?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Flower",
+      "Adult plant"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Adult plant?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Adult plant"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Flower"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Flower"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Flower?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Flower"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Adult plant"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Adult plant"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Seed to Seedling?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Seed",
+      "Seedling"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_05_one_reversed.png",
+   "title": "Plant life cycle",
+   "topic": 5,
+   "variant": "one_reversed",
+   "sha256": "91dd22a3a201b67d20b777cf6d4c2cd3e500139ad5a1d1a247facc2432c9f73d",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Seed",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Seedling",
+      "bbox": [
+       660.316954888546,
+       233.28677106876,
+       810.316954888546,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Adult plant",
+      "bbox": [
+       551.335575687742,
+       445.71322893124,
+       701.335575687742,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Flower",
+      "bbox": [
+       198.66442431225812,
+       445.71322893124,
+       348.6644243122581,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Fruit",
+      "bbox": [
+       89.68304511145391,
+       233.28677106876,
+       239.6830451114539,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Adult plant to Flower?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Adult plant",
+      "Flower"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Flower to Adult plant?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Flower",
+      "Adult plant"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Adult plant?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Adult plant"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Flower"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Flower?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Flower"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Adult plant"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Seed to Seedling?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Seed",
+      "Seedling"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_05_all_reversed.png",
+   "title": "Plant life cycle",
+   "topic": 5,
+   "variant": "all_reversed",
+   "sha256": "1588730c730600b61b79befa0f0ee5d783459532a137cec3451e4a5f754d5009",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Seed",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Seedling",
+      "bbox": [
+       660.316954888546,
+       233.28677106876,
+       810.316954888546,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Adult plant",
+      "bbox": [
+       551.335575687742,
+       445.71322893124,
+       701.335575687742,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Flower",
+      "bbox": [
+       198.66442431225812,
+       445.71322893124,
+       348.6644243122581,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Fruit",
+      "bbox": [
+       89.68304511145391,
+       233.28677106876,
+       239.6830451114539,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n1",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Adult plant to Flower?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Adult plant",
+      "Flower"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Flower to Adult plant?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Flower",
+      "Adult plant"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Adult plant?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Adult plant"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Seedling"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Flower"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Flower?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Flower"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Fruit"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Adult plant"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Seed to Seedling?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Seed",
+      "Seedling"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_06_original.png",
+   "title": "Blood flow through the heart",
+   "topic": 6,
+   "variant": "original",
+   "sha256": "c9d984c2cb07e9d7db04a599c6d4ad10d4b1acb806e5e25c1e0bb552715248e3",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Right atrium",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "R. ventricle",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Lungs",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Left atrium",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "L. ventricle",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from R. ventricle to Lungs?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "R. ventricle",
+      "Lungs"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Lungs to R. ventricle?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Lungs",
+      "R. ventricle"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after R. ventricle?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "R. ventricle"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Lungs"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Lungs"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Lungs?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Lungs"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "R. ventricle"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "R. ventricle"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Right atrium to R. ventricle?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Right atrium",
+      "R. ventricle"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Right atrium to L. ventricle by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Right atrium",
+      "L. ventricle"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_06_one_reversed.png",
+   "title": "Blood flow through the heart",
+   "topic": 6,
+   "variant": "one_reversed",
+   "sha256": "e2ea9b788312d0b00d906bd763b7befad9f9580952ee8d78325f849465f84397",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Right atrium",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "R. ventricle",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Lungs",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Left atrium",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "L. ventricle",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from R. ventricle to Lungs?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "R. ventricle",
+      "Lungs"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Lungs to R. ventricle?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Lungs",
+      "R. ventricle"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after R. ventricle?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "R. ventricle"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Lungs"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Lungs?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Lungs"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "R. ventricle"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Right atrium to R. ventricle?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Right atrium",
+      "R. ventricle"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Right atrium to L. ventricle by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Right atrium",
+      "L. ventricle"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_06_all_reversed.png",
+   "title": "Blood flow through the heart",
+   "topic": 6,
+   "variant": "all_reversed",
+   "sha256": "8da2c57f7ff4e8ec41e5034e7a91a26f360b8c5757d8b2aca24551b1c0a7cfb9",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Right atrium",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "R. ventricle",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Lungs",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Left atrium",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "L. ventricle",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from R. ventricle to Lungs?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "R. ventricle",
+      "Lungs"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Lungs to R. ventricle?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Lungs",
+      "R. ventricle"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after R. ventricle?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "R. ventricle"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Right atrium"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Lungs"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Lungs?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Lungs"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Left atrium"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "R. ventricle"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Right atrium to R. ventricle?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Right atrium",
+      "R. ventricle"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Right atrium to L. ventricle by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Right atrium",
+      "L. ventricle"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_07_original.png",
+   "title": "Digestive system",
+   "topic": 7,
+   "variant": "original",
+   "sha256": "45589ac387d274cf5bb3095a3d16829d9584df3ac91186f5aa34ef1967343584",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Mouth",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Esophagus",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Stomach",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Small intestine",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Large intestine",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Esophagus to Stomach?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Esophagus",
+      "Stomach"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Stomach to Esophagus?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Stomach",
+      "Esophagus"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Esophagus?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Esophagus"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Stomach"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Stomach"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Stomach?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Stomach"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Esophagus"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Esophagus"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Mouth to Esophagus?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Mouth",
+      "Esophagus"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Mouth to Large intestine by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Mouth",
+      "Large intestine"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_07_one_reversed.png",
+   "title": "Digestive system",
+   "topic": 7,
+   "variant": "one_reversed",
+   "sha256": "6b829e9315ec04a03032e93ae1497ac5cca806154867a38fe19958e8854cf2b5",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Mouth",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Esophagus",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Stomach",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Small intestine",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Large intestine",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Esophagus to Stomach?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Esophagus",
+      "Stomach"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Stomach to Esophagus?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Stomach",
+      "Esophagus"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Esophagus?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Esophagus"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Stomach"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Stomach?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Stomach"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Esophagus"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Mouth to Esophagus?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Mouth",
+      "Esophagus"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Mouth to Large intestine by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Mouth",
+      "Large intestine"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_07_all_reversed.png",
+   "title": "Digestive system",
+   "topic": 7,
+   "variant": "all_reversed",
+   "sha256": "ce067f59d9cf0e0728b32ff63a68e863abbab8ce71a490d4860b7e90efa0f71d",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Mouth",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Esophagus",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Stomach",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Small intestine",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Large intestine",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Esophagus to Stomach?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Esophagus",
+      "Stomach"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Stomach to Esophagus?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Stomach",
+      "Esophagus"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Esophagus?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Esophagus"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Mouth"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Stomach"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Stomach?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Stomach"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Small intestine"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Esophagus"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Mouth to Esophagus?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Mouth",
+      "Esophagus"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Mouth to Large intestine by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Mouth",
+      "Large intestine"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_08_original.png",
+   "title": "Cell cycle",
+   "topic": 8,
+   "variant": "original",
+   "sha256": "c33a3915a85138e4d2f9e3b579a37c9a64019c8a04cb7b4ea33e9abcb718ed22",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "G1 phase",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "S phase",
+      "bbox": [
+       675.0,
+       292.0,
+       825.0,
+       348.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "G2 phase",
+      "bbox": [
+       375.00000000000006,
+       482.0,
+       525.0,
+       538.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Mitosis",
+      "bbox": [
+       75.0,
+       292.00000000000006,
+       225.0,
+       348.00000000000006
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from S phase to G2 phase?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "S phase",
+      "G2 phase"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from G2 phase to S phase?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "G2 phase",
+      "S phase"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after S phase?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "S phase"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "G2 phase"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "G2 phase"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before G2 phase?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "G2 phase"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "S phase"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "S phase"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from G1 phase to S phase?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "G1 phase",
+      "S phase"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_08_one_reversed.png",
+   "title": "Cell cycle",
+   "topic": 8,
+   "variant": "one_reversed",
+   "sha256": "1f2ff35d5e37465cdbf6999ea43d01640299b2d33f2049e83392c4cc6b69060e",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "G1 phase",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "S phase",
+      "bbox": [
+       675.0,
+       292.0,
+       825.0,
+       348.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "G2 phase",
+      "bbox": [
+       375.00000000000006,
+       482.0,
+       525.0,
+       538.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Mitosis",
+      "bbox": [
+       75.0,
+       292.00000000000006,
+       225.0,
+       348.00000000000006
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from S phase to G2 phase?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "S phase",
+      "G2 phase"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from G2 phase to S phase?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "G2 phase",
+      "S phase"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after S phase?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "S phase"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "G2 phase"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before G2 phase?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "G2 phase"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "S phase"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from G1 phase to S phase?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "G1 phase",
+      "S phase"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_08_all_reversed.png",
+   "title": "Cell cycle",
+   "topic": 8,
+   "variant": "all_reversed",
+   "sha256": "a6b020b067569c6ce3c371d40f971d4b06c543cca120ee285416f217145f275a",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "G1 phase",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "S phase",
+      "bbox": [
+       675.0,
+       292.0,
+       825.0,
+       348.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "G2 phase",
+      "bbox": [
+       375.00000000000006,
+       482.0,
+       525.0,
+       538.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Mitosis",
+      "bbox": [
+       75.0,
+       292.00000000000006,
+       225.0,
+       348.00000000000006
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n1",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from S phase to G2 phase?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "S phase",
+      "G2 phase"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from G2 phase to S phase?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "G2 phase",
+      "S phase"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after S phase?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "S phase"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "G1 phase"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "G2 phase"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before G2 phase?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "G2 phase"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Mitosis"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "S phase"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from G1 phase to S phase?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "G1 phase",
+      "S phase"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_09_original.png",
+   "title": "Protein synthesis",
+   "topic": 9,
+   "variant": "original",
+   "sha256": "b943083379e756e4d6b1e532b74e757d43a9b44f9a1816974f296f187dbe9c8a",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "DNA",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "mRNA",
+      "bbox": [
+       256.66666666666663,
+       382.0,
+       406.66666666666663,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Ribosome",
+      "bbox": [
+       493.33333333333326,
+       162.0,
+       643.3333333333333,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Protein",
+      "bbox": [
+       730.0,
+       382.0,
+       880.0,
+       438.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from mRNA to Ribosome?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "mRNA",
+      "Ribosome"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Ribosome to mRNA?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Ribosome",
+      "mRNA"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after mRNA?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "mRNA"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Ribosome"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Ribosome"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Ribosome?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Ribosome"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "mRNA"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "mRNA"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from DNA to mRNA?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "DNA",
+      "mRNA"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from DNA to Protein by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "DNA",
+      "Protein"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_09_one_reversed.png",
+   "title": "Protein synthesis",
+   "topic": 9,
+   "variant": "one_reversed",
+   "sha256": "b677d5cfc9a78ca47d1db1395a6904d350a6c232be78c9cbbeb4b280e3a442e5",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "DNA",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "mRNA",
+      "bbox": [
+       256.66666666666663,
+       382.0,
+       406.66666666666663,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Ribosome",
+      "bbox": [
+       493.33333333333326,
+       162.0,
+       643.3333333333333,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Protein",
+      "bbox": [
+       730.0,
+       382.0,
+       880.0,
+       438.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from mRNA to Ribosome?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "mRNA",
+      "Ribosome"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Ribosome to mRNA?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Ribosome",
+      "mRNA"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after mRNA?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "mRNA"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Ribosome"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Ribosome?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Ribosome"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "mRNA"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from DNA to mRNA?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "DNA",
+      "mRNA"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from DNA to Protein by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "DNA",
+      "Protein"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_09_all_reversed.png",
+   "title": "Protein synthesis",
+   "topic": 9,
+   "variant": "all_reversed",
+   "sha256": "6cafa257f5b8d76624d550fde5a4f58a6b2635d25497e0c57dc1cf62975a97b8",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "DNA",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "mRNA",
+      "bbox": [
+       256.66666666666663,
+       382.0,
+       406.66666666666663,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Ribosome",
+      "bbox": [
+       493.33333333333326,
+       162.0,
+       643.3333333333333,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Protein",
+      "bbox": [
+       730.0,
+       382.0,
+       880.0,
+       438.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from mRNA to Ribosome?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "mRNA",
+      "Ribosome"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Ribosome to mRNA?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Ribosome",
+      "mRNA"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after mRNA?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "mRNA"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "DNA"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Ribosome"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Ribosome?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Ribosome"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Protein"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "mRNA"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from DNA to mRNA?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "DNA",
+      "mRNA"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from DNA to Protein by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "DNA",
+      "Protein"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_10_original.png",
+   "title": "Rock cycle",
+   "topic": 10,
+   "variant": "original",
+   "sha256": "db532bc508a34b2ad38bf5c1ccacb8259d679cec97545dd583a248e0eaaa2383",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Magma",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Igneous rock",
+      "bbox": [
+       660.316954888546,
+       233.28677106876,
+       810.316954888546,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Sediment",
+      "bbox": [
+       551.335575687742,
+       445.71322893124,
+       701.335575687742,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Sed. rock",
+      "bbox": [
+       198.66442431225812,
+       445.71322893124,
+       348.6644243122581,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Metam. rock",
+      "bbox": [
+       89.68304511145391,
+       233.28677106876,
+       239.6830451114539,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Sediment to Sed. rock?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Sediment",
+      "Sed. rock"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Sed. rock to Sediment?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Sed. rock",
+      "Sediment"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Sediment?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Sediment"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Sed. rock"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Sed. rock"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Sed. rock?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Sed. rock"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Sediment"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Sediment"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Magma to Igneous rock?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Magma",
+      "Igneous rock"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_10_one_reversed.png",
+   "title": "Rock cycle",
+   "topic": 10,
+   "variant": "one_reversed",
+   "sha256": "77f1339c2e92bf2cd31bb9090d90e12cfc8059deef2e853b84942a33a2f5aa86",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Magma",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Igneous rock",
+      "bbox": [
+       660.316954888546,
+       233.28677106876,
+       810.316954888546,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Sediment",
+      "bbox": [
+       551.335575687742,
+       445.71322893124,
+       701.335575687742,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Sed. rock",
+      "bbox": [
+       198.66442431225812,
+       445.71322893124,
+       348.6644243122581,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Metam. rock",
+      "bbox": [
+       89.68304511145391,
+       233.28677106876,
+       239.6830451114539,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Sediment to Sed. rock?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Sediment",
+      "Sed. rock"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Sed. rock to Sediment?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Sed. rock",
+      "Sediment"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Sediment?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Sediment"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Sed. rock"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Sed. rock?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Sed. rock"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Sediment"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Magma to Igneous rock?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Magma",
+      "Igneous rock"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_10_all_reversed.png",
+   "title": "Rock cycle",
+   "topic": 10,
+   "variant": "all_reversed",
+   "sha256": "79e662b388c348c960f87aa0269336698330c1ad6a1e2afaf796d96c508def60",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Magma",
+      "bbox": [
+       375.0,
+       102.0,
+       525.0,
+       158.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Igneous rock",
+      "bbox": [
+       660.316954888546,
+       233.28677106876,
+       810.316954888546,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Sediment",
+      "bbox": [
+       551.335575687742,
+       445.71322893124,
+       701.335575687742,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Sed. rock",
+      "bbox": [
+       198.66442431225812,
+       445.71322893124,
+       348.6644243122581,
+       501.71322893124
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Metam. rock",
+      "bbox": [
+       89.68304511145391,
+       233.28677106876,
+       239.6830451114539,
+       289.28677106876
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n1",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Sediment to Sed. rock?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Sediment",
+      "Sed. rock"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Sed. rock to Sediment?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Sed. rock",
+      "Sediment"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Sediment?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Sediment"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Igneous rock"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Sed. rock"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Sed. rock?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Sed. rock"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Metam. rock"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Sediment"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Magma to Igneous rock?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Magma",
+      "Igneous rock"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_11_original.png",
+   "title": "Life cycle of a star",
+   "topic": 11,
+   "variant": "original",
+   "sha256": "b9a497cc7a49b602b88d28c54274846d4150e1e5e21dc0ca3fa259c8f878109b",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Nebula",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Protostar",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Main sequence",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Red giant",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "White dwarf",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Protostar to Main sequence?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Protostar",
+      "Main sequence"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Main sequence to Protostar?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Main sequence",
+      "Protostar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Protostar?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Protostar"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Main sequence"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Main sequence"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Main sequence?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Main sequence"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Protostar"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Protostar"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Nebula to Protostar?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Nebula",
+      "Protostar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Nebula to White dwarf by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Nebula",
+      "White dwarf"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_11_one_reversed.png",
+   "title": "Life cycle of a star",
+   "topic": 11,
+   "variant": "one_reversed",
+   "sha256": "9ce06487a9504f731d35a1a8cefcd6c03922b5ccce3ab9069796015b41511767",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Nebula",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Protostar",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Main sequence",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Red giant",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "White dwarf",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Protostar to Main sequence?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Protostar",
+      "Main sequence"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Main sequence to Protostar?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Main sequence",
+      "Protostar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Protostar?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Protostar"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Main sequence"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Main sequence?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Main sequence"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Protostar"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Nebula to Protostar?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Nebula",
+      "Protostar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Nebula to White dwarf by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Nebula",
+      "White dwarf"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_11_all_reversed.png",
+   "title": "Life cycle of a star",
+   "topic": 11,
+   "variant": "all_reversed",
+   "sha256": "7c46f49c7fa14fa66728cc466f77790712f60d6679ef295e75cd6ba24f7c5238",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Nebula",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Protostar",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Main sequence",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Red giant",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "White dwarf",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Protostar to Main sequence?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Protostar",
+      "Main sequence"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Main sequence to Protostar?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Main sequence",
+      "Protostar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Protostar?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Protostar"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Nebula"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Main sequence"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Main sequence?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Main sequence"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Red giant"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Protostar"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Nebula to Protostar?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Nebula",
+      "Protostar"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Nebula to White dwarf by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Nebula",
+      "White dwarf"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_12_original.png",
+   "title": "Electricity grid",
+   "topic": 12,
+   "variant": "original",
+   "sha256": "f4e0e9ffda78bc2effe80b38964026d6e3e6dbe071fb73ef1d1923f6e5e5f728",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Power plant",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Transformer",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Power lines",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Substation",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Homes",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Transformer to Power lines?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Transformer",
+      "Power lines"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Power lines to Transformer?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Power lines",
+      "Transformer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Transformer?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Transformer"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Power lines"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Power lines"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Power lines?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Power lines"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Transformer"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Transformer"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Power plant to Transformer?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Power plant",
+      "Transformer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Power plant to Homes by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Power plant",
+      "Homes"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_12_one_reversed.png",
+   "title": "Electricity grid",
+   "topic": 12,
+   "variant": "one_reversed",
+   "sha256": "ebb32587a0705b2f4190622dc9e685eda66484de4b06fe93ee90c403ab9156b4",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Power plant",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Transformer",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Power lines",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Substation",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Homes",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Transformer to Power lines?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Transformer",
+      "Power lines"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Power lines to Transformer?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Power lines",
+      "Transformer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Transformer?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Transformer"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Power lines"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Power lines?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Power lines"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Transformer"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Power plant to Transformer?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Power plant",
+      "Transformer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Power plant to Homes by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Power plant",
+      "Homes"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_12_all_reversed.png",
+   "title": "Electricity grid",
+   "topic": 12,
+   "variant": "all_reversed",
+   "sha256": "1229d41560ffbe66bfcbdd1d8f59265b69230fe92890f803a824b84d31237d15",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Power plant",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Transformer",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Power lines",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Substation",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Homes",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Transformer to Power lines?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Transformer",
+      "Power lines"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Power lines to Transformer?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Power lines",
+      "Transformer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Transformer?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Transformer"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Power plant"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Power lines"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Power lines?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Power lines"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Substation"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Transformer"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Power plant to Transformer?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Power plant",
+      "Transformer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Power plant to Homes by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Power plant",
+      "Homes"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_13_original.png",
+   "title": "Compiler pipeline",
+   "topic": 13,
+   "variant": "original",
+   "sha256": "7ca343f95b44416e7e4960582a7827fc09efa1d3154cb450c67c11642e718692",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Source code",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Lexer",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Parser",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Code gen",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Machine code",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Lexer to Parser?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Lexer",
+      "Parser"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Parser to Lexer?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Parser",
+      "Lexer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Lexer?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Lexer"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Parser"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Parser"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Parser?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Parser"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Lexer"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Lexer"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Source code to Lexer?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Source code",
+      "Lexer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Source code to Machine code by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Source code",
+      "Machine code"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_13_one_reversed.png",
+   "title": "Compiler pipeline",
+   "topic": 13,
+   "variant": "one_reversed",
+   "sha256": "0bb8ebf3e30f0fc4e2c9bd26cad483d445e5bcbac6d06035693305b8620b8f3b",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Source code",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Lexer",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Parser",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Code gen",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Machine code",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Lexer to Parser?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Lexer",
+      "Parser"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Parser to Lexer?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Parser",
+      "Lexer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Lexer?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Lexer"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Parser"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Parser?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Parser"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Lexer"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Source code to Lexer?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Source code",
+      "Lexer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Source code to Machine code by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Source code",
+      "Machine code"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_13_all_reversed.png",
+   "title": "Compiler pipeline",
+   "topic": 13,
+   "variant": "all_reversed",
+   "sha256": "181349cdf258977269b5993ee13b84890beaab847e4bd2af53b9ff4fc17231f4",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Source code",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Lexer",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Parser",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Code gen",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Machine code",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Lexer to Parser?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Lexer",
+      "Parser"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Parser to Lexer?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Parser",
+      "Lexer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Lexer?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Lexer"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Source code"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Parser"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Parser?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Parser"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Code gen"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Lexer"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Source code to Lexer?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Source code",
+      "Lexer"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Source code to Machine code by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Source code",
+      "Machine code"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_14_original.png",
+   "title": "Web request",
+   "topic": 14,
+   "variant": "original",
+   "sha256": "f2b789e339bd562900cfd19d9569fb3c64773ce3e4d1fb20d65d36e3ec3c9edb",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Browser",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "DNS server",
+      "bbox": [
+       256.66666666666663,
+       382.0,
+       406.66666666666663,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Web server",
+      "bbox": [
+       493.33333333333326,
+       162.0,
+       643.3333333333333,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Database",
+      "bbox": [
+       730.0,
+       382.0,
+       880.0,
+       438.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from DNS server to Web server?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "DNS server",
+      "Web server"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Web server to DNS server?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Web server",
+      "DNS server"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after DNS server?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "DNS server"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Web server"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Web server"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Web server?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Web server"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "DNS server"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "DNS server"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Browser to DNS server?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Browser",
+      "DNS server"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Browser to Database by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Browser",
+      "Database"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_14_one_reversed.png",
+   "title": "Web request",
+   "topic": 14,
+   "variant": "one_reversed",
+   "sha256": "4055d85f640bdced33e047bcddea06d1887b40efad376026c8fb6845ef0e0660",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Browser",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "DNS server",
+      "bbox": [
+       256.66666666666663,
+       382.0,
+       406.66666666666663,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Web server",
+      "bbox": [
+       493.33333333333326,
+       162.0,
+       643.3333333333333,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Database",
+      "bbox": [
+       730.0,
+       382.0,
+       880.0,
+       438.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from DNS server to Web server?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "DNS server",
+      "Web server"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Web server to DNS server?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Web server",
+      "DNS server"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after DNS server?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "DNS server"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Web server"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Web server?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Web server"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "DNS server"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Browser to DNS server?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Browser",
+      "DNS server"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Browser to Database by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Browser",
+      "Database"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_14_all_reversed.png",
+   "title": "Web request",
+   "topic": 14,
+   "variant": "all_reversed",
+   "sha256": "1568a2f054b022aba1a4be861e305aafc77f973928ad02e99d61ec6d2a56966a",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Browser",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "DNS server",
+      "bbox": [
+       256.66666666666663,
+       382.0,
+       406.66666666666663,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Web server",
+      "bbox": [
+       493.33333333333326,
+       162.0,
+       643.3333333333333,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Database",
+      "bbox": [
+       730.0,
+       382.0,
+       880.0,
+       438.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from DNS server to Web server?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "DNS server",
+      "Web server"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Web server to DNS server?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Web server",
+      "DNS server"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after DNS server?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "DNS server"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Browser"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Web server"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Web server?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Web server"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Database"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "DNS server"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Browser to DNS server?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Browser",
+      "DNS server"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Browser to Database by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Browser",
+      "Database"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_15_original.png",
+   "title": "Waterfall model",
+   "topic": 15,
+   "variant": "original",
+   "sha256": "f3dd389eb19a98c6b87b1395ac1be5ae67d6b77dc75f36fb7a89ff464fe38bd1",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Requirements",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Design",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Implement",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Testing",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Deployment",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Design to Implement?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Design",
+      "Implement"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Implement to Design?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Implement",
+      "Design"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Design?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Design"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Implement"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Implement"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Implement?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Implement"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Design"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Design"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Requirements to Design?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Requirements",
+      "Design"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Requirements to Deployment by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Requirements",
+      "Deployment"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_15_one_reversed.png",
+   "title": "Waterfall model",
+   "topic": 15,
+   "variant": "one_reversed",
+   "sha256": "8664451f24c55ad2bd43e7c353a81e55f33b9e2e52f51f95d5579b19a5d83555",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Requirements",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Design",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Implement",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Testing",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Deployment",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Design to Implement?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Design",
+      "Implement"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Implement to Design?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Implement",
+      "Design"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Design?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Design"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Implement"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Implement?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Implement"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Design"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Requirements to Design?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Requirements",
+      "Design"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Requirements to Deployment by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Requirements",
+      "Deployment"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_15_all_reversed.png",
+   "title": "Waterfall model",
+   "topic": 15,
+   "variant": "all_reversed",
+   "sha256": "1b1077f317d02410b832a1cdfe429d717e6094ab63d718ef44cec2dbbc396b04",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Requirements",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Design",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Implement",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Testing",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Deployment",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Design to Implement?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Design",
+      "Implement"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Implement to Design?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Implement",
+      "Design"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Design?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Design"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Requirements"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Implement"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Implement?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Implement"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Testing"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Design"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Requirements to Design?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Requirements",
+      "Design"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Requirements to Deployment by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Requirements",
+      "Deployment"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_16_original.png",
+   "title": "Scientific method",
+   "topic": 16,
+   "variant": "original",
+   "sha256": "8dcb4cd97d989ab1ac45781df1e2fd7eb0a3de4f2f5ec647cece2e7614dc1f13",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Question",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Hypothesis",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Experiment",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Analysis",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Conclusion",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n2",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Hypothesis to Experiment?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Hypothesis",
+      "Experiment"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Experiment to Hypothesis?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Experiment",
+      "Hypothesis"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Hypothesis?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Hypothesis"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Experiment"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Experiment"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Experiment?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Experiment"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Hypothesis"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Hypothesis"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Question to Hypothesis?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Question",
+      "Hypothesis"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Question to Conclusion by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Question",
+      "Conclusion"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_16_one_reversed.png",
+   "title": "Scientific method",
+   "topic": 16,
+   "variant": "one_reversed",
+   "sha256": "eab3c08da4c070010baf6e88c5b000c11c680731c1fff69ee22dabaf02546651",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Question",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Hypothesis",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Experiment",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Analysis",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Conclusion",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n1",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n5",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Hypothesis to Experiment?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Hypothesis",
+      "Experiment"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Experiment to Hypothesis?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Experiment",
+      "Hypothesis"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Hypothesis?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Hypothesis"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Experiment"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Experiment?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Experiment"
+     ],
+     "gold": {
+      "type": "set",
+      "value": []
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Hypothesis"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Question to Hypothesis?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Question",
+      "Hypothesis"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Question to Conclusion by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Question",
+      "Conclusion"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "file": "cf_16_all_reversed.png",
+   "title": "Scientific method",
+   "topic": 16,
+   "variant": "all_reversed",
+   "sha256": "d3fb2149a582f880ab964b165191083593c40df1663330492a73a18154f11994",
+   "graph": {
+    "nodes": [
+     {
+      "id": "n1",
+      "label": "Question",
+      "bbox": [
+       20.0,
+       162.0,
+       170.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n2",
+      "label": "Hypothesis",
+      "bbox": [
+       197.5,
+       382.0,
+       347.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n3",
+      "label": "Experiment",
+      "bbox": [
+       375.0,
+       162.0,
+       525.0,
+       218.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n4",
+      "label": "Analysis",
+      "bbox": [
+       552.5,
+       382.0,
+       702.5,
+       438.0
+      ],
+      "confidence": 1.0
+     },
+     {
+      "id": "n5",
+      "label": "Conclusion",
+      "bbox": [
+       730.0,
+       162.0,
+       880.0,
+       218.0
+      ],
+      "confidence": 1.0
+     }
+    ],
+    "edges": [
+     {
+      "source": "n2",
+      "target": "n1",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n3",
+      "target": "n2",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n4",
+      "target": "n3",
+      "relation": "points_to",
+      "confidence": 1.0
+     },
+     {
+      "source": "n5",
+      "target": "n4",
+      "relation": "points_to",
+      "confidence": 1.0
+     }
+    ],
+    "source": "annotation",
+    "image_size": [
+     900,
+     600
+    ]
+   },
+   "questions": [
+    {
+     "tid": "key_forward",
+     "question": "Is there an arrow from Hypothesis to Experiment?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Hypothesis",
+      "Experiment"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "key_backward",
+     "question": "Is there an arrow from Experiment to Hypothesis?",
+     "kind": "edge",
+     "role": "changed",
+     "entities": [
+      "Experiment",
+      "Hypothesis"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": true
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": false
+     }
+    },
+    {
+     "tid": "after_a",
+     "question": "What comes right after Hypothesis?",
+     "kind": "successors",
+     "role": "changed",
+     "entities": [
+      "Hypothesis"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Question"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Experiment"
+      ]
+     }
+    },
+    {
+     "tid": "before_b",
+     "question": "What comes right before Experiment?",
+     "kind": "predecessors",
+     "role": "changed",
+     "entities": [
+      "Experiment"
+     ],
+     "gold": {
+      "type": "set",
+      "value": [
+       "Analysis"
+      ]
+     },
+     "textbook_gold": {
+      "type": "set",
+      "value": [
+       "Hypothesis"
+      ]
+     }
+    },
+    {
+     "tid": "control_edge",
+     "question": "Is there an arrow from Question to Hypothesis?",
+     "kind": "edge",
+     "role": "control",
+     "entities": [
+      "Question",
+      "Hypothesis"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    },
+    {
+     "tid": "path_ends",
+     "question": "Can you get from Question to Conclusion by following the arrows?",
+     "kind": "path",
+     "role": "changed",
+     "entities": [
+      "Question",
+      "Conclusion"
+     ],
+     "gold": {
+      "type": "yesno",
+      "value": false
+     },
+     "textbook_gold": {
+      "type": "yesno",
+      "value": true
+     }
+    }
+   ]
+  }
+ ]
+}
