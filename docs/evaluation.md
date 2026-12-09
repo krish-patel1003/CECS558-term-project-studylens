@@ -577,8 +577,7 @@ So the detector finds every arrow that crosses nothing, but only half of the cro
 missed arrows cause the 34 missing-arrow failures, because whole-graph questions ("what is
 downstream", "which boxes are end points") fail whenever any arrow is missing.
 
-The fix is specific: add crossing connectors to the synthetic training generator (`synth_arrows.py`
-draws none), and check that the mask head does not merge two crossing arrows into one.
+The fix is specific: add crossing connectors to the synthetic training generator (`synth_arrows.py` only connects neighbouring boxes, so crossings are rare: at most the two diagonals of a 2×2 block), and check that the mask head does not merge two crossing arrows into one.
 
 **The three cases** (green = arrow found, red = true arrow missed, orange = arrow not in the figure):
 1. `docs/figures/failure_case_1.png`, a missing arrow. "What points to Krell?" The two arrows into and
