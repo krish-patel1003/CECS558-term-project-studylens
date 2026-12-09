@@ -402,15 +402,16 @@ correct under every condition.
 **What this shows.**
 1. **The plain VLM answers from memory.** It gets 89% of the textbook versions right, but on reversed
    figures it gives the textbook answer 80% of the time. With all arrows reversed, it is right on 11%.
-   Example: in a food chain where the grasshopper→frog arrow is reversed, asked "What eats the
-   grasshopper?", it still answers "Frog".
-2. **The graph follows the figure.** On every question the graph query answered, StudyLens matched the
-   drawing. With all arrows reversed it scores 98.9% against E2's 11.0%. The detected graph is about as
-   good as the true graph here (one error in 273 questions).
+   Example: asked "What eats the grasshopper?", it answers "Frog and Snake" on all three food-chain
+   versions, including the one where nothing eats the grasshopper and the one where the grass does.
+2. **The graph follows the figure.** The graph query answered 240 of 273 questions and was right on 238.
+   With all arrows reversed, StudyLens scores 98.9% against E2's 11.0%. The detected graph is almost as
+   good as the true graph here. E3-abs makes 3 errors in 273, all on the same digestive-system path
+   question, where the detected graph led to a different parse than the true graph.
 3. **The remaining memory answers come from the routing policy, not from the graph.** When a reversal
    leaves a node with no outgoing arrow, the graph query correctly finds no supporting arrow. The routed
    policy then passes the question to the image-only model, which answers from the textbook. That
-   accounts for all 31 one-reversed errors. Honouring the graph's abstention for rule-parsed questions
+   accounts for 31 of E3's 32 one-reversed errors. Honouring the graph's abstention for rule-parsed questions
    (E3-abs) removes them.
    - The routed policy was chosen on AI2D, where a missing arrow is more often a detection miss than a
      true absence (Phase 2 dev: 91 vs 88 of 96). So the right policy depends on how confident the

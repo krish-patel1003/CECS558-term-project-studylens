@@ -178,6 +178,8 @@ report as history.
     arrowheads using the gold masks (kept in `external/`).
   - Compare E2 vs E3 vs E3\*. This is the clearest evidence of the value proposition ("follows *your*
     figure, not memory").
+  - **Done (Dec 9):** 16 processes × 3 versions, 273 questions. With all arrows reversed: E2 11.0%,
+    E3 98.9%. E2 gives the textbook answer on 80% of the changed questions. See docs/evaluation.md §6.
 - **E-C. Extraction vs reasoning split:** E3\* (gold graph) vs E3 (our graph) on the same questions,
   with extraction F1 from §2. This shows how much of the remaining error is the graph.
 - **E-D. Ablations** (Phase 1 §8): remove the edges, the OCR text, or the coordinates from E3. Run on
