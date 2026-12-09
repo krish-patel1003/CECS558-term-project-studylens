@@ -421,3 +421,63 @@ correct under every condition.
    question but are easier to extract than textbook figures: on AI2D, only 53% of arrows have both
    labels recovered (§2 of the Phase 3 spec). The size of the E3 advantage on real figures is bounded by
    extraction, which E-C measures.
+
+## 7. Extraction vs reasoning (Phase 3, E-C)
+
+The same questions were answered on the **true graph** (E3\*) and on **our extracted graph** (E3). Both
+graphs went through the same deterministic query with the keyword rules only, so any difference between
+them is extraction error. Whatever E3\* still gets wrong is the fault of the query layer.
+
+Our graph is the frozen Phase 3 scene graph with no model call: PaddleOCR, learned grouping, shapes and
+picture regions, the v3 detector at thresholds 0.6/0.7, and the v2 linker. The script is
+`scripts/evaluate_extraction_split.py`; results are in `results/extraction_split_{pilot,heldout}.json`.
+
+| | Synthetic pilot (27 diagrams) | AI2D held-out (150 diagrams) |
+|---|---|---|
+| Questions parsed by the rules | 277 of 304 | 25 of 224 |
+| Right on the true graph (E3\*) | **100%** (277) | 28% (7) |
+| Right on our graph (E3) | **84.8%** (235), CI [80.5, 89.2] | 20% (5) |
+| Lost to extraction (right on true, wrong on ours) | 42 | 3 (and 1 the other way) |
+| Wrong on the true graph too (query layer) | 0 | 17 |
+| Gap, 95% CI (bootstrap over diagrams) | [7.0, 24.7] pts; McNemar 42–0, p < 0.001 | [−8, 24] pts; McNemar 3–1, p = 0.63 |
+| Label F1 / arrow F1 of our graph | 0.993 / **0.943** (precision 1.0) | 0.788 / 0.346 |
+| True arrows with both labels found | 98.6% | 53.4% |
+
+**Synthetic pilot: all remaining error is extraction, and it is mostly missed arrows.**
+- Of the 42 losses, 37 come from an arrow the detector missed. In those cases the answer set is
+  incomplete, or the graph finds no supporting arrow. The other 5 come from a label that OCR or grouping
+  lost.
+- Our graph has no spurious and no reversed arrows. When it gives an answer, the answer is right 87.6% of
+  the time (212 of 242).
+- Compared with Phase 2 on the same 27 diagrams:
+  - The VLM-extracted graph had arrow F1 0.614, with 19 reversed arrows. It answered 56.6% of all 304
+    questions correctly, taking 48.5 s per diagram on the M4.
+  - The Phase 3 graph has arrow F1 0.943 and answers 77.3% (235 of 304) with no model, taking about 4.5 s
+    per diagram on a laptop CPU.
+
+**AI2D: the query layer is the bottleneck, not extraction.**
+- The keyword rules parse only 11% of AI2D questions.
+- Even with the perfect graph, only 7 of those 25 are right. I classified the 18 true-graph failures by
+  hand:
+  - 5 are food-web questions answered wrongly, or the answer did not match any option.
+  - 5 are life-cycle "first/last stage" questions. Either the AI2D annotation has no arrows for the
+    cycle, or a cycle has no first node.
+  - 4 need ecological reasoning beyond one edge, such as "if the turtle population falls..." or "the
+    frog is a ... (predator)".
+  - 4 are not about arrows at all ("how long does the larva take", "what is absorbed by the roots") but
+    contain a keyword the rules react to.
+- Extraction costs only 2 questions net, which is not significant with 25 questions.
+- In the app, the routed policy already sends questions the query does not answer to the image-only
+  model. So on AI2D what matters is graph answers when the graph does answer: 7 of 10 right on the true
+  graph, 5 of 9 on ours. This, more than arrow F1, is why E3 ties E2 on AI2D multiple choice (§5).
+
+**What it means for the roadmap.**
+1. On clean figures, the next gain is **arrow recall**. Missed arrows are the only extraction error left,
+   and precision is already 1.0.
+2. On textbook figures, two things have to improve together:
+   - label recovery: only 53% of true arrows have both ends found, which caps any query;
+   - **question coverage**: the rules parse 11% of questions, and food-web reasoning, roles and stage
+     questions need new query types rather than a better graph.
+
+   Question coverage is the larger lever for AI2D accuracy. That is the honest limit of the graph-first
+   approach on this benchmark.

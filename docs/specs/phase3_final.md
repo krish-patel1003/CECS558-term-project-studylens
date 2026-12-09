@@ -182,6 +182,10 @@ report as history.
     E3 98.9%. E2 gives the textbook answer on 80% of the changed questions. See docs/evaluation.md §6.
 - **E-C. Extraction vs reasoning split:** E3\* (gold graph) vs E3 (our graph) on the same questions,
   with extraction F1 from §2. This shows how much of the remaining error is the graph.
+  - **Done (Dec 9):** pilot E3\* 100% vs E3 84.8% of 277 rule-parsed questions. All 42 losses are
+    extraction (37 missed arrows); arrow F1 0.943 vs 0.614 in Phase 2. AI2D held-out: 25 rule-parsed
+    questions, E3\* 28% vs E3 20% (n.s.); the query layer, not extraction, is the bottleneck there.
+    See docs/evaluation.md §7.
 - **E-D. Ablations** (Phase 1 §8): remove the edges, the OCR text, or the coordinates from E3. Run on
   the pilot at least.
 - **E-E. Failure analysis:** 50 wrong or abstained E3 answers, each with one primary cause:
