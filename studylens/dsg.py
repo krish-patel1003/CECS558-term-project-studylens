@@ -20,13 +20,14 @@ so the deterministic graph query engine works on it unchanged.
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from typing import Any, Iterator
 
 from PIL import Image
 
-from .regions import binarise, enclosing_box
+from .regions import binarise, enclosing_box, picture_regions
 from .schema import DiagramGraph, Edge, Node
 
 # Arrows are asked for BY NAME: asking for numbered part ids made the 3B model chain the list in
@@ -386,7 +387,17 @@ class DSGExtractor:
             arrows, warnings = parse_arrows(raw, parts)
         yield {"stage": "structure_done", "entities": len(parts), "arrows": len(arrows) if det is None else len(det[0]),
                "elapsed_s": round(time.perf_counter() - t0, 1)}
-        need = [q["label"] for q in parts if q["shape"] is None][: self.max_grounding]
+        # Picture regions (Phase 3): the drawing beside a label that is not inside a shape, found by
+        # image analysis after erasing text and detected arrows (regions.picture_regions). Labels that
+        # get one skip the grounding call.
+        pictures: dict[int, list[float]] = {}
+        if os.environ.get("PICTURE_REGIONS", "1") != "0":
+            from .arrows import arrow_pixels
+            free = {k: q["label_box"] for k, q in enumerate(parts) if q["shape"] is None}
+            erase = arrow_pixels(det[0], det[1], image.size) if det is not None else None
+            pictures = picture_regions(ink, free, [t["box"] for t in texts], erase=erase,
+                                       shapes=[q["shape"] for q in parts if q["shape"] is not None])
+        need = [q["label"] for k, q in enumerate(parts) if q["shape"] is None and k not in pictures][: self.max_grounding]
         located = {}
         if need:
             yield {"stage": "locating", "n": len(need)}
@@ -396,6 +407,8 @@ class DSGExtractor:
         for k, q in enumerate(parts, start=1):
             if q["shape"] is not None:
                 region, src = q["shape"], "shape"
+            elif k - 1 in pictures:
+                region, src = pictures[k - 1], "picture"
             elif q["label"].lower() in located:
                 region, src = located[q["label"].lower()], "grounded"
             else:

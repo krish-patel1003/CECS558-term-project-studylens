@@ -183,3 +183,86 @@ def leader_tip(ink: np.ndarray, box: list[float], ring: tuple[int, int] = (2, 14
         if score > best_score:
             best, best_score = (px, py), score
     return best
+
+
+# ---------------------------------------------------------------------------------------------------
+# Picture regions (Phase 3). In food webs, life cycles and many science diagrams a part is a DRAWING
+# with its label beside it, and arrows point at the drawing, not at the label. A label that is not
+# inside a closed shape gets the drawing nearest to it: the ink left after removing all text and all
+# detected arrows is split into connected pieces, each piece is given to the nearest such label within
+# reach, and a label's region is the box around its pieces. No model is used.
+# ---------------------------------------------------------------------------------------------------
+
+PIC_REACH_FRAC = 0.06  # a piece farther than this from every label (x the image's longer side) is ignored
+PIC_MIN_AREA_FRAC = 0.0005  # pieces whose box is smaller than this fraction of the image are noise
+PIC_MAX_SIDE_FRAC = 0.6  # pieces wider or taller than this fraction of the image (frames, backgrounds) are ignored
+PIC_CLOSE_PX = 1  # morphological closing radius, so a drawing with small gaps stays one piece
+PIC_RATIO = 0.35  # a piece goes to its nearest label only if that gap <= PIC_RATIO x the gap to the next label
+PIC_KEEP = "all"  # "all": a label's region covers all its pieces | "largest": only its largest piece
+
+
+def _box_gap(a, b) -> float:
+    dx = max(a[0] - b[2], b[0] - a[2], 0.0)
+    dy = max(a[1] - b[3], b[1] - a[3], 0.0)
+    return float(np.hypot(dx, dy))
+
+
+def picture_regions(ink: np.ndarray, label_boxes: dict[str, list[float]], text_boxes: list[list[float]],
+                    erase: np.ndarray | None = None, shapes: list[list[float]] | None = None) -> dict[str, list[float]]:
+    """Region (x0, y0, x1, y1) of the drawing each label names, for the labels in ``label_boxes``
+    (id -> label box; pass only labels that are NOT inside a shape). ``text_boxes``: every OCR box (text
+    is erased first). ``erase``: optional bool mask of arrow pixels to remove (arrows would otherwise
+    join every drawing into one piece). ``shapes``: regions already given to other parts (their
+    outlines are not drawings). Labels with no drawing within reach are left out."""
+    from scipy import ndimage
+
+    if not label_boxes:
+        return {}
+    h, w = ink.shape
+    L = max(h, w)
+    m = ink.copy()
+    for b in text_boxes:
+        x0, y0, x1, y1 = (int(round(v)) for v in b)
+        m[max(0, y0 - 2): min(h, y1 + 3), max(0, x0 - 2): min(w, x1 + 3)] = False
+    if erase is not None:
+        m &= ~ndimage.binary_dilation(erase, iterations=3)
+    if PIC_CLOSE_PX:
+        m = ndimage.binary_closing(m, structure=np.ones((3, 3), bool), iterations=PIC_CLOSE_PX)
+    lab, n = ndimage.label(m, structure=np.ones((3, 3), bool))
+    if n == 0:
+        return {}
+    pieces = []
+    for k, sl in enumerate(ndimage.find_objects(lab), start=1):
+        if sl is None:
+            continue
+        y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
+        bw, bh = x1 - x0, y1 - y0
+        if bw * bh < PIC_MIN_AREA_FRAC * w * h or bw > PIC_MAX_SIDE_FRAC * w or bh > PIC_MAX_SIDE_FRAC * h:
+            continue
+        box = [float(x0), float(y0), float(x1), float(y1)]
+        if shapes and any(_box_gap(box, s) == 0 and _inside_frac(box, s) > 0.8 for s in shapes):
+            continue  # the outline (or contents) of a shape that is already some part's region
+        pieces.append(box)
+    owned: dict[str, list[list[float]]] = {}
+    for p in pieces:
+        gaps = sorted((_box_gap(p, b), k) for k, b in label_boxes.items())
+        g1, best = gaps[0]
+        if g1 > PIC_REACH_FRAC * L:
+            continue
+        if len(gaps) > 1 and g1 > 0.01 * L and g1 > PIC_RATIO * gaps[1][0]:
+            continue  # about as close to another label: ambiguous, give it to neither
+        owned.setdefault(best, []).append(p)
+    out = {}
+    for k, ps in owned.items():
+        if PIC_KEEP == "largest":
+            ps = [max(ps, key=lambda p: (p[2] - p[0]) * (p[3] - p[1]))]
+        out[k] = [min(p[0] for p in ps), min(p[1] for p in ps), max(p[2] for p in ps), max(p[3] for p in ps)]
+    return out
+
+
+def _inside_frac(a, b) -> float:
+    """Fraction of box a's area that lies inside box b."""
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    area = max(1.0, (a[2] - a[0]) * (a[3] - a[1]))
+    return ix * iy / area

@@ -148,7 +148,7 @@ button.ref.located.on, button.ref.flow.on, button.ref.arrow.on { background:#f79
 .reflist { list-style:none; padding:0; margin:4px 0; max-height:none; }
 .reflist li { display:flex; gap:6px; align-items:center; justify-content:flex-start; font-size:13.5px; }
 .rsrc { font-size:10.5px; padding:0 6px; border-radius:8px; background:#eef0f4; color:var(--muted); margin-left:auto; }
-.rsrc.shape { background:#e0e9fb; color:var(--accent); } .rsrc.grounded { background:#fff4e0; color:#a15c07; }
+.rsrc.shape, .rsrc.picture { background:#e0e9fb; color:var(--accent); } .rsrc.grounded { background:#fff4e0; color:#a15c07; }
 #compareBox { margin-top:14px; border-top:1px solid var(--line); padding-top:8px; }
 #compareBox summary { cursor:pointer; }
 #pipes-main .pipe { margin:0; }

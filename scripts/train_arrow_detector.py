@@ -8,6 +8,14 @@ used here. Resumable: a checkpoint is written every epoch to checkpoints/<run>/l
     python scripts/train_arrow_detector.py --run arrows --epochs 12
     python scripts/train_arrow_detector.py --run arrows --eval     # validation on the held-out diagrams
 
+Phase 3 options (see docs/specs/phase3_final.md, G6):
+    python scripts/train_arrow_detector.py --run arrows_v3 --epochs 8 --aug --synth 1000 --min-size 800 \
+        --init checkpoints/arrows/arrow_detector.pt      # warm start from the Phase 2 detector
+    python scripts/train_arrow_detector.py --run arrows_v3 --eval --sweep    # per-class score thresholds
+  --aug       random scale, 90-degree rotations, vertical flips, contrast/greyscale jitter
+  --synth N   N synthetic flowchart/architecture diagrams (studylens/synth_arrows.py) added to every epoch
+  --min-size  training/inference resolution (shorter side); stored in the checkpoint
+
 Outputs checkpoints/<run>/arrow_detector.pt (model weights) and checkpoints/<run>/val_metrics.json.
 Copy arrow_detector.pt to checkpoints/ on the laptop (or set ARROW_DETECTOR_PATH). The weights are
 derived from AI2D (non-commercial licence): keep them private, do not commit or publish them.
@@ -71,22 +79,77 @@ def targets(ann: dict, size: tuple[int, int]):
     return boxes, labels, masks
 
 
+SYNTH_SEED0 = 1_000_000  # synthetic training seeds; validation uses SYNTH_VAL_SEED0 + i (disjoint)
+SYNTH_VAL_SEED0 = 9_000_000
+
+
+def synth_targets(seed: int):
+    """A synthetic diagram as (image, ann-like dict) in the AI2D annotation format used by targets()."""
+    from studylens.synth_arrows import render
+
+    img, t = render(seed)
+    ann = {"arrows": {f"A{i}": {"polygon": [list(p) for p in poly]} for i, poly in enumerate(t["arrows"])},
+           "arrowHeads": {f"H{i}": {"rectangle": [[h[0], h[1]], [h[2], h[3]]]} for i, h in enumerate(t["heads"])}}
+    return img, ann, t
+
+
+def _mask_boxes(masks):
+    import numpy as np
+
+    out = []
+    for m in masks:
+        ys, xs = np.nonzero(np.array(m))
+        out.append([float(xs.min()), float(ys.min()), float(xs.max()) + 1, float(ys.max()) + 1] if len(xs) else None)
+    return out
+
+
+def augment(img, boxes, labels, masks):
+    """Geometry (scale, 90-degree rotation, flips) and appearance (contrast, greyscale) jitter. Boxes are
+    recomputed from the transformed masks, so they stay exact; objects that vanish are dropped."""
+    from PIL import ImageEnhance, ImageOps
+
+    s = random.uniform(0.7, 1.3)
+    if abs(s - 1) > 0.02:
+        W, H = img.size
+        nw, nh = max(32, round(W * s)), max(32, round(H * s))
+        img = img.resize((nw, nh), Image.BILINEAR)
+        masks = [m.resize((nw, nh), Image.NEAREST) for m in masks]
+    for op, p in ((Image.FLIP_LEFT_RIGHT, 0.5), (Image.FLIP_TOP_BOTTOM, 0.2), (Image.ROTATE_90, 0.15), (Image.ROTATE_270, 0.15)):
+        if random.random() < p:
+            img = img.transpose(op)
+            masks = [m.transpose(op) for m in masks]
+    if random.random() < 0.3:
+        img = ImageOps.grayscale(img).convert("RGB")
+    if random.random() < 0.5:
+        img = ImageEnhance.Contrast(img).enhance(random.uniform(0.6, 1.4))
+    keep = [(b, l_, m) for b, l_, m in zip(_mask_boxes(masks), labels, masks) if b is not None and b[2] - b[0] >= 2 and b[3] - b[1] >= 2]
+    return img, [k[0] for k in keep], [k[1] for k in keep], [k[2] for k in keep]
+
+
 class AI2DArrows:
-    def __init__(self, ids, train: bool):
-        self.ids, self.train = ids, train
+    """AI2D train diagrams, plus ``n_synth`` synthetic diagrams (indices after the AI2D ones)."""
+
+    def __init__(self, ids, train: bool, aug: bool = False, n_synth: int = 0):
+        self.ids, self.train, self.aug, self.n_synth = ids, train, aug, n_synth
 
     def __len__(self):
-        return len(self.ids)
+        return len(self.ids) + self.n_synth
 
     def __getitem__(self, i):
         import numpy as np
         import torch
         from torchvision.transforms.functional import to_tensor
 
-        iid = self.ids[i]
-        img = Image.open(ai2d.AI2D_DIR / "images" / iid).convert("RGB")
-        boxes, labels, masks = targets(annotation(iid), img.size)
-        if self.train and random.random() < 0.5:  # horizontal flip
+        if i >= len(self.ids):
+            img, ann, _ = synth_targets(SYNTH_SEED0 + i - len(self.ids))
+        else:
+            iid = self.ids[i]
+            img = Image.open(ai2d.AI2D_DIR / "images" / iid).convert("RGB")
+            ann = annotation(iid)
+        boxes, labels, masks = targets(ann, img.size)
+        if self.train and self.aug:
+            img, boxes, labels, masks = augment(img, boxes, labels, masks)
+        elif self.train and random.random() < 0.5:  # horizontal flip (Phase 2 training)
             W = img.size[0]
             img = img.transpose(Image.FLIP_LEFT_RIGHT)
             masks = [m.transpose(Image.FLIP_LEFT_RIGHT) for m in masks]
@@ -109,9 +172,14 @@ def train(args) -> None:
     tr, _ = split(args.n_holdout)
     if args.limit:
         tr = tr[: args.limit]
-    dl = torch.utils.data.DataLoader(AI2DArrows(tr, True), batch_size=args.batch, shuffle=True, num_workers=args.workers,
-                                     collate_fn=collate, drop_last=True)
-    model = build_model(pretrained=True).to(dev)
+    dl = torch.utils.data.DataLoader(AI2DArrows(tr, True, aug=args.aug, n_synth=args.synth), batch_size=args.batch,
+                                     shuffle=True, num_workers=args.workers, collate_fn=collate, drop_last=True)
+    model = build_model(pretrained=True, min_size=args.min_size, max_size=args.max_size).to(dev)
+    if args.init:  # warm start (e.g. from the Phase 2 detector): weights only, a fresh optimiser and schedule
+        st = torch.load(args.init, map_location="cpu")
+        model.load_state_dict(st.get("model", st))
+        print(f"initialised from {args.init}", flush=True)
+    meta = {"min_size": args.min_size, "max_size": args.max_size, "aug": args.aug, "synth": args.synth, "epochs": args.epochs}
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.SGD(params, lr=args.lr, momentum=0.9, weight_decay=1e-4)
     steps = args.epochs * len(dl)
@@ -150,7 +218,7 @@ def train(args) -> None:
             if k % 100 == 0:
                 print(f"epoch {ep + 1} step {k}/{len(dl)} loss {run / (k + 1):.3f} {time.time() - t0:.0f}s", flush=True)
         torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "epoch": ep}, out / "last.pt")
-        torch.save({"model": model.state_dict()}, out / "arrow_detector.pt")
+        torch.save({"model": model.state_dict(), **meta}, out / "arrow_detector.pt")
         print(f"epoch {ep + 1} done: loss {run / len(dl):.3f}, {time.time() - t0:.0f}s", flush=True)
 
 
@@ -178,10 +246,12 @@ def _iou(a, b):
 
 
 def evaluate(args) -> dict:
+    if args.sweep:
+        return sweep(args)
     from studylens.arrows import ArrowDetector
 
     _, held = split(args.n_holdout)
-    det = ArrowDetector(CKPT / args.run / "arrow_detector.pt", score=args.score)
+    det = ArrowDetector(CKPT / args.run / "arrow_detector.pt", score=args.score, score_head=args.score_head)
     box = {c: [0, 0, 0] for c in ("arrow", "arrowhead")}  # tp, pred, gold
     link = {k: [0, 0, 0] for k in ("detector", "gold_outlines")}
     t0 = time.time()
@@ -227,6 +297,52 @@ def evaluate(args) -> dict:
     return res
 
 
+def sweep(args) -> dict:
+    """Run the detector once at a low threshold on the held-out AI2D diagrams and on held-out synthetic
+    diagrams, then score arrow F1 (detected arrows linked to the gold parts) for every pair of per-class
+    thresholds. Writes checkpoints/<run>/sweep.json; use the best pair as ARROW_SCORE / ARROW_HEAD_SCORE."""
+    from studylens.arrows import ArrowDetector, link_arrows
+
+    _, held = split(args.n_holdout)
+    det = ArrowDetector(CKPT / args.run / "arrow_detector.pt", score=0.2, score_head=0.2)
+    cache = []
+    for k, iid in enumerate(held[: args.n_eval]):
+        ann = annotation(iid)
+        img = Image.open(ai2d.AI2D_DIR / "images" / iid).convert("RGB")
+        A, Hd, hs = det.detect(img, with_head_scores=True)
+        nodes, gold = gold_nodes(ann)
+        cache.append(("ai2d", img.size, A, Hd, hs, nodes, gold, {n.id: norm(n.label) for n in nodes}))
+        if k % 25 == 0:
+            print(f"[ai2d {k + 1}] ", flush=True)
+    for i in range(args.n_synth_eval):
+        img, _, t = synth_targets(SYNTH_VAL_SEED0 + i)
+        A, Hd, hs = det.detect(img, with_head_scores=True)
+        nodes = [Node(id=b, label=b, bbox=box, label_bbox=box) for b, box in t["boxes"].items()]
+        cache.append(("synth", img.size, A, Hd, hs, nodes, set(t["edges"]), {n.id: n.id for n in nodes}))
+    grid = (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
+    res = []
+    for sa in grid:
+        for sh in grid:
+            tot = {"ai2d": [0, 0, 0], "synth": [0, 0, 0]}
+            for kind, size, A, Hd, hs, nodes, gold, lab in cache:
+                A2 = [a for a in A if a["score"] >= sa]
+                H2 = [h for h, s_ in zip(Hd, hs) if s_ >= sh]
+                pred = {(lab[s_], lab[t_]) for s_, t_ in link_arrows(A2, H2, nodes, size)}
+                v = tot[kind]
+                v[0] += len(pred & gold); v[1] += len(pred); v[2] += len(gold)
+
+            def f1(v):
+                p, r = (v[0] / v[1] if v[1] else 0), (v[0] / v[2] if v[2] else 0)
+                return round(2 * p * r / (p + r), 3) if p + r else 0.0
+            res.append({"score_arrow": sa, "score_head": sh, "ai2d_f1": f1(tot["ai2d"]), "synth_f1": f1(tot["synth"])})
+    res.sort(key=lambda r: -r["ai2d_f1"])
+    out = {"n_ai2d": min(args.n_eval, len(held)), "n_synth": args.n_synth_eval, "best": res[0], "grid": res}
+    (CKPT / args.run / "sweep.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps({k: out[k] for k in ("n_ai2d", "n_synth", "best")}, indent=1))
+    print("top 5:", json.dumps(res[:5]))
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="arrows")
@@ -239,7 +355,15 @@ def main(argv=None) -> int:
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--eval", action="store_true")
     ap.add_argument("--n-eval", type=int, default=150)
-    ap.add_argument("--score", type=float, default=0.7)
+    ap.add_argument("--score", type=float, default=0.7, help="arrow score threshold")
+    ap.add_argument("--score-head", type=float, default=None, help="arrowhead score threshold (default: --score)")
+    ap.add_argument("--aug", action="store_true", help="Phase 3 augmentation (scale, rotations, flips, contrast)")
+    ap.add_argument("--synth", type=int, default=0, help="synthetic flowchart diagrams added per epoch")
+    ap.add_argument("--min-size", type=int, default=640)
+    ap.add_argument("--max-size", type=int, default=1024)
+    ap.add_argument("--init", default="", help="start from these detector weights (warm start)")
+    ap.add_argument("--sweep", action="store_true", help="with --eval: per-class threshold sweep")
+    ap.add_argument("--n-synth-eval", type=int, default=150, help="held-out synthetic diagrams for --sweep")
     args = ap.parse_args(argv)
     if args.eval:
         evaluate(args)

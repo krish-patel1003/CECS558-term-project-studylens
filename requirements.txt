@@ -4,6 +4,7 @@ uvicorn>=0.29
 python-multipart>=0.0.9
 pillow>=10.0
 networkx>=3.2
+scipy>=1.10  # picture regions (connected components) in the scene graph
 python-dotenv>=1.0
 pytest>=8.0
 httpx>=0.27

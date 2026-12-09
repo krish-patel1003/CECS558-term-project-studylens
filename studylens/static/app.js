@@ -198,7 +198,7 @@ function renderGraph() {
   if (!graph.edges.length) { const d = document.createElement("div"); d.textContent = "No arrows were extracted. E3 can only answer from the image for this diagram (labelled as image-only, without evidence). Add arrows below if the diagram has them."; $("warnings").append(d); }
   for (const n of graph.nodes) {
     const li = document.createElement("li");
-    const RS = { shape: ["box", "region = enclosing shape (image analysis)"], grounded: ["AI", "region located by the model (approximate)"], answer: ["AI", "region boxed by the model in its answer (approximate)"], label: ["text", "only the label position is known"] };
+    const RS = { shape: ["box", "region = enclosing shape (image analysis)"], grounded: ["AI", "region located by the model (approximate)"], answer: ["AI", "region boxed by the model in its answer (approximate)"], label: ["text", "only the label position is known"], picture: ["image", "region = the drawing next to the label (image analysis)"] };
     const rs = RS[n.region_source];
     li.innerHTML = `<span>${esc(n.label)}</span>${rs ? `<span class="rsrc ${esc(n.region_source)}" title="${rs[1]}">${rs[0]}</span>` : ""}`;
     if (answerNodes.has(n.id)) li.className = "ev"; nl.append(li);
