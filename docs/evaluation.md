@@ -481,3 +481,60 @@ picture regions, the v3 detector at thresholds 0.6/0.7, and the v2 linker. The s
 
    Question coverage is the larger lever for AI2D accuracy. That is the honest limit of the graph-first
    approach on this benchmark.
+
+## 8. Ablations (Phase 3, E-D)
+
+Phase 1 promised ablations that remove the OCR text, the edges or the coordinates from E3. I also
+switched off each Phase 3 graph component in turn. Everything else stays fixed: the v3 detector at
+0.6/0.7, the keyword-rule query, and no new model calls.
+
+"Routed" is the app's policy:
+- if the rules parse a question and the graph answers it, the graph's answer is used;
+- otherwise the system uses the cached image-only Qwen answer for the same question (E2, from
+  `results/pilot_eval.json` and `results/counterfactual_eval.json`).
+
+The script is `scripts/evaluate_ablations.py`; results are in `results/ablations.json`.
+
+| Row | Pilot, routed | Pilot, graph only | Counterfactual, routed | Counterfactual, graph only | AI2D held-out: label F1 / arrow F1 |
+|---|---|---|---|---|---|
+| **Full Phase 3 system** | **83.2%** | **77.3%** | **87.5%** | **98.9%** | **0.788 / 0.346** |
+| No edges (parts only) | 44.1% | 23.0% | 41.8% | 42.5% | 0.788 / 0 |
+| No OCR text (labels removed) | 47.0% | 0% | 43.6% | 0% | 0 / 0 |
+| No coordinates (each part is its label box for linking) | 83.2% | 77.3% | 87.5% | 98.9% | 0.788 / 0.337 |
+| Hand-rule grouping (Phase 2) instead of learned | 83.2% | 77.3% | 87.5% | 98.9% | **0.649** / 0.324 |
+| No picture regions | 83.2% | 77.3% | 87.5% | 98.9% | 0.788 / 0.337 |
+| Phase 2 linker (v1) | 83.2% | 77.3% | 87.5% | 98.9% | 0.788 / 0.341 |
+| *Reference:* image only (E2) | 49.7% | n/a | 43.6% | n/a | n/a |
+| *Reference:* Phase 2 VLM-read graph (E3-zs) | 63.2% | 50.7% | n/a | n/a | n/a (pilot: 0.980 / 0.614) |
+
+Pilot: 304 questions, 27 diagrams. Counterfactual: 273 questions, 48 diagrams. AI2D held-out: 150
+diagrams, scored on graph quality only.
+
+Removing edges or text is significant against the full system on both synthetic sets (exact McNemar,
+p < 0.001). For example, removing edges on the pilot loses 122 questions and gains 3.
+
+**What the ablations show.**
+1. **The edges carry the gain.**
+   - Without arrows, routed accuracy falls *below* the image-only model: 44.1% vs 49.7% on the pilot.
+   - An arrow-free graph confidently answers "no arrow" (18 questions), "zero incoming" (12) and "no
+     path" (11), overriding correct E2 answers.
+   - A graph is only worth trusting when its arrows are. That is why the routed policy and the detector's
+     arrow precision matter more than coverage.
+2. **The OCR text is what lets the query use the graph at all.** Without labels, nothing in the question
+   can be matched to a part, so every question falls back to E2 or fails.
+   - Reading labels and arrows with the VLM instead (Phase 2) gives 63.2% routed, against 83.2% with OCR
+     plus the detector. The labels are almost as good (F1 0.980 vs 0.993); the gap is the arrows (0.614
+     vs 0.943, with 19 reversed).
+3. **Coordinates matter for building the graph, not for answering.** The query never reads coordinates;
+   they are used to attach arrows to parts and to draw the highlight.
+   - On the clean synthetic sets, linking to label boxes is as good as linking to the shapes.
+   - On AI2D, where an arrow often points at a drawing rather than at its label, linking to label boxes
+     lowers arrow F1 slightly (0.346 to 0.337). The whole gain comes from picture regions: the
+     "no coordinates" and "no pictures" rows are identical, so enclosing shapes add nothing on AI2D.
+4. **The Phase 3 components matter on real figures only.** On the synthetic sets every component row is
+   identical to the full system, because clean boxes need neither learned grouping nor picture regions.
+   On AI2D:
+   - **Learned grouping** is the largest single gain: label F1 0.649 → 0.788 (+0.14), arrow F1 0.324 →
+     0.346. This matches the grouping model's own validation (82.3% vs 70.0%, §2 of the spec).
+   - Picture regions add +0.009 arrow F1 and the v2 linker +0.005. Each is small; together they are the
+     +0.015 measured in §2. That difference is not significant: the P3 − P2 CI is [−0.017, 0.058].

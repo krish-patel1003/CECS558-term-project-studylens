@@ -1,0 +1,693 @@
+{
+ "sets": {
+  "pilot": {
+   "n_diagrams": 27,
+   "n_questions": 304,
+   "rows": {
+    "full": {
+     "labels_f1": 0.993,
+     "arrows": {
+      "precision": 1.0,
+      "recall": 0.892,
+      "f1": 0.943,
+      "tp": 124,
+      "pred": 124,
+      "gold": 139
+     },
+     "graph": {
+      "correct": 235,
+      "n": 304,
+      "accuracy": 0.773,
+      "ci95": [
+       0.727,
+       0.816
+      ]
+     },
+     "routed": {
+      "correct": 253,
+      "n": 304,
+      "accuracy": 0.832,
+      "ci95": [
+       0.789,
+       0.872
+      ]
+     }
+    },
+    "no_edges": {
+     "labels_f1": 0.993,
+     "arrows": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "pred": 0,
+      "gold": 139
+     },
+     "graph": {
+      "correct": 70,
+      "n": 304,
+      "accuracy": 0.23,
+      "ci95": [
+       0.184,
+       0.28
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 165,
+       "only_second_correct": 0,
+       "p_value": 0.0
+      }
+     },
+     "routed": {
+      "correct": 134,
+      "n": 304,
+      "accuracy": 0.441,
+      "ci95": [
+       0.385,
+       0.5
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 122,
+       "only_second_correct": 3,
+       "p_value": 0.0
+      }
+     }
+    },
+    "no_text": {
+     "labels_f1": 0.0,
+     "arrows": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "pred": 27,
+      "gold": 139
+     },
+     "graph": {
+      "correct": 0,
+      "n": 304,
+      "accuracy": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 235,
+       "only_second_correct": 0,
+       "p_value": 0.0
+      }
+     },
+     "routed": {
+      "correct": 143,
+      "n": 304,
+      "accuracy": 0.47,
+      "ci95": [
+       0.414,
+       0.526
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 118,
+       "only_second_correct": 8,
+       "p_value": 0.0
+      }
+     }
+    },
+    "no_coords": {
+     "labels_f1": 0.993,
+     "arrows": {
+      "precision": 1.0,
+      "recall": 0.892,
+      "f1": 0.943,
+      "tp": 124,
+      "pred": 124,
+      "gold": 139
+     },
+     "graph": {
+      "correct": 235,
+      "n": 304,
+      "accuracy": 0.773,
+      "ci95": [
+       0.727,
+       0.816
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     },
+     "routed": {
+      "correct": 253,
+      "n": 304,
+      "accuracy": 0.832,
+      "ci95": [
+       0.789,
+       0.872
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     }
+    },
+    "hand_grouping": {
+     "labels_f1": 0.993,
+     "arrows": {
+      "precision": 1.0,
+      "recall": 0.892,
+      "f1": 0.943,
+      "tp": 124,
+      "pred": 124,
+      "gold": 139
+     },
+     "graph": {
+      "correct": 235,
+      "n": 304,
+      "accuracy": 0.773,
+      "ci95": [
+       0.727,
+       0.816
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     },
+     "routed": {
+      "correct": 253,
+      "n": 304,
+      "accuracy": 0.832,
+      "ci95": [
+       0.789,
+       0.872
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     }
+    },
+    "no_pictures": {
+     "labels_f1": 0.993,
+     "arrows": {
+      "precision": 1.0,
+      "recall": 0.892,
+      "f1": 0.943,
+      "tp": 124,
+      "pred": 124,
+      "gold": 139
+     },
+     "graph": {
+      "correct": 235,
+      "n": 304,
+      "accuracy": 0.773,
+      "ci95": [
+       0.727,
+       0.816
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     },
+     "routed": {
+      "correct": 253,
+      "n": 304,
+      "accuracy": 0.832,
+      "ci95": [
+       0.789,
+       0.872
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     }
+    },
+    "linker_v1": {
+     "labels_f1": 0.993,
+     "arrows": {
+      "precision": 1.0,
+      "recall": 0.892,
+      "f1": 0.943,
+      "tp": 124,
+      "pred": 124,
+      "gold": 139
+     },
+     "graph": {
+      "correct": 235,
+      "n": 304,
+      "accuracy": 0.773,
+      "ci95": [
+       0.727,
+       0.816
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     },
+     "routed": {
+      "correct": 253,
+      "n": 304,
+      "accuracy": 0.832,
+      "ci95": [
+       0.789,
+       0.872
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     }
+    },
+    "E2_image_only": {
+     "routed": {
+      "correct": 151,
+      "n": 304,
+      "accuracy": 0.497,
+      "ci95": [
+       0.441,
+       0.553
+      ]
+     }
+    },
+    "vlm_graph": {
+     "labels_f1": 0.98,
+     "arrows": {
+      "tp": 82,
+      "pred": 128,
+      "gold": 139,
+      "precision": 0.641,
+      "recall": 0.59,
+      "f1": 0.614
+     },
+     "graph": {
+      "correct": 154,
+      "n": 304,
+      "accuracy": 0.507,
+      "ci95": [
+       0.447,
+       0.559
+      ]
+     },
+     "routed": {
+      "correct": 192,
+      "n": 304,
+      "accuracy": 0.632,
+      "ci95": [
+       0.576,
+       0.681
+      ]
+     },
+     "note": "Phase 2 E3-zs (Qwen reads labels and arrows), from results/pilot_eval.json"
+    }
+   }
+  },
+  "counterfactual": {
+   "n_diagrams": 48,
+   "n_questions": 273,
+   "rows": {
+    "full": {
+     "labels_f1": 0.987,
+     "arrows": {
+      "precision": 0.984,
+      "recall": 0.984,
+      "f1": 0.984,
+      "tp": 189,
+      "pred": 192,
+      "gold": 192
+     },
+     "graph": {
+      "correct": 270,
+      "n": 273,
+      "accuracy": 0.989,
+      "ci95": [
+       0.974,
+       1.0
+      ]
+     },
+     "routed": {
+      "correct": 239,
+      "n": 273,
+      "accuracy": 0.875,
+      "ci95": [
+       0.835,
+       0.912
+      ]
+     }
+    },
+    "no_edges": {
+     "labels_f1": 0.987,
+     "arrows": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "pred": 0,
+      "gold": 192
+     },
+     "graph": {
+      "correct": 116,
+      "n": 273,
+      "accuracy": 0.425,
+      "ci95": [
+       0.366,
+       0.484
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 154,
+       "only_second_correct": 0,
+       "p_value": 0.0
+      }
+     },
+     "routed": {
+      "correct": 114,
+      "n": 273,
+      "accuracy": 0.418,
+      "ci95": [
+       0.363,
+       0.476
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 126,
+       "only_second_correct": 1,
+       "p_value": 0.0
+      }
+     }
+    },
+    "no_text": {
+     "labels_f1": 0.0,
+     "arrows": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "pred": 48,
+      "gold": 192
+     },
+     "graph": {
+      "correct": 0,
+      "n": 273,
+      "accuracy": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 270,
+       "only_second_correct": 0,
+       "p_value": 0.0
+      }
+     },
+     "routed": {
+      "correct": 119,
+      "n": 273,
+      "accuracy": 0.436,
+      "ci95": [
+       0.377,
+       0.495
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 121,
+       "only_second_correct": 1,
+       "p_value": 0.0
+      }
+     }
+    },
+    "no_coords": {
+     "labels_f1": 0.987,
+     "arrows": {
+      "precision": 0.984,
+      "recall": 0.984,
+      "f1": 0.984,
+      "tp": 189,
+      "pred": 192,
+      "gold": 192
+     },
+     "graph": {
+      "correct": 270,
+      "n": 273,
+      "accuracy": 0.989,
+      "ci95": [
+       0.974,
+       1.0
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     },
+     "routed": {
+      "correct": 239,
+      "n": 273,
+      "accuracy": 0.875,
+      "ci95": [
+       0.835,
+       0.912
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     }
+    },
+    "hand_grouping": {
+     "labels_f1": 0.987,
+     "arrows": {
+      "precision": 0.984,
+      "recall": 0.984,
+      "f1": 0.984,
+      "tp": 189,
+      "pred": 192,
+      "gold": 192
+     },
+     "graph": {
+      "correct": 270,
+      "n": 273,
+      "accuracy": 0.989,
+      "ci95": [
+       0.974,
+       1.0
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     },
+     "routed": {
+      "correct": 239,
+      "n": 273,
+      "accuracy": 0.875,
+      "ci95": [
+       0.835,
+       0.912
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     }
+    },
+    "no_pictures": {
+     "labels_f1": 0.987,
+     "arrows": {
+      "precision": 0.984,
+      "recall": 0.984,
+      "f1": 0.984,
+      "tp": 189,
+      "pred": 192,
+      "gold": 192
+     },
+     "graph": {
+      "correct": 270,
+      "n": 273,
+      "accuracy": 0.989,
+      "ci95": [
+       0.974,
+       1.0
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     },
+     "routed": {
+      "correct": 239,
+      "n": 273,
+      "accuracy": 0.875,
+      "ci95": [
+       0.835,
+       0.912
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     }
+    },
+    "linker_v1": {
+     "labels_f1": 0.987,
+     "arrows": {
+      "precision": 0.984,
+      "recall": 0.984,
+      "f1": 0.984,
+      "tp": 189,
+      "pred": 192,
+      "gold": 192
+     },
+     "graph": {
+      "correct": 270,
+      "n": 273,
+      "accuracy": 0.989,
+      "ci95": [
+       0.974,
+       1.0
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     },
+     "routed": {
+      "correct": 239,
+      "n": 273,
+      "accuracy": 0.875,
+      "ci95": [
+       0.835,
+       0.912
+      ],
+      "vs_full_mcnemar": {
+       "only_first_correct": 0,
+       "only_second_correct": 0,
+       "p_value": 1.0
+      }
+     }
+    },
+    "E2_image_only": {
+     "routed": {
+      "correct": 119,
+      "n": 273,
+      "accuracy": 0.436,
+      "ci95": [
+       0.377,
+       0.495
+      ]
+     }
+    }
+   }
+  },
+  "heldout": {
+   "n_diagrams": 150,
+   "n_questions": 0,
+   "rows": {
+    "full": {
+     "labels_f1": 0.788,
+     "arrows": {
+      "precision": 0.331,
+      "recall": 0.363,
+      "f1": 0.346,
+      "tp": 91,
+      "pred": 275,
+      "gold": 251
+     }
+    },
+    "no_edges": {
+     "labels_f1": 0.788,
+     "arrows": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "pred": 0,
+      "gold": 251
+     }
+    },
+    "no_text": {
+     "labels_f1": 0.0,
+     "arrows": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "pred": 55,
+      "gold": 251
+     }
+    },
+    "no_coords": {
+     "labels_f1": 0.788,
+     "arrows": {
+      "precision": 0.368,
+      "recall": 0.311,
+      "f1": 0.337,
+      "tp": 78,
+      "pred": 212,
+      "gold": 251
+     }
+    },
+    "hand_grouping": {
+     "labels_f1": 0.649,
+     "arrows": {
+      "precision": 0.311,
+      "recall": 0.339,
+      "f1": 0.324,
+      "tp": 85,
+      "pred": 273,
+      "gold": 251
+     }
+    },
+    "no_pictures": {
+     "labels_f1": 0.788,
+     "arrows": {
+      "precision": 0.368,
+      "recall": 0.311,
+      "f1": 0.337,
+      "tp": 78,
+      "pred": 212,
+      "gold": 251
+     }
+    },
+    "linker_v1": {
+     "labels_f1": 0.788,
+     "arrows": {
+      "precision": 0.318,
+      "recall": 0.367,
+      "f1": 0.341,
+      "tp": 92,
+      "pred": 289,
+      "gold": 251
+     }
+    }
+   }
+  }
+ },
+ "title": "E-D: ablations of the Phase 3 system",
+ "rows": [
+  "full",
+  "no_edges",
+  "no_text",
+  "no_coords",
+  "hand_grouping",
+  "no_pictures",
+  "linker_v1"
+ ],
+ "system": {
+  "detector": "checkpoints_v3/arrow_detector.pt",
+  "score": 0.6,
+  "score_head": 0.7,
+  "query": "keyword rules; routed = graph answer if rule-parsed and answered, else cached E2"
+ }
+}

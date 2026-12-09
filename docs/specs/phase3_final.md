@@ -188,6 +188,9 @@ report as history.
     See docs/evaluation.md §7.
 - **E-D. Ablations** (Phase 1 §8): remove the edges, the OCR text, or the coordinates from E3. Run on
   the pilot at least.
+  - **Done (Dec 9):** pilot routed 83.2% full / 44.1% no edges / 47.0% no text / 83.2% no coordinates
+    (E2 49.7%); an edgeless graph is worse than none. On AI2D the learned grouping is the largest
+    component gain (label F1 0.649 → 0.788). See docs/evaluation.md §8.
 - **E-E. Failure analysis:** 50 wrong or abstained E3 answers, each with one primary cause:
   - missing part, merged label, missing arrow, reversed arrow, spurious arrow;
   - parser misread, rule gap;
