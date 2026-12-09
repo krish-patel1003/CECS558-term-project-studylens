@@ -1,0 +1,54 @@
+{
+ "inputs": {
+  "measured": {
+   "scene_graph_t4_mean_s": 33.6,
+   "scene_graph_t4_median_s": 31.2,
+   "scene_graph_t4_p90_s": 58.5,
+   "scene_graph_m4_median_s": 108.8,
+   "n_t4": 100,
+   "n_m4": 100,
+   "explanation_m4_median_s": 62.0,
+   "plain_answer_e2_m4_median_s": 4.0
+  },
+  "derived": {
+   "m4_to_t4_speedup": 3.49,
+   "explanation_t4_s (M4 time / speed-up)": 17.8,
+   "extraction_s_used (T4 mean x model factor)": 67.2,
+   "explanation_s_used": 35.6
+  },
+  "assumptions": {
+   "model": "7b",
+   "model_slowdown": 2.0,
+   "gpu": "L4/A10-class (24 GB) for 7B",
+   "gpu_price_per_hour_usd": 0.8,
+   "gpu_utilisation": 0.5,
+   "diagrams_per_active_student_month": 30,
+   "explained_questions_per_diagram": 5,
+   "cache_hit_rate (same figure uploaded by classmates)": 0.2,
+   "other_cost_per_student_month_usd (hosting, storage-free, bandwidth, support)": 0.25,
+   "price_per_month_usd": 4.0,
+   "free_tier_diagrams_per_month": 5,
+   "free_users_per_paying_user": 4,
+   "peak_hour_share_of_daily_load": 0.15
+  }
+ },
+ "per_paying_student_month": {
+  "gpu_seconds": 6947,
+  "gpu_hours_at_utilisation": 3.859,
+  "gpu_cost_usd": 3.087,
+  "infra_cost_usd": 3.337,
+  "free_user_cost_usd": 0.607,
+  "blended_cost_incl_free_users_usd": 5.765,
+  "gross_margin": -0.441
+ },
+ "capacity_per_gpu": {
+  "extractions_per_gpu_hour": 26.8,
+  "paying_students_per_gpu_month (average load)": 187,
+  "paying_students_per_gpu (sized for the peak hour)": 52
+ },
+ "unit_costs_usd": {
+  "per_diagram_extraction": 0.0299,
+  "per_explained_question": 0.0158,
+  "per_1000_diagrams_with_questions": 108.89
+ }
+}
