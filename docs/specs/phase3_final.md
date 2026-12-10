@@ -221,6 +221,11 @@ Output: `docs/evaluation.md` §6–7, `results/*.json`, and 3–4 charts for the
 video carry this evidence, not the report. Make the charts
 with `scripts/make_figures.py`: an arrow-F1 waterfall G1→G8, E2 vs E3 vs E3\* bars with CIs, a
 counterfactual chart and a failure-cause bar.
+- **Done (Dec 9):** `scripts/make_charts.py` → `docs/figures/chart_{headline,counterfactual,arrows,failures}.png`,
+  every value read from `results/`. The G1–G8 steps were not measured one at a time, so instead of a
+  waterfall the arrow chart shows the configurations measured on the same 150 held-out AI2D diagrams
+  (Phase 2 parts + linker v1 → + picture regions → + linker v2), with the 0.55 target and the
+  true-parts ceiling, next to the Phase 2 → Phase 3 pilot F1 and cited-arrow precision.
 
 ## 4. Business impact and scalability (P0; 8 points)
 

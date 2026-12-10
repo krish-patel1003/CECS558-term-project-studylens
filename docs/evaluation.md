@@ -351,6 +351,8 @@ StudyLens runs were on a Colab T4 (Qwen in fp16; the dev runs used bf16 on an Ap
 | Answered by the graph query | 21 | 12 | n/a |
 
 Results: `results/grounding_eval_v2_x3_test.json` and `results/grounding_eval_v2d_x3_test.json`.
+(The v2d file was rebuilt from the run's cache with `--summarize-only`; rebuilding the v2 file the same way
+reproduces its committed summary exactly.)
 
 What holds on new diagrams:
 - **Arrows.** The detector cites as many gold arrows as the VLM's list (75 vs 74) with a fifth as many wrong
