@@ -17,14 +17,14 @@
    "m4_to_t4_speedup": 3.49,
    "explanation_t4_s": 19.3,
    "explanation_t4_basis": "measured",
-   "extraction_s_used (T4 mean x model factor)": 45.2,
-   "explanation_s_used": 38.6
+   "extraction_s_used (T4 mean x model factor)": 22.6,
+   "explanation_s_used": 19.3
   },
   "assumptions": {
-   "model": "7b",
-   "model_slowdown": 2.0,
-   "gpu": "L4/A10-class (24 GB) for 7B",
-   "gpu_price_per_hour_usd": 0.8,
+   "model": "3b",
+   "model_slowdown": 1.0,
+   "gpu": "T4-class (16 GB)",
+   "gpu_price_per_hour_usd": 0.35,
    "gpu_utilisation": 0.5,
    "diagrams_per_active_student_month": 30,
    "explained_questions_per_diagram": 5,
@@ -37,22 +37,22 @@
   }
  },
  "per_paying_student_month": {
-  "gpu_seconds": 6875,
-  "gpu_hours_at_utilisation": 3.819,
-  "gpu_cost_usd": 3.055,
-  "infra_cost_usd": 3.305,
-  "free_user_cost_usd": 0.592,
-  "blended_cost_incl_free_users_usd": 5.673,
-  "gross_margin": -0.418
+  "gpu_seconds": 3437,
+  "gpu_hours_at_utilisation": 1.91,
+  "gpu_cost_usd": 0.668,
+  "infra_cost_usd": 0.918,
+  "free_user_cost_usd": 0.178,
+  "blended_cost_incl_free_users_usd": 1.632,
+  "gross_margin": 0.592
  },
  "capacity_per_gpu": {
-  "extractions_per_gpu_hour": 39.8,
-  "paying_students_per_gpu_month (average load)": 189,
-  "paying_students_per_gpu (sized for the peak hour)": 52
+  "extractions_per_gpu_hour": 79.6,
+  "paying_students_per_gpu_month (average load)": 377,
+  "paying_students_per_gpu (sized for the peak hour)": 105
  },
  "unit_costs_usd": {
-  "per_diagram_extraction": 0.0201,
-  "per_explained_question": 0.0172,
-  "per_1000_diagrams_with_questions": 105.87
+  "per_diagram_extraction": 0.0044,
+  "per_explained_question": 0.0038,
+  "per_1000_diagrams_with_questions": 23.16
  }
 }
