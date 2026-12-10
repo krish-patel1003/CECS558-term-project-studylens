@@ -1,6 +1,39 @@
 # StudyLens: graph-grounded Q&A over diagrams
 
-CECS 458/558 term project · **Phase 2 prototype** · Repository: `https://github.com/krish-patel1003/CECS558-term-project-studylens`
+CECS 458/558 term project · **Final submission (Phase 3)** · Krish Patel (sole member)
+
+| | |
+|---|---|
+| **Pitch video (≤ 10 min, includes the live demo)** | _URL added at submission_ |
+| **Final report (≤ 8 pages)** | [`reports/final/final_report.pdf`](reports/final/final_report.pdf) |
+| Repository | `https://github.com/krish-patel1003/CECS558-term-project-studylens` (branch `phase3-graph`) |
+
+## Grader checklist
+
+| Question | Answer | Where |
+|---|---|---|
+| **What was built** | A web app that turns any diagram image into an editable scene graph (parts + arrows), answers questions about it with deterministic graph queries and clickable evidence, compares itself live with plain AI, and quizzes the student with a graph-computed answer key. | [Features](#features-implemented-and-tested), [`docs/architecture.md`](docs/architecture.md), [screenshots](#screenshots) |
+| **How well it works** | **Counterfactual diagrams** (arrows reversed against the textbook): StudyLens 98.9% vs plain VLM 11.0%; the VLM gives the memorised answer on 80% of changed questions (McNemar p < 0.001). **Synthetic pilot**: 83.2% vs image-only 49.7%; 84.8% [80.5, 89.2] of rule-parsed questions on our graph vs 100% on the true graph. **AI2D test**: 77% of cited arrows are real (VLM's own list: 37%), 0 invented parts; arrow hallucination 24.7% vs 39.2% for the VLM's native grounding (diff −14.5 pts, CI [−30.3, +0.8]). **Limits**: end-to-end arrow F1 on real textbook figures is 0.346 [0.23, 0.47]; pointing 57.3% vs B2's 60.7%. | [`docs/evaluation.md`](docs/evaluation.md) §1–§11, [`results/`](results/) |
+| **Evidence** | Every number above comes from a committed script and results file; the commands to re-run them are listed below. | [Reproduce the evaluation](#reproduce-the-evaluation) |
+| **Business value** | Study aid for diagram-heavy courses (biology, CS, engineering). At $4/month a paying student costs $1.63 in GPU and serving (59% gross margin, 3B model); a commercially licensed 7B with batching keeps 49%. One T4 serves ~100 peak-hour students (p95 < 80 s, simulated from measured latencies). Explanations are 84% of GPU time, which is the main cost lever. | [`docs/business.md`](docs/business.md), [`results/cost_model.json`](results/cost_model.json), [`results/load_test.json`](results/load_test.json) |
+| **Contribution** | Sole team member: design, implementation, model training (LoRA, arrow detector, grouping model), evaluation, documentation, video and report. AI assistance (Claude) was used for code and analysis and is disclosed in the docs. | [Team](#team), git history |
+
+## What changed in Phase 3
+
+- **Graph extraction without the VLM.** A trained Mask R-CNN arrow detector (v3), a learned text-grouping
+  model and picture regions replace the VLM's arrow list. On the synthetic pilot, arrow F1 went from
+  0.614 to **0.943**; on AI2D, 77% of cited arrows are real (was 37%); a scene graph takes 20 s on a T4
+  instead of 31 s. On real AI2D figures the end-to-end arrow F1 is 0.346, short of the 0.55 target:
+  only 53% of gold arrows have both labels recovered by OCR + grouping ([§7](docs/evaluation.md)).
+- **New evaluations** ([`docs/evaluation.md`](docs/evaluation.md) §6–§11): counterfactual consistency,
+  extraction vs reasoning split, component ablations, failure analysis of all 85 errors, hallucination
+  audit of explanations, latency, API load test and GPU queue simulation.
+- **Business model on measured numbers** ([`docs/business.md`](docs/business.md)): per-stage T4 latency,
+  cost per student-month, capacity per GPU.
+- **Quiz generator**: multiple-choice and true/false questions whose answer key is computed by NetworkX
+  from the graph and re-verified; after each answer the proving arrows are animated on the diagram.
+
+## Overview
 
 StudyLens helps students understand complex diagrams: flowcharts, system architectures, food webs,
 life cycles, anatomy. Upload any diagram image and StudyLens builds a **Diagram Scene Graph**:
@@ -62,6 +95,12 @@ each drawn live.
 
 ![Evaluation tab](docs/figures/ui_6_evaluation.png)
 
+**7 · Quiz.** The key comes from the graph; after an answer, the arrows that prove it are animated.
+
+| | |
+|---|---|
+| ![Quiz panel](docs/figures/ui_7_quiz.png) | ![Quiz evidence on the diagram](docs/figures/ui_8_quiz_evidence.png) |
+
 ## Features (implemented and tested)
 
 | Feature | Status |
@@ -84,7 +123,10 @@ each drawn live.
 | 304-question synthetic pilot (knowledge-free and counterfactual diagrams) | ✅ |
 | Unit / API tests (stubs replace the models) | ✅ `pytest` |
 | Grounded-explanation evaluation on AI2D (vs the same VLM's native grounding); Colab notebook for full runs | ✅ |
-| Guided walkthrough and quiz generator | ❌ planned for the final submission |
+| **Quiz generator**: multiple choice with near distractors, true/false on reversed arrows and paths; answer key from NetworkX, every item re-verified; proving arrows animated (`POST /api/quiz`) | ✅ Phase 3 |
+| **Arrow detector** (Mask R-CNN, trained on synthetic + AI2D arrows) and **learned text grouping** in the scene graph | ✅ Phase 3 |
+| Counterfactual diagram set (16 processes × 3 versions, 273 questions) and Phase 3 evaluation scripts | ✅ Phase 3 |
+| Guided walkthrough | ❌ not implemented (dropped for time) |
 | PDF input, learning history | ❌ not implemented (stretch goals) |
 
 ## Prerequisites
@@ -188,6 +230,17 @@ python scripts/evaluate_grounding.py --n-parts 60 --n-flow 40 --tag v2d \
     --exclude external/grounding_runs/dev_ids.txt                    # final: fresh test diagrams (notebooks/colab_eval_grounding.ipynb)
 python scripts/evaluate_ai2d.py --adapter checkpoints/ai2d_lora_r16  # AI2D test split (several hours, resumable)
 # full runs on a GPU: notebooks/colab_full_eval.ipynb
+
+# Phase 3
+python scripts/make_counterfactual.py                                # 48 counterfactual diagrams + gold answers
+python scripts/evaluate_counterfactual.py --no-model                 # E3/E3* only; E2 needs the model (notebooks/colab_eval_counterfactual.ipynb)
+python scripts/evaluate_extraction_split.py --set pilot              # true graph vs our graph (also --set heldout, needs AI2D)
+python scripts/evaluate_ablations.py --set pilot                     # component ablations (also counterfactual, heldout)
+python scripts/failure_analysis.py                                   # classify every routed failure, case figures
+python scripts/hallucination_audit.py score                          # needs the local grounding cache (AI2D text, not committed)
+python scripts/latency_profile.py                                    # per-stage latency: T4 from the local grounding cache, CPU measured here (needs OCR_PYTHON)
+python scripts/load_test.py                                          # API load test + GPU queue simulation
+python scripts/cost_model.py                                         # cost per student-month (also --model 7b --gpu-price 0.8)
 ```
 
 Results go to `results/pilot_eval.json` and `results/ai2d_eval.json` and appear in the Evaluation
@@ -229,6 +282,14 @@ This is an academic prototype; we make no commercial-readiness claims. Details:
   optimistic; AI2D is the unbiased test. The 3B parser can misread direction.
 * Dense diagrams take minutes to extract on a laptop (each box costs ~28 output tokens).
 * English only; handwriting and photos of whiteboards were not systematically evaluated.
+* **Real textbook figures remain hard.** On AI2D the end-to-end arrow F1 is 0.346: OCR and grouping
+  recover both labels for only 53% of gold arrows, and the detector misses arrows that cross others.
+* The counterfactual set is clean synthetic drawings; it isolates memory vs figure but is easier to
+  extract than textbook pages.
+* The routed policy passes graph abstentions to the image model, which then answers from memory on
+  some counterfactual questions (E3-abs fixes this; making it confidence-aware is on the roadmap).
+* The hallucination audit was labelled by one AI rater with image checks; no human second rater (no κ).
+* Load beyond one GPU is simulated from measured latencies, not measured.
 
 ## Documentation
 
@@ -237,8 +298,15 @@ This is an academic prototype; we make no commercial-readiness claims. Details:
 * [`docs/model_and_prompts.md`](docs/model_and_prompts.md): models, training, prompts (verbatim), I/O, limitations, licences, team contribution
 * [`docs/data.md`](docs/data.md): AI2D and synthetic data, licences
 * [`docs/evaluation.md`](docs/evaluation.md): evaluation method and results
+* [`docs/business.md`](docs/business.md): users, pricing, cost model, scalability, measured latency and load
+* [`docs/specs/phase3_final.md`](docs/specs/phase3_final.md): Phase 3 plan and the status of each item
+* [`reports/final/`](reports/final/): final report, slides and video script
 * [`reports/phase2/phase2_report.pdf`](reports/phase2/phase2_report.pdf): Phase 2 progress report (≤ 2 pages)
 
 ## Team
 
-**Krish Patel** (sole member): design, implementation, model training, evaluation and documentation.
+**Krish Patel** (sole member): problem definition, design, implementation (app, scene graph, query
+layer, quiz), model training (LoRA adapter, arrow detector, grouping model), all evaluations, business
+model, documentation, video and report. The commit history on `phase3-graph` records the work. Claude
+(Anthropic) was used as a coding and analysis assistant; where it labelled data (the hallucination
+audit) this is stated in `docs/evaluation.md` §10.

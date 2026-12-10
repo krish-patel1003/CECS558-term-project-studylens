@@ -645,7 +645,7 @@ function showQuizItem() {
   clearFocus();
   quiz.answered = false;
   $("quizBody").innerHTML = `<div class="qz">
-    <div class="qzhead"><span>Question ${quiz.i + 1} of ${quiz.items.length}</span><span>${it.kind === "tf" ? "True or false" : "Choose one"}</span><span>Score ${quiz.score}</span></div>
+    <div class="qzhead"><span>Question ${quiz.i + 1} of ${quiz.items.length}</span><span>${it.kind === "tf" ? "True or false" : "Choose one"}</span><span id="qzscore">Score ${quiz.score}</span></div>
     <p class="qzq">${esc(it.question)}</p>
     <div class="qzopts">${it.options.map((o, k) => `<button type="button" class="qzopt" data-k="${k}">${esc(o)}</button>`).join("")}</div>
     <div id="qzfb"></div></div>`;
@@ -656,6 +656,7 @@ function answerQuiz(k) {
   quiz.answered = true;
   const it = quiz.items[quiz.i], ok = k === it.answer;
   if (ok) quiz.score++;
+  $("qzscore").textContent = `Score ${quiz.score}`;
   document.querySelectorAll(".qzopt").forEach((b) => {
     const j = +b.dataset.k; b.disabled = true;
     b.classList.toggle("right", j === it.answer); b.classList.toggle("wrong", j === k && !ok);
@@ -664,7 +665,7 @@ function answerQuiz(k) {
   $("qzfb").innerHTML = `<p class="qzfb ${ok ? "ok" : "no"}"><b>${ok ? "Correct." : "Not quite."}</b> ${esc(it.explanation)}</p>
     <p class="hint">${it.evidence.length ? "The highlighted arrows on the diagram are the proof." : "No arrow supports it: that absence is the proof."}</p>
     <button type="button" id="qzNext">${last ? "See score" : "Next question"}</button>`;
-  animateArrows(it.evidence, it.options[it.answer]);
+  animateArrows(it.evidence, it.kind === "mc" ? it.options[it.answer] : "");
   $("stage").scrollIntoView({ behavior: "smooth", block: "nearest" });
   $("qzNext").onclick = () => {
     if (!last) { quiz.i++; showQuizItem(); return; }

@@ -161,6 +161,7 @@ button.secondary { background:#eef2ff; color:var(--accent); }
 .qzopts { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:8px; }
 .qzopt { background:#fff; color:inherit; border:1px solid #d0d5dd; text-align:left; }
 .qzopt:hover:not(:disabled) { border-color:var(--accent); }
+.qzopt:disabled { opacity:1; cursor:default; }
 .qzopt.right { background:#ecfdf3; border-color:#12b76a; color:#05603a; font-weight:600; }
 .qzopt.wrong { background:#fef3f2; border-color:#e5484d; color:#b42318; }
 .qzfb { margin:10px 0 4px; } .qzfb.ok b { color:#05603a; } .qzfb.no b { color:#b42318; }
