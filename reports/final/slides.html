@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StudyLens: pitch slides</title>
+<!-- Source of the pitch deck. Build: python reports/final/build_slides.py (PDF, PPTX, video script).
+     Each <section class="slide"> is one 13.333 x 7.5 in slide; <aside class="notes"> is its speaker script
+     (start with "[m:ss]" for the time budget). -->
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  :root { --ink:#14213d; --ink2:#4a5568; --amber:#f79009; --blue:#257de0; --paper:#ffffff; --mist:#f1f4f9; --line:#d9dee8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Calibri, Arial, sans-serif; color: var(--ink); }
+  .slide { width: 13.333in; height: 7.5in; position: relative; overflow: hidden; page-break-after: always; background: var(--paper); padding: 0.55in 0.7in 0.5in; }
+  .slide.dark { background: var(--ink); color: #fff; }
+  h1 { font-family: Cambria, Georgia, serif; font-size: 34pt; margin: 0 0 0.18in; line-height: 1.08; }
+  h2 { font-family: Cambria, Georgia, serif; font-size: 20pt; margin: 0 0 0.08in; }
+  p, li { font-size: 16pt; line-height: 1.3; margin: 0 0 0.08in; }
+  ul { margin: 0; padding-left: 0.3in; }
+  .muted { color: var(--ink2); } .dark .muted { color: #b8c2d6; }
+  .kicker { font-size: 13pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); font-weight: bold; margin-bottom: 0.08in; }
+  .foot { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.25in; font-size: 10.5pt; color: var(--ink2); display: flex; justify-content: space-between; }
+  .dark .foot { color: #8f9bb3; }
+  .cols { display: flex; gap: 0.4in; align-items: flex-start; }
+  .card { background: var(--mist); border-radius: 14px; padding: 0.22in 0.26in; }
+  .dark .card { background: #1f2f52; }
+  .stat { font-family: Cambria, Georgia, serif; font-size: 54pt; font-weight: bold; line-height: 1; color: var(--ink); }
+  .stat.amber { color: var(--amber); } .stat.blue { color: var(--blue); }
+  .dark .stat { color: #fff; }
+  .statlab { font-size: 14pt; color: var(--ink2); margin-top: 0.06in; line-height: 1.25; }
+  .dark .statlab { color: #c9d2e3; }
+  .frame { border: 3px solid var(--amber); border-radius: 14px; padding: 4px; background: #fff; }
+  .frame img { display: block; width: 100%; border-radius: 9px; }
+  .frame.crop { height: 3.05in; overflow: hidden; } .frame.crop img { height: 100%; object-fit: cover; object-position: top left; }
+  .card { flex: 1 1 0; }
+  img.fig { display: block; max-width: 100%; }
+  .chip { display: inline-block; background: #fff4e5; color: #9a5800; border-radius: 999px; padding: 2px 12px; font-size: 13pt; font-weight: bold; margin: 0 6px 6px 0; }
+  .flow { display: flex; align-items: center; gap: 0.12in; margin: 0.15in 0 0.25in; }
+  .step { flex: 1; background: var(--mist); border-radius: 14px; padding: 0.16in 0.18in; min-height: 1.45in; }
+  .step b { display: block; font-size: 17pt; margin-bottom: 4px; }
+  .step span { font-size: 13.5pt; color: var(--ink2); line-height: 1.25; display: block; }
+  .step .n { display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: var(--amber); color: #fff; font-weight: bold; text-align: center; line-height: 30px; font-size: 14pt; margin-bottom: 6px; }
+  .arrow { font-size: 26pt; color: var(--amber); font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; font-size: 15pt; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--ink2); font-weight: normal; font-size: 13pt; }
+  td.n { text-align: right; } tr.hl td { font-weight: bold; }
+  .tag { font-size: 12pt; font-weight: bold; border-radius: 6px; padding: 1px 8px; }
+  .ai { background: #d9ead3; } .det { background: #dbe7fb; }
+  aside.notes { display: none; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide dark">
+  <div style="margin-top:0.9in" class="kicker">CECS 458/558 · Final pitch</div>
+  <h1 style="font-size:58pt">StudyLens</h1>
+  <p style="font-size:26pt; margin-top:0.1in">Answers about <i>your</i> diagram that you can check</p>
+  <div class="cols" style="margin-top:0.7in">
+    <div class="card" style="flex:1"><div class="stat" style="color:var(--amber)">98.9%</div><div class="statlab">right on diagrams whose arrows contradict the textbook (plain AI: 11.0%)</div></div>
+    <div class="card" style="flex:1"><div class="stat">0</div><div class="statlab">invented parts on 100 unseen textbook figures (plain AI's own boxes: 18)</div></div>
+    <div class="card" style="flex:1"><div class="stat">$1.63</div><div class="statlab">cost per paying student-month; 59% margin at $4</div></div>
+  </div>
+  <div class="foot"><span>Krish Patel · sole team member</span><span>github.com/krish-patel1003/CECS558-term-project-studylens</span></div>
+  <aside class="notes">[0:15] Hi, I'm Krish Patel, and I built StudyLens on my own for this course. StudyLens gives students answers about their own diagrams that they can check. Three numbers to remember, and I'll show where each one comes from.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Problem</div>
+  <h1>AI reads the labels and guesses the arrows</h1>
+  <div class="cols" style="margin-top:0.2in">
+    <div style="flex:1.05">
+      <div class="card" style="margin-bottom:0.22in"><div class="stat">87.5% <span class="muted" style="font-size:28pt">vs</span> <span class="amber stat" style="font-size:54pt">58.9%</span></div>
+      <div class="statlab">nine vision-language models: entities recognised vs relations (arrows) recognised. Hou et al., ICML 2025</div></div>
+      <div class="card"><div class="stat amber">80%</div>
+      <div class="statlab">of the time, a plain VLM gives the <b>textbook</b> answer when the figure's arrows say otherwise (our counterfactual test, 166 questions)</div></div>
+    </div>
+    <div style="flex:1">
+      <p>A student pastes a figure into a chatbot: <i>“What eats the grasshopper?”</i></p>
+      <p>The model answers <b>“Frog and Snake”</b> on all three versions of the food chain, including the one where the figure shows that nothing does.</p>
+      <p class="muted">The answer is fluent, so the student does not notice. Reversed arrows in pathways, cycles and flowcharts become exam errors, most often on instructor-modified figures.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: Hou et al. 2025 [1]; results/counterfactual_eval.json</span><span>2</span></div>
+  <aside class="notes">[0:35] The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. Asked what eats the grasshopper, it said frog and snake on every version, even when the figure showed nothing does. Students can't see that happening, because the answer sounds right.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Target users</div>
+  <h1>Students studying diagrams alone, and their TAs</h1>
+  <div class="cols" style="margin-top:0.35in">
+    <div class="card" style="flex:1"><h2>Students</h2><p>Undergraduates and advanced high-school students in diagram-heavy courses: intro biology, earth science, CS flowcharts and system architectures.</p><p class="muted">They study outside office hours; 92% already use AI to study, and 51% worry about hallucinations (HEPI 2025).</p></div>
+    <div class="card" style="flex:1"><h2>TAs and instructors</h2><p>Prepare practice material from their own figures and want answers that follow <i>their</i> version of a diagram.</p><p class="muted">The quiz generator gives them questions with a key computed from the figure.</p></div>
+    <div class="card" style="flex:1"><h2>Platforms</h2><p>EdTech and publishers who need a checkable diagram-to-graph step, for example text descriptions of figures for screen-reader users.</p><p class="muted">Served as a per-call extraction API.</p></div>
+  </div>
+  <div class="foot"><span>Market: AI in education USD 6.4B (2025), +31%/yr (IMARC)</span><span>3</span></div>
+  <aside class="notes">[0:20] Who is it for? First, students in diagram-heavy courses who study alone, and almost all of them already use AI. Second, TAs and instructors, who want answers and practice questions that follow their own figures. Third, platforms that need a checkable diagram-to-graph step.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Solution</div>
+  <h1>A checkable middle step: the scene graph</h1>
+  <div class="flow">
+    <div class="step"><div class="n">1</div><b>Upload</b><span>any figure; processed in memory, never stored</span></div><div class="arrow">→</div>
+    <div class="step"><div class="n">2</div><b>Graph</b><span>parts and directed arrows drawn over the image</span></div><div class="arrow">→</div>
+    <div class="step"><div class="n">3</div><b>Fix</b><span>correct an arrow in two clicks; everything follows</span></div><div class="arrow">→</div>
+    <div class="step"><div class="n">4</div><b>Ask</b><span>facts computed from the graph; clickable references</span></div><div class="arrow">→</div>
+    <div class="step"><div class="n">5</div><b>Quiz</b><span>answer key computed from the graph, proof animated</span></div>
+  </div>
+  <div class="cols">
+    <div class="frame crop" style="flex:1.45"><img src="../../docs/figures/ui_2_answer.png"></div>
+    <div style="flex:1">
+      <p><b>Structure answers, the model explains.</b> “What feeds into X”, “is there a path”, “where does it start” are computed by NetworkX, never guessed.</p>
+      <p>Every part or flow in the explanation is a reference that <b>spotlights</b> it or <b>animates</b> its arrows.</p>
+      <p class="muted">When no arrow supports an answer, StudyLens says so.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Web app: FastAPI + single-page UI</span><span>4</span></div>
+  <aside class="notes">[0:35] The solution is a visible, checkable middle step. You upload a figure, and StudyLens builds a scene graph: the parts and the directed arrows, drawn over the image. If an arrow is wrong, you fix it in two clicks. Then you ask anything. Structural facts are computed from the graph, the model writes the explanation, and every part it mentions is a reference you can click to see on the figure. Finally, a quiz whose answer key also comes from the graph.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">AI technology</div>
+  <h1>Learned models perceive; code decides</h1>
+  <div class="cols">
+    <div style="flex:1.7"><img class="fig" src="../../docs/figures/architecture_p3.png"></div>
+    <div style="flex:1">
+      <p><span class="tag ai">AI</span> <b>PaddleOCR</b> reads text and exact boxes</p>
+      <p><span class="tag ai">AI</span> <b>Learned grouping</b> merges lines into part labels</p>
+      <p><span class="tag ai">AI</span> <b>Mask R-CNN arrow detector</b>, trained on AI2D + synthetic flowcharts</p>
+      <p><span class="tag ai">AI</span> <b>Qwen2.5-VL-3B</b> locates unboxed parts and explains</p>
+      <p><span class="tag det">no AI</span> <b>Linker</b>: arrow ends → parts, direction from the head</p>
+      <p><span class="tag det">no AI</span> <b>NetworkX</b> answers, quiz keys, reference linking</p>
+    </div>
+  </div>
+  <div class="foot"><span>The model never writes coordinates or answer keys</span><span>5</span></div>
+  <aside class="notes">[0:40] Under the hood, learned models do perception and deterministic code makes the decisions. PaddleOCR reads the text. A small learned model groups text lines into part labels. A Mask R-CNN arrow detector, which I trained on AI2D plus synthetic flowcharts, finds each arrow and its head, and a linker with no AI attaches the ends to parts. Qwen 2.5 VL, a 3-billion-parameter vision-language model, only locates parts without outlines and writes explanations. Answers, quiz keys and references come from NetworkX. The model never invents a coordinate or an answer key. Now let me show it running.</aside>
+</section>
+
+<!-- demo -->
+<section class="slide dark">
+  <div style="margin-top:1.5in" class="kicker">Live demo · about 3 minutes</div>
+  <h1 style="font-size:50pt">Upload → graph → fix → ask → compare → quiz</h1>
+  <p class="muted" style="font-size:20pt; margin-top:0.25in">A real run of the app with the model loaded. Waits for the model are cut and captioned, not hidden.</p>
+  <div class="foot"><span>Demo diagram: not a bundled sample</span><span>demo</span></div>
+  <aside class="notes">[3:00] DEMO (recorded separately and spliced in). 1) Upload an unfamiliar diagram (not a bundled sample); show the progress bar and the extracted graph; caption the wait (“sped up”). 2) Fix one arrow: delete or add it in the arrow list and show the overlay update. 3) Ask a structural question; show the green computed fact, click a part reference (spotlight) and a flow reference (animated arrows). 4) Key moment: upload data/counterfactual/cf_01_all_reversed.png (the reversed food chain), ask “What eats the grasshopper?”, open “Compare with plain AI”: E2 answers Frog and Snake from memory, E3 answers from the drawn arrows. 5) Click “Make a quiz”, answer two questions, show the proving arrows animate and the score.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">Evidence · evaluation design</div>
+  <h1>Same questions, four conditions, paired tests</h1>
+  <div class="cols">
+    <div style="flex:1">
+      <p><b>E2</b> plain VLM (image → answer) · <b>E3</b> StudyLens · <b>E3*</b> true graph (upper bound) · <b>B2</b> VLM boxing its own answer</p>
+      <p class="muted">Synthetic pilot (304 q) · counterfactual set (273 q) · AI2D: dev 100, unseen test 100, held-out 150 diagrams. Bootstrap 95% CIs over diagrams; exact McNemar tests. System frozen before final runs.</p>
+      <p><b>Graph detection, Phase 2 → 3:</b> arrows now come from a trained detector instead of the VLM's list. Pilot arrow F1 <b>0.61 → 0.94</b>; on unseen textbook figures, cited arrows that are real <b>37% → 77%</b>.</p>
+      <p class="muted">On real figures the end-to-end arrow F1 is still 0.35: only 53% of true arrows have both parts found.</p>
+    </div>
+    <div style="flex:1.25"><img class="fig" src="../../docs/figures/chart_arrows.png"></div>
+  </div>
+  <div class="foot"><span>docs/evaluation.md §1–§11 · results/*.json</span><span>6</span></div>
+  <aside class="notes">[0:45] How I measured it. Every condition answers the same questions: the plain model alone, StudyLens, StudyLens on the true graph as an upper bound, and the model boxing its own answer. I report bootstrap confidence intervals and paired McNemar tests, and I froze the system before the final runs. The biggest Phase 3 change was graph detection: a trained arrow detector replaced the model's arrow list. Arrow F1 on the pilot went from 0.61 to 0.94, and on unseen textbook figures the share of cited arrows that are real went from 37 to 77 percent. I'll be honest that on real figures the end-to-end F1 is still 0.35, because only half the arrows have both of their parts found.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Evidence · results</div>
+  <h1>Following the figure, not the textbook</h1>
+  <div class="cols">
+    <div style="flex:1"><img class="fig" src="../../docs/figures/chart_headline.png"></div>
+    <div style="flex:1"><img class="fig" src="../../docs/figures/chart_counterfactual.png"></div>
+  </div>
+  <div class="cols" style="margin-top:0.12in">
+    <p style="flex:1"><b>83.2%</b> vs <b>49.7%</b> for the plain VLM on 304 questions; all 42 remaining graph errors are extraction errors, none are reasoning errors.</p>
+    <p style="flex:1">All arrows reversed: <b>98.9%</b> vs <b>11.0%</b>. StudyLens beats the plain VLM on 111 questions and loses on none (p &lt; 0.001).</p>
+  </div>
+  <div class="foot"><span>95% bootstrap CIs · exact McNemar tests</span><span>7</span></div>
+  <aside class="notes">[0:45] The results. On the synthetic pilot, StudyLens gets 83 percent against 50 for the plain model, and every remaining error is an extraction error, not a reasoning error. The key result is on the right: diagrams of well-known processes with the arrows reversed. The plain model drops from 89 to 11 percent because it answers from memory. StudyLens stays at 99 percent when it keeps the graph's "no arrow" answers. It beats the plain model on 111 questions and loses on none.</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Business applicability</div>
+  <h1>Freemium for students, licences for courses</h1>
+  <div class="cols">
+    <div style="flex:1">
+      <div class="cols" style="gap:0.2in; margin-bottom:0.2in">
+        <div class="card" style="flex:1"><div class="stat amber">$4</div><div class="statlab">per month, student plan (near Khanmigo)</div></div>
+        <div class="card" style="flex:1"><div class="stat">59%</div><div class="statlab">gross margin, 3B model, measured T4 costs</div></div>
+        <div class="card" style="flex:1"><div class="stat blue">84%</div><div class="statlab">of GPU time is explanations: the cost lever</div></div>
+      </div>
+      <p><b>Go to market:</b> intro courses heavy on flowcharts and processes → a one-course pilot with an instructor (usage, quiz scores, survey) → per-seat department licences in the LMS → a diagram-to-graph API.</p>
+    </div>
+    <div style="flex:0.95">
+      <table>
+        <tr><th>Scenario</th><th class="n">Cost / paying student-month</th><th class="n">Margin</th></tr>
+        <tr class="hl"><td>3B, as served now</td><td class="n">$1.63</td><td class="n">59%</td></tr>
+        <tr><td>Licensed 7B, as served now</td><td class="n">$5.67</td><td class="n">−42%</td></tr>
+        <tr class="hl"><td>7B + batching + explain on request</td><td class="n">$2.03</td><td class="n">49%</td></tr>
+      </table>
+      <p class="muted" style="font-size:13pt; margin-top:0.12in">Assumes $0.35/h T4, $0.80/h L4, 50% utilisation, 30 diagrams and 5 explained questions per student-month, 4 free users per paying one. scripts/cost_model.py</p>
+      <p><b>Edge vs free assistants:</b> they cannot show which arrow supports an answer, and they follow the textbook, not the instructor's figure.</p>
+    </div>
+  </div>
+  <div class="foot"><span>docs/business.md · results/cost_model*.json</span><span>8</span></div>
+  <aside class="notes">[0:40] The business. Students get a freemium plan at about four dollars a month, close to Khanmigo. Using measured GPU times, a paying student costs a dollar sixty-three a month with the current model, a 59 percent margin. A product needs a commercially licensed 7-billion-parameter model. Served naively it loses money, but with batching and explanations on request it keeps a 49 percent margin, because explanations are 84 percent of GPU time. The path to market is intro courses, then a pilot with one instructor, then department licences inside the LMS, and an extraction API. The edge over free assistants is checkability and following the instructor's figure.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">Scalability</div>
+  <h1>Stateless servers, a GPU queue, linear scaling</h1>
+  <div class="cols">
+    <div style="flex:2.1"><img class="fig" src="../../docs/figures/scaling.png"></div>
+    <div style="flex:1">
+      <p><b>~200 req/s</b> per API process, 0 errors up to 128 concurrent users (measured).</p>
+      <p><b>20 s</b> per new diagram on a T4; a graph answer takes 1 ms.</p>
+      <p><b>~100</b> peak-hour students per T4 at p95 &lt; 80 s (simulated from measured times); add GPUs linearly.</p>
+      <p class="muted">Licence path: the 3B model and AI2D are non-commercial → a licensed VLM, and detector weights retrained on synthetic data (generator already built).</p>
+    </div>
+  </div>
+  <div class="foot"><span>results/load_test.json · results/latency.json</span><span>9</span></div>
+  <aside class="notes">[0:30] Scaling. The server keeps no state. Images are processed in memory and the graph lives in the browser, so API servers scale horizontally, and one process handled about 200 requests a second with no errors. Only model calls queue for the GPU. A new diagram takes 20 seconds on a T4, and a simulation driven by the measured times puts one T4 at about 100 peak-hour students. Both the model and the dataset are non-commercial, so launch means a licensed model and retraining on synthetic data, and I've already built that generator.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">Limitations</div>
+  <h1>Where it still fails, and why</h1>
+  <div class="cols">
+    <div style="flex:1.2"><img class="fig" src="../../docs/figures/chart_failures.png"></div>
+    <div style="flex:1">
+      <ul>
+        <li><b>Routing (43 of 85):</b> the image model overrides a correct “no arrow”.</li>
+        <li><b>Missed arrows:</b> all 13 cross another arrow.</li>
+        <li><b>Real figures:</b> arrow F1 0.35; highlights trail the VLM's own boxes (57% vs 61%).</li>
+        <li>Synthetic test diagrams are cleaner than textbook pages.</li>
+        <li>Single AI rater for the hallucination audit; GPU load simulated; English only; no user study yet.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>results/failure_analysis.json · docs/evaluation.md §9–§10</span><span>10</span></div>
+  <aside class="notes">[0:30] Limitations. I reviewed every one of the 85 failures by hand. Half are routing: the graph correctly says there is no arrow, and the policy lets the image model answer anyway. Every missed arrow crosses another arrow. On real textbook figures, arrow extraction is still weak, and my highlights trail the model's own boxes slightly. The test diagrams are cleaner than real pages, and there is no user study yet.</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">Roadmap</div>
+  <h1>From prototype to a course pilot</h1>
+  <div class="cols" style="margin-top:0.3in">
+    <div class="card" style="flex:1"><h2>Next 3 months</h2><ul><li>Keep the graph's “no arrow” when the detector is confident</li><li>Detector recall on crossing arrows</li><li>PDF and slide input</li></ul></div>
+    <div class="card" style="flex:1"><h2>Commercial model</h2><ul><li>Licensed VLM with batched serving</li><li>Detector and grouping retrained on synthetic and licensed data</li><li>Explanation caching per figure</li></ul></div>
+    <div class="card" style="flex:1"><h2>Validation</h2><ul><li>One-course pilot with an instructor</li><li>Human-rated explanations</li><li>LMS (LTI) integration for department licences</li></ul></div>
+  </div>
+  <div class="foot"><span>docs/business.md §8–§9</span><span>11</span></div>
+  <aside class="notes">[0:25] Next. In the short term: keep the graph's "no arrow" answer when the detector is confident, which removes half the failures, improve recall on crossing arrows, and add PDF input. For a commercial product: a licensed model with batched serving, and detectors retrained on synthetic data. And to validate it: a pilot in one course with an instructor, human-rated explanations, and LMS integration.</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide dark">
+  <div style="margin-top:0.8in" class="kicker">Summary</div>
+  <h1>Structure you can see, answers you can check</h1>
+  <div class="cols" style="margin-top:0.35in">
+    <div class="card" style="flex:1"><p><b>Built:</b> upload → editable scene graph → computed answers with clickable references → comparison with plain AI → graph-keyed quiz.</p></div>
+    <div class="card" style="flex:1"><p><b>Proved:</b> 98.9% vs 11.0% on reversed figures; 77% of cited arrows real; 0 invented parts; $1.63 per student-month.</p></div>
+    <div class="card" style="flex:1"><p><b>Verify:</b> the README's grader checklist links every number to its script and results file. Final report in reports/final/.</p></div>
+  </div>
+  <div class="foot"><span>Krish Patel · sole team member</span><span>github.com/krish-patel1003/CECS558-term-project-studylens</span></div>
+  <aside class="notes">[0:10] To sum up: StudyLens makes the structure of a diagram visible and its answers checkable. Every number in this video is linked from the README's grader checklist to the script that produced it. Thank you.</aside>
+</section>
+
+</body>
+</html>

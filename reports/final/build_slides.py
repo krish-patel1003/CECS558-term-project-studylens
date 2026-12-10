@@ -1,0 +1,94 @@
+"""Build the pitch deck from reports/final/slides.html.
+
+    python reports/final/build_slides.py [--playwright-path DIR] [--pymupdf-path DIR] [--pptx-path DIR]
+
+Writes, next to this script:
+  slides.pdf        Chrome render of slides.html (one 16:9 page per slide)
+  slides.pptx       one full-slide picture per slide, with the speaker script in the notes (python-pptx)
+  video_script.md   the speaker script with the time budget per slide
+
+Needs Playwright + an installed Chrome, PyMuPDF and python-pptx. Text is edited in slides.html, then rebuilt.
+"""
+
+import argparse
+import html
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+LIMIT_S = 10 * 60
+
+
+def notes_of(src: str) -> list[str]:
+    secs = re.findall(r'<section class="slide[^"]*">(.*?)</section>', src, flags=re.S)
+    out = []
+    for s in secs:
+        m = re.search(r'<aside class="notes">(.*?)</aside>', s, flags=re.S)
+        out.append(html.unescape(re.sub(r"\s+", " ", m.group(1)).strip()) if m else "")
+    return out
+
+
+def titles_of(src: str) -> list[str]:
+    secs = re.findall(r'<section class="slide[^"]*">(.*?)</section>', src, flags=re.S)
+    return [html.unescape(re.sub(r"<[^>]+>", "", (re.search(r"<h1[^>]*>(.*?)</h1>", s, flags=re.S) or [None, ""])[1])).strip() for s in secs]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    for k in ("playwright", "pymupdf", "pptx"):
+        ap.add_argument(f"--{k}-path", default="")
+    a = ap.parse_args()
+    for p in (a.playwright_path, a.pymupdf_path, a.pptx_path):
+        if p:
+            sys.path.insert(0, p)
+    from playwright.sync_api import sync_playwright
+    import pymupdf
+    from pptx import Presentation
+    from pptx.util import Inches
+
+    src = (HERE / "slides.html").read_text(encoding="utf-8")
+    notes, titles = notes_of(src), titles_of(src)
+
+    pdf = HERE / "slides.pdf"
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel="chrome", headless=True)
+        page = b.new_page()
+        page.goto((HERE / "slides.html").as_uri(), wait_until="networkidle")
+        page.pdf(path=str(pdf), prefer_css_page_size=True, print_background=True)
+        b.close()
+
+    doc = pymupdf.open(pdf)
+    assert doc.page_count == len(notes), (doc.page_count, len(notes))
+    imgdir = HERE / "_slide_png"
+    imgdir.mkdir(exist_ok=True)
+    pres = Presentation()
+    pres.slide_width, pres.slide_height = Inches(13.333), Inches(7.5)
+    blank = pres.slide_layouts[6]
+    for i, pg in enumerate(doc):
+        png = imgdir / f"slide_{i + 1:02d}.png"
+        pg.get_pixmap(dpi=200).save(png)
+        s = pres.slides.add_slide(blank)
+        pic = s.shapes.add_picture(str(png), 0, 0, width=pres.slide_width, height=pres.slide_height)
+        pic.name = f"Slide {i + 1}: {titles[i]}"
+        pic._element.nvPicPr.cNvPr.set("descr", titles[i])  # alt text
+        s.notes_slide.notes_text_frame.text = notes[i]
+    pres.save(HERE / "slides.pptx")
+
+    total, lines = 0, ["# Pitch video script", "",
+                       "Generated from the speaker notes in `slides.html` (`build_slides.py`). Times are the budget per segment;",
+                       "the hard limit is 10:00. The demo is recorded separately and spliced in after slide 5.", ""]
+    for i, (t, n) in enumerate(zip(titles, notes)):
+        m = re.match(r"\[(\d+):(\d\d)\]\s*", n)
+        sec = int(m.group(1)) * 60 + int(m.group(2)) if m else 0
+        total += sec
+        lines += [f"## {i + 1}. {t}  ({m.group(1)}:{m.group(2)})" if m else f"## {i + 1}. {t}", "", n[m.end():] if m else n, ""]
+    lines.insert(4, f"**Total budget: {total // 60}:{total % 60:02d}** (spec target 9:30, leaving a 30 s margin).\n")
+    (HERE / "video_script.md").write_text("\n".join(lines), encoding="utf-8")
+    print(f"wrote slides.pdf, slides.pptx ({doc.page_count} slides), video_script.md (budget {total // 60}:{total % 60:02d})")
+    if total > LIMIT_S:
+        sys.exit("script budget is over 10:00")
+
+
+if __name__ == "__main__":
+    main()

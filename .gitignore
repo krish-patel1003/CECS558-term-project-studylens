@@ -18,3 +18,5 @@ checkpoints/
 
 # Third-party images downloaded for manual testing (unknown licences): kept local, not published
 data/internet/
+
+reports/final/_slide_png/
