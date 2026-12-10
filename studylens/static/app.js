@@ -189,6 +189,7 @@ function refreshSuggestions() {
 
 // ------------------------------------------------------------------ graph panel + overlay
 function renderGraph() {
+  resetQuiz();
   const nl = $("nodes"), el = $("edges");
   nl.innerHTML = ""; el.innerHTML = ""; $("warnings").innerHTML = "";
   $("gsource").textContent = graph ? `(source: ${graph.source})` : "";
@@ -595,6 +596,86 @@ function showRef(n, quiet = false) {
 
 buildPipes();
 buildMain();
+
+// ------------------------------------------------------------------ quiz (F1)
+// Items come from POST /api/quiz: the key and the evidence arrows are computed by NetworkX from the
+// current graph. Any edit to the graph resets the quiz so the key always matches what is shown.
+let quiz = null, quizSeed = 0;
+function resetQuiz() {
+  quiz = null;
+  if (!$("quizBtn")) return;
+  $("quizBody").innerHTML = "";
+  $("quizNew").hidden = true;
+  $("quizBtn").disabled = !(graph && graph.edges && graph.edges.length);
+  $("quizHint").textContent = !graph ? "Extract the graph first. If an arrow is wrong, fix it: the quiz follows the graph."
+    : graph.edges.length ? "Questions about this diagram; after each answer the arrows that prove it are shown."
+    : "The graph has no arrows, so there is nothing to quiz on. Add the missing arrows first.";
+}
+function animateArrows(arrows, text) {
+  clearInterval(flowTimer); flowTimer = null;
+  if (!arrows.length) { focus = null; drawOverlay(); return; }
+  focus = { boxes: [], nodes: [arrows[0].source], arrows: [], label: text };
+  let i = 0;
+  const step = () => {
+    if (i >= arrows.length) { clearInterval(flowTimer); flowTimer = null; return; }
+    focus.arrows.push(arrows[i]); focus.nodes.push(arrows[i].target); i++; drawOverlay();
+  };
+  drawOverlay(); step();
+  flowTimer = setInterval(step, 750);
+}
+async function makeQuiz(seed) {
+  quizSeed = seed;
+  $("quizBtn").disabled = true;
+  $("quizBody").innerHTML = '<p class="hint">Building questions from the graph…</p>';
+  try {
+    const r = await fetch("/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ graph, n: 6, seed }) });
+    if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+    const q = await r.json();
+    quiz = { items: q.items, i: 0, score: 0, answered: false };
+    $("quizNew").hidden = false;
+    if (!q.items.length) { $("quizBody").innerHTML = '<p class="hint">This graph is too small for a quiz (it needs a few connected parts).</p>'; return; }
+    showQuizItem();
+  } catch (e) {
+    $("quizBody").innerHTML = `<p class="hint">Could not build a quiz: ${esc(e.message)}</p>`;
+  } finally { $("quizBtn").disabled = !(graph && graph.edges.length); }
+}
+function showQuizItem() {
+  const it = quiz.items[quiz.i];
+  clearFocus();
+  quiz.answered = false;
+  $("quizBody").innerHTML = `<div class="qz">
+    <div class="qzhead"><span>Question ${quiz.i + 1} of ${quiz.items.length}</span><span>${it.kind === "tf" ? "True or false" : "Choose one"}</span><span>Score ${quiz.score}</span></div>
+    <p class="qzq">${esc(it.question)}</p>
+    <div class="qzopts">${it.options.map((o, k) => `<button type="button" class="qzopt" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+    <div id="qzfb"></div></div>`;
+  document.querySelectorAll(".qzopt").forEach((b) => (b.onclick = () => answerQuiz(+b.dataset.k)));
+}
+function answerQuiz(k) {
+  if (quiz.answered) return;
+  quiz.answered = true;
+  const it = quiz.items[quiz.i], ok = k === it.answer;
+  if (ok) quiz.score++;
+  document.querySelectorAll(".qzopt").forEach((b) => {
+    const j = +b.dataset.k; b.disabled = true;
+    b.classList.toggle("right", j === it.answer); b.classList.toggle("wrong", j === k && !ok);
+  });
+  const last = quiz.i === quiz.items.length - 1;
+  $("qzfb").innerHTML = `<p class="qzfb ${ok ? "ok" : "no"}"><b>${ok ? "Correct." : "Not quite."}</b> ${esc(it.explanation)}</p>
+    <p class="hint">${it.evidence.length ? "The highlighted arrows on the diagram are the proof." : "No arrow supports it: that absence is the proof."}</p>
+    <button type="button" id="qzNext">${last ? "See score" : "Next question"}</button>`;
+  animateArrows(it.evidence, it.options[it.answer]);
+  $("stage").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  $("qzNext").onclick = () => {
+    if (!last) { quiz.i++; showQuizItem(); return; }
+    clearFocus();
+    $("quizBody").innerHTML = `<div class="qz"><p class="qzq">Score: ${quiz.score} / ${quiz.items.length}</p>
+      <p class="hint">Every answer was checked against the graph of this diagram. "New quiz" asks different questions.</p></div>`;
+  };
+}
+$("quizBtn").onclick = () => makeQuiz(quizSeed);
+$("quizNew").onclick = () => makeQuiz(quizSeed + 1);
+resetQuiz();
 
 // ------------------------------------------------------------------ evaluation tab
 let runsLoaded = false;

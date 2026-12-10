@@ -152,3 +152,15 @@ button.ref.located.on, button.ref.flow.on, button.ref.arrow.on { background:#f79
 #compareBox { margin-top:14px; border-top:1px solid var(--line); padding-top:8px; }
 #compareBox summary { cursor:pointer; }
 #pipes-main .pipe { margin:0; }
+
+/* quiz (F1) */
+button.secondary { background:#eef2ff; color:var(--accent); }
+.qz { margin-top:10px; }
+.qzhead { display:flex; gap:16px; font-size:13px; color:var(--muted); }
+.qzq { font-size:16px; font-weight:600; margin:8px 0; }
+.qzopts { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:8px; }
+.qzopt { background:#fff; color:inherit; border:1px solid #d0d5dd; text-align:left; }
+.qzopt:hover:not(:disabled) { border-color:var(--accent); }
+.qzopt.right { background:#ecfdf3; border-color:#12b76a; color:#05603a; font-weight:600; }
+.qzopt.wrong { background:#fef3f2; border-color:#e5484d; color:#b42318; }
+.qzfb { margin:10px 0 4px; } .qzfb.ok b { color:#05603a; } .qzfb.no b { color:#b42318; }

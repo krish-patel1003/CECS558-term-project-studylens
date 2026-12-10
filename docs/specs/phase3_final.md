@@ -287,6 +287,9 @@ latency, which §4 reports anyway.
   - Deterministic and seeded; `studylens/quiz.py`, `POST /api/quiz`, `tests/test_quiz.py`.
   - Acceptance: every answer is reproduced by `graph_qa.execute`, no distractor is correct, and works
     with the `annotation` backend.
+  - **Done (Dec 9).** 7 templates (4 multiple choice, 3 true/false incl. reversed arrows); near distractors; each item
+    re-verified with `graph_qa.execute`, 0 rejected over the 64 synthetic + counterfactual graphs (450 items);
+    UI panel "4 · Quiz yourself" animates the proving arrows and resets when the graph is edited; 79 tests.
 - **F2. Guided walkthrough** (P2): parts in topological order with template captions, stepped with
   Next/Back using the existing spotlight and flow animation. Drop it if time is short.
 - **F3. Claim checking** (P2): mark explanation sentences whose stated arrow contradicts the graph.

@@ -36,13 +36,14 @@ import time
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from starlette.formparsers import MultiPartParser
 
 from . import pipelines, qa_nl
 from .config import ROOT, settings
 from .extractors import ExtractorUnavailable, get_extractor
 from .graph_qa import answer_question
+from .quiz import generate_quiz
 from .ocr import get_ocr
 from .schema import DiagramGraph
 from .uploads import ALLOWED_FORMATS, UploadError, load_upload
@@ -72,6 +73,12 @@ async def reject_large_bodies(request: Request, call_next):
 class AskExactRequest(BaseModel):
     graph: dict
     question: str
+
+
+class QuizRequest(BaseModel):
+    graph: dict
+    n: int = Field(6, ge=1, le=20)
+    seed: int = 0
 
 
 @app.get("/")
@@ -300,6 +307,13 @@ async def ask(file: UploadFile | None = File(None), question: str = Form(...), g
         except ExtractorUnavailable as exc:
             raise HTTPException(422, str(exc)) from exc
     return out
+
+
+@app.post("/api/quiz")
+def quiz(req: QuizRequest):
+    """Practice questions about this diagram. The answer key is computed by NetworkX from the graph (never by
+    the model) and every item is re-verified with graph_qa.execute; deterministic for a graph and seed."""
+    return generate_quiz(_parse_graph(req.graph), n=req.n, seed=req.seed)
 
 
 @app.post("/api/ask_exact")
