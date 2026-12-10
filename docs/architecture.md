@@ -1,8 +1,9 @@
 # Architecture
 
-![StudyLens architecture](figures/architecture.png)
+![StudyLens architecture (Phase 3)](figures/architecture_p3.png)
 
-*(Figure source: `scripts/make_figures.py`.)*
+*(Figure source: `scripts/make_figures.py`. The Phase 2 version, with the VLM reading the arrows, is
+[`figures/architecture.png`](figures/architecture.png). Scaling: [below](#deployment-and-scaling).)*
 
 ## Online data flow (one question in the Ask tab)
 
@@ -20,14 +21,23 @@
    the model never writes coordinates:
    * **OCR (PaddleOCR):** every text item with an exact box. Arrowheads misread as text ("V", "-") are
      filtered by confidence.
-   * **Parts (no AI):** OCR lines are grouped into part labels. Lines inside the same enclosing shape
-     form one label, as do stacked lines. The topmost text outside any shape is the title.
-   * **Arrows (AI):** a **Mask R-CNN arrow detector** trained on AI2D (`arrows.py`) finds each drawn arrow
-     and arrowhead; the arrow's two ends are attached to the nearest parts and its direction comes from
-     the arrowhead (no AI in that step). Without the detector's weights, Qwen2.5-VL sees the image and the
+   * **Parts (learned grouping):** OCR lines are grouped into part labels by a logistic-regression
+     classifier over neighbouring line pairs (`scripts/train_grouping.py`, AI2D train diagrams; Phase 3). It raised label F1 on
+     150 held-out diagrams from 0.649 (Phase 2's hand rule) to 0.788. Without its weights, the hand rule is
+     used: lines inside the same enclosing shape form one label, as do stacked lines. The topmost text
+     outside any shape is the title.
+   * **Arrows (AI):** a **Mask R-CNN arrow detector** (`arrows.py`, v3: trained on AI2D plus synthetic
+     arrows; score thresholds 0.6 arrow / 0.7 head) segments each drawn arrow and arrowhead.
+   * **Arrow linking (no AI, linker v2, `arrows.link_arrows`):** the two ends of each arrow are the
+     extremes measured *along* its mask (so bent and curved arrows work); the end nearest an arrowhead box
+     is the head. Each end is extended a little in the direction it points, then linked to the smallest
+     part region containing it, else the first part the ray enters, else the nearest part within reach.
+     The tail may not reuse the head's part (it tries the next-best part); arrows with no direction are
+     skipped. Without the detector's weights, Qwen2.5-VL sees the image and the
      list of part *names* and lists the drawn arrows by name, matched back to parts deterministically.
    * **Regions (mostly no AI):** for each part, the shape enclosing its label is found by image
-     analysis (`regions.enclosing_box`). Parts not inside a shape (e.g. anatomy labels with leader lines)
+     analysis (`regions.enclosing_box`); in Phase 3, a drawing next to a label (a picture region) is used
+     when there is no shape. Parts not inside a shape (e.g. anatomy labels with leader lines)
      are located with **one** batch grounding call to Qwen. Otherwise the label box is used. Each part
      records its `region_source` (shape / grounded / label). A part whose position came only from its label
      text is listed in answers but not highlighted (`explain.gate_boxes`); those positions were right
@@ -47,7 +57,12 @@
       become one too. References are computed, never generated.
    4. **UI:** each reference is a chip. Clicking a part spotlights its region (the rest is dimmed); clicking
       a flow animates its arrows one by one.
-5. **Compare with plain AI** (on demand; pipelines E1, E2 and E3 in `studylens/pipelines.py`):
+5. **Quiz** (`POST /api/quiz`, `studylens/quiz.py`; Phase 3). Question templates are filled from the
+   graph (successors, predecessors, start, end, real and reversed arrows, paths). Distractors are near
+   misses: the same neighbours in the wrong direction, then parts two arrows away. Every item is checked
+   with `graph_qa.execute` before it is shown: the keyed answer must follow from the graph and no
+   distractor may. After an answer, the arrows that prove it are animated on the diagram. No AI.
+6. **Compare with plain AI** (on demand; pipelines E1, E2 and E3 in `studylens/pipelines.py`):
    * **E1:** PaddleOCR text → Qwen, text only.
    * **E2:** image → Qwen.
    * **E3:** graph query → NetworkX, or a model fallback with checked arrow citations.
@@ -65,6 +80,24 @@ to arrows, but only as correct as the extracted graph. On dense, out-of-domain d
 large software architectures) extraction is the bottleneck: the query then returns confident
 answers from a wrong graph. That is why the graph is shown and editable before asking.
 
+## Deployment and scaling
+
+![Scaling architecture](figures/scaling.png)
+
+The design splits the work by what it needs:
+- **CPU tier (stateless, scales out):** image intake, OCR, the arrow detector, graph queries and the quiz.
+  One Uvicorn process served about 200 requests/s with 0 errors up to 128 concurrent users
+  (`scripts/load_test.py`, `results/load_test.json`); a graph query takes about 1 ms. OCR and the detector
+  take 5.8 s per new diagram on a laptop CPU.
+- **GPU tier (queued):** only the Qwen calls: grounding parts outside shapes, explanations and image-only
+  answers. On a T4 a new scene graph takes 20 s (median) and an explanation 19 s. A FIFO simulation driven
+  by these measured times gives about 100 peak-hour students per T4 at a 95th-percentile wait under 80 s;
+  capacity grows linearly with GPUs. This part is simulated, not load-tested.
+- **No state:** images are processed in memory; the graph lives in the browser and is sent with each
+  request. Nothing to back up, and no student data to protect at rest.
+- **Cost:** explanations are 84% of GPU time, so generating them only on request is the main lever.
+  Details and prices: [`business.md`](business.md) §6–§7.
+
 ## Design decisions forced by measurements
 
 | Tried | Measured | Decision |
@@ -75,6 +108,7 @@ answers from a wrong graph. That is why the graph is shown and editable before a
 | Leader-line tracing (follow the line from a label to its tip) | Tip within 5% of the image diagonal for **35.6%** of 10,857 AI2D train leader lines | Not used (kept as an experiment) |
 | Qwen grounding, one call per label | Box contains the leader-line tip for **18/32** AI2D parts labels; ~13 s per call | Replaced by the batch call below |
 | Qwen grounding, one call per diagram | **18/32**, fewer boxes on the label text (3 vs 7), ~40 s per diagram | Used for parts outside shapes |
+| Qwen lists the arrows by name (Phase 2) | Pilot arrow F1 0.614; on AI2D 37% of cited arrows were real | **Arrow detector + linker** (Phase 3): pilot F1 0.943, 77% of cited arrows real |
 | Arrows by numbered part id (p1, p2…) | The 3B model chained the list in order (p1→p2→p3…) | Arrows are asked for by **name** (arrow F1 0.67–0.91 on pilot diagrams) |
 | Model writes reference ids `[n7]` itself | It ignored the instruction (0 references) | References are **linked deterministically** from part names |
 
@@ -98,7 +132,9 @@ answers from a wrong graph. That is why the graph is shown and editable before a
 | Front end | Vanilla HTML/CSS/JS (`studylens/static/`) | Ask tab (1. upload + extraction + graph editing, 2. question + suggestions, 3. live E1/E2/E3 pipeline diagrams) and Evaluation tab |
 | API | FastAPI + Uvicorn (`studylens/app.py`) | Stateless endpoints and static files |
 | Extraction model | Qwen2.5-VL-3B + LoRA via `transformers` + `peft` (`extractors/qwen_vl.py`) | Image → graph |
-| Arrow detector | torchvision Mask R-CNN trained on AI2D arrows/arrowheads (`arrows.py`) | Drawn arrows → directed edges between parts |
+| Arrow detector | torchvision Mask R-CNN trained on AI2D + synthetic arrows/arrowheads (`arrows.py`, v3) | Drawn arrows → directed edges between parts (linker v2) |
+| Text grouping | Pairwise classifier on OCR lines (`dsg.load_grouping_model`) | OCR lines → part labels |
+| Quiz | `studylens/quiz.py` | Practice questions with a graph-computed, re-verified key |
 | Query parser | Rules (`graph_qa.rule_parse`, `query.food_web_parse`), else Qwen text-only (`query.PARSE_PROMPT`) | Question → structured graph operation |
 | Graph query | NetworkX (`graph_qa.execute`, `query.match_options`) | Deterministic E3 answer + supporting arrows |
 | QA model | Same base weights, adapter disabled (`qa_nl.py`) | Explanations; E3 fallback with cited arrow ids; E1 and E2 answers |
@@ -124,10 +160,11 @@ answers from a wrong graph. That is why the graph is shown and editable before a
 | Proposal | Now | Reason |
 |---|---|---|
 | Next.js front end | Static HTML/JS served by FastAPI | One process, no Node toolchain |
-| PaddleOCR for labels | PaddleOCR is used for the **E1 baseline**; extraction relies on Qwen reading labels (entity F1 is reported) | OCR runs in its own venv because its numpy/PyYAML pins conflict with PyTorch |
+| PaddleOCR for labels | PaddleOCR reads the labels for the scene graph and for the **E1 baseline** | OCR runs in its own venv because its numpy/PyYAML pins conflict with PyTorch |
 | PostgreSQL / Docker | None; stateless | No user data is stored |
 | E3: deterministic NetworkX query for structural questions, language model explains | Implemented: rules or a Qwen parser → NetworkX → answer + arrows, Qwen explanation; model fallback with checked citations when the query cannot apply | As proposed, with an explicit fallback rule |
 | 70/10/20 seeded split | AI2D's official train/test split | Standard, and the LoRA never sees test diagrams |
 | 200-question pilot on the Hou et al. suite | Own generator: 27 diagrams / 304 questions | The suite has no licence; ours has exact gold answers and counterfactuals |
-| Quiz generation, PDF input, history | Not implemented | Stretch goals; question *suggestions* are generated from the graph instead |
+| Quiz generation | Implemented in Phase 3 (`studylens/quiz.py`) | Answer key from NetworkX, never from the model |
+| PDF input, learning history | Not implemented | Stretch goals |
 | AI2D licence "CC BY-SA" | **Wrong**: the archive's `license.txt` is an AI2 non-commercial licence with no redistribution | Data is kept out of the repo (see `docs/data.md`) |
