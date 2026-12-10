@@ -144,7 +144,7 @@ The defensible parts are the evaluation evidence, the arrow detector and the cla
 browser ──► stateless API (FastAPI, N replicas)
                  │  cache lookup by image hash (graph, OCR) ── hit: return at once
                  ▼
-            job queue ──► CPU workers: OCR, text grouping, regions, arrow detector (~1.2 s/image on CPU)
+            job queue ──► CPU workers: OCR, text grouping, regions, arrow detector (~2.8 s/image on a laptop CPU)
                  │
                  └──────► GPU workers: VLM calls (grounding, explanations), batched; scale on queue length
 ```
@@ -155,7 +155,7 @@ browser ──► stateless API (FastAPI, N replicas)
   - API replicas scale horizontally without shared session state.
   - Server-Sent Events progress messages map onto job-status updates.
 - **CPU work is separated from GPU work.**
-  - CPU: OCR, grouping, picture regions, the arrow detector (1.2 s per image) and NetworkX queries.
+  - CPU: OCR, grouping, picture regions, the arrow detector (2.8 s per image, median on a laptop CPU; `results/latency.json`) and NetworkX queries.
   - GPU: only the VLM calls.
   - The phases are already split in the code (`studylens/dsg.py`).
 - **Caching:** a figure uploaded by 200 students in one course is extracted once (image hash → graph).

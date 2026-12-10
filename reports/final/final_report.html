@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StudyLens: Final Report (CECS 458/558)</title>
+<style>
+  @page { size: letter; margin: 0.55in 0.6in 0.6in 0.6in; }
+  body { font-family: "Latin Modern Roman", "CMU Serif", Georgia, "Times New Roman", serif; font-size: 10pt; line-height: 1.32; color: #111; margin: 0; }
+  h1 { font-size: 16pt; margin: 0 0 4pt; text-align: center; }
+  h2 { font-size: 11pt; margin: 9pt 0 2pt; break-after: avoid; }
+  h3 { font-size: 10pt; margin: 6pt 0 1pt; break-after: avoid; }
+  p { margin: 0 0 4pt; text-align: justify; hyphens: auto; }
+  ul { margin: 0 0 4pt; padding-left: 1.15em; } li { margin: 0 0 1pt; }
+  .cover { text-align: center; border-bottom: 1px solid #999; padding-bottom: 6pt; margin-bottom: 6pt; }
+  .cover .sub { font-size: 10.5pt; margin: 1pt 0; }
+  .cover a { color: #1a4fa0; }
+  .video { display: inline-block; margin-top: 4pt; padding: 2pt 8pt; border: 1.2px solid #1a4fa0; border-radius: 4px; font-weight: bold; }
+  .abstract { font-size: 9.6pt; background: #f4f6fa; padding: 5pt 8pt; border-radius: 3px; margin: 4pt 0 6pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.7pt; margin: 3pt 0 5pt; break-inside: avoid; }
+  th, td { border-bottom: 1px solid #ccc; padding: 1.6pt 4pt; text-align: left; vertical-align: top; }
+  th { border-bottom: 1.4px solid #333; border-top: 1.4px solid #333; font-weight: bold; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  tr.hl td { font-weight: bold; }
+  figure { margin: 3pt 0 6pt; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; }
+  figcaption { font-size: 8.6pt; color: #333; text-align: left; margin-top: 1pt; }
+  .row { display: flex; gap: 10pt; align-items: flex-start; break-inside: avoid; }
+  .row > figure { flex: 1; }
+  .side { float: right; width: 29%; margin: 0 0 4pt 10pt; } .side figure { margin: 0 0 4pt; } .side img { width: 100%; }
+  table.t54 { table-layout: fixed; } table.t54 td.n, table.t54 th.n { white-space: normal; }
+  .small { font-size: 8.8pt; }
+  .refs { font-size: 8.2pt; } .refs li { margin-bottom: 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; }
+  a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>StudyLens: Checkable, Graph-Grounded Answers about Diagrams</h1>
+  <div class="sub">CECS 458/558 Term Project · Final Report (Phases 1–3 combined) · December 2026</div>
+  <div class="sub"><b>Krish Patel</b> (sole team member)</div>
+  <div class="sub">Repository: <a href="https://github.com/krish-patel1003/CECS558-term-project-studylens">github.com/krish-patel1003/CECS558-term-project-studylens</a> (branch <code>phase3-graph</code>)</div>
+  <div class="video">Pitch video with live demo: <a href="{{VIDEO_URL}}">{{VIDEO_URL}}</a></div>
+</div>
+
+<div class="abstract"><b>Summary.</b> Students ask general AI assistants about textbook figures, slides and system diagrams, but
+vision-language models (VLMs) read the <i>labels</i> well and the <i>arrows</i> badly, and they fall back on what they memorised.
+StudyLens first turns a diagram into an explicit, editable <b>scene graph</b> (parts and directed arrows), answers structural
+questions with <b>deterministic graph queries</b>, explains in plain language with <b>clickable references</b> that highlight parts on
+the image, and quizzes the student with an answer key computed from the graph. On diagrams whose arrows contradict the textbook,
+StudyLens is right 98.9% of the time where the same VLM alone is right 11.0%; on real AI2D textbook figures, 77% of the arrows it cites
+are real (37% when the VLM lists them) and it invents no parts. The weak point is extracting arrows from dense real figures (arrow F1 0.35).
+A 3B-model deployment costs $1.63 per paying student-month (59% gross margin at $4), and one T4 GPU serves about 100 peak-hour students.</div>
+
+<h2>1. Problem and target users</h2>
+<div class="side">
+<figure><img src="../../docs/figures/ui_2_answer.png">
+<figcaption><b>Figure 1.</b> Answer with linked references; green box computed by NetworkX.</figcaption></figure>
+<figure><img src="../../docs/figures/ui_8_quiz_evidence.png">
+<figcaption><b>Figure 2.</b> Quiz: the proving arrows are animated.</figcaption></figure>
+</div>
+<p><b>Industry:</b> education technology, AI-assisted self-study for STEM. <b>Primary users:</b> undergraduate and advanced
+high-school students in diagram-heavy courses (introductory biology, earth science, CS flowcharts and architectures) studying alone,
+outside office hours. <b>Secondary users:</b> TAs and instructors who prepare practice material.</p>
+<p><b>Pain point.</b> A student pastes a figure into a general assistant and asks “what feeds into X?”. The answer is fluent, but nothing
+shows whether it follows the arrows in <i>this</i> figure. Hou et al. [1] found that VLMs recognise diagram entities almost perfectly
+(87.5% on average) but recognise explicit relations only 58.9% of the time; GPT-4o gave the same food-web answer after every arrow
+was deleted or randomised. A reversed arrow in a pathway or flowchart is a conceptual error students carry into exams, and it is most
+likely on instructor-modified figures, exactly where help is needed. With 92% of students using AI to study [5], answers that can be
+checked against the figure fill a gap that general assistants leave open.</p>
+
+<h2>2. Solution and workflow</h2>
+<p>StudyLens is a web app (FastAPI back end, single-page front end). The workflow, shown live in the video:</p>
+<ul>
+<li><b>Upload</b> any diagram image (PNG, JPEG, WebP, HEIC…; processed in memory, never stored). A progress bar follows the real extraction stages.</li>
+<li><b>Review the scene graph</b> drawn over the image; <b>fix</b> a wrong or missing arrow in two clicks. Everything downstream follows the corrected graph.</li>
+<li><b>Ask</b> in any wording. Structural facts (successors, predecessors, paths, start and end points) are <b>computed by NetworkX</b>; the
+model writes an explanation, and every part or flow it mentions becomes a reference that <b>spotlights</b> the part or <b>animates</b> the
+arrows. When no arrow supports an answer, it says so.</li>
+<li><b>Compare with plain AI:</b> the same question through E1 (OCR text → VLM), E2 (image → VLM) and E3 (StudyLens), drawn live.</li>
+<li><b>Quiz</b> (Phase 3): multiple-choice and true/false questions whose key is computed from the graph and re-verified; after each answer
+the arrows that prove it are animated.</li>
+</ul>
+
+<h2 style="clear:both">3. AI technology and architecture</h2>
+<figure><img src="../../docs/figures/architecture_p3.png" style="width:93%">
+<figcaption><b>Figure 3.</b> Phase 3 architecture (green: learned model; blue: deterministic code). The model never writes coordinates or
+answer keys: positions come from OCR, shapes and the arrow detector; structural answers and quiz keys come from NetworkX.</figcaption></figure>
+<ul>
+<li><b>Parts:</b> PaddleOCR (PP-OCRv5) reads every text line with its box; a <b>learned grouping model</b> (logistic regression on line-pair
+layout, trained on AI2D <i>train</i> labels) merges lines into part labels; regions come from the enclosing shape or the drawing next to a
+label (image analysis), and Qwen2.5-VL-3B grounds only the parts outside any shape.</li>
+<li><b>Arrows:</b> a <b>Mask R-CNN arrow detector</b> (torchvision; trained on AI2D arrows plus synthetic flowcharts) segments arrows and
+arrowheads; a deterministic <b>linker</b> finds each arrow's two ends along its mask, takes the direction from the arrowhead and attaches
+the ends to part regions. This replaced Phase 2, where the VLM listed the arrows by name.</li>
+<li><b>Answers:</b> keyword rules (else Qwen as a parser only) map a question to a graph operation; NetworkX executes it and returns the
+answer with its supporting arrows; Qwen2.5-VL-3B writes the explanation; references are linked to graph parts by exact name matching
+(no AI). Questions the rules cannot parse go to the image-only model and are labelled as having no graph evidence.</li>
+<li><b>Data and licences:</b> AI2D [2] (4,903 science diagrams; AI2 <i>non-commercial</i> licence, so data and derived weights stay out of the
+repository; Phase 1 wrongly reported CC BY-SA); our synthetic pilot (27 diagrams, 304 questions with exact answers, including
+knowledge-free and counterfactual diagrams); our counterfactual set (16 textbook processes × 3 versions, 273 questions). Qwen2.5-VL-3B is
+under a research licence (non-commercial); PaddleOCR is Apache-2.0.</li>
+</ul>
+
+<h2>4. Evaluation design</h2>
+<p><b>Conditions</b> (identical questions): <b>E1</b> OCR text → Qwen (no image); <b>E2</b> image → Qwen, i.e. a plain VLM, the main baseline;
+<b>E3</b> StudyLens on its extracted graph; <b>E3*</b> the same query on the true graph (upper bound, separating extraction errors from reasoning
+errors); <b>B2</b> the same Qwen explaining a diagram and boxing parts itself (for explanations). <b>Statistics:</b> 95% bootstrap CIs over
+diagrams; exact McNemar tests for paired comparisons. <b>Sets:</b> the synthetic pilot; the counterfactual set; AI2D: a 100-diagram dev set
+that guided fixes, a separate 100-diagram test set never used in development, and 150 held-out diagrams for graph quality.
+Everything was frozen before the final runs (Colab T4). Phase 3 added six evaluations: counterfactual consistency, extraction vs
+reasoning, ablations, failure analysis, a hallucination audit and latency/load/cost (<code>docs/evaluation.md</code> §6–§11).</p>
+
+<h2>5. Results</h2>
+<div class="row">
+<figure><img src="../../docs/figures/chart_headline.png">
+<figcaption><b>Figure 4.</b> Synthetic pilot, 304 questions. The Phase 3 graph lifts E3 from 56.6% to 83.2%, against 49.7% for the plain VLM.</figcaption></figure>
+<figure><img src="../../docs/figures/chart_counterfactual.png">
+<figcaption><b>Figure 5.</b> Counterfactual set. The plain VLM answers from memory; the graph follows the figure.</figcaption></figure>
+</div>
+<p><b>5.1 Structure answers what the plain model cannot.</b> On the pilot (Fig. 4) StudyLens is right on 83.2% [78.9, 87.2] of questions,
+against 49.7% [44.1, 55.3] for E2; in Phase 2, with the VLM reading the arrows, E3 reached 56.6%. On the rule-parsed questions it is
+84.8% [80.5, 89.2] on our graph and 100% on the true graph: all 42 remaining errors are extraction errors (37 missed arrows), none is a
+reasoning error. Arrow F1 on the pilot rose from 0.614 to 0.943 (precision 1.0).</p>
+<p><b>5.2 Counterfactual consistency (the key result).</b> Each of 16 well-known processes (food chains, blood flow, digestion, life
+cycles, a compiler, a web request…) was drawn as taught, with one arrow reversed and with all arrows reversed (Fig. 5). The plain VLM
+gets 89% of the textbook versions right but only 11.0% with all arrows reversed, and on the 166 questions whose answer changes it gives
+the <i>textbook</i> answer 80% of the time (“What eats the grasshopper?” → “Frog and Snake” even when nothing does). StudyLens scores 98.9%
+on every version when it keeps the graph's abstentions (E3-abs); E3 beats E2 on 111 questions and loses on none (McNemar <i>p</i> &lt; 0.001).
+The app's routed default is weaker on one-reversed diagrams (64.8%): when a reversal leaves a part with no outgoing arrow, the graph
+correctly finds no answer, and the routed policy hands the question to the image model, which answers from memory (31 of 32 errors).</p>
+
+<table>
+<tr><th>Ablation (Phase 3 system, routed answer)</th><th class="n">Pilot</th><th class="n">Counterfactual</th><th>AI2D held-out: label F1 / arrow F1</th></tr>
+<tr class="hl"><td>Full system</td><td class="n">83.2%</td><td class="n">87.5%</td><td>0.788 / 0.346</td></tr>
+<tr><td>No arrows (parts only)</td><td class="n">44.1%</td><td class="n">41.8%</td><td>0.788 / 0</td></tr>
+<tr><td>No OCR text</td><td class="n">47.0%</td><td class="n">43.6%</td><td>0 / 0</td></tr>
+<tr><td>Phase 2 hand-rule grouping instead of learned</td><td class="n">83.2%</td><td class="n">87.5%</td><td>0.649 / 0.324</td></tr>
+<tr><td>Reference: image only (E2) · Phase 2 VLM-read graph</td><td class="n">49.7% · 63.2%</td><td class="n">43.6% · –</td><td>–</td></tr>
+</table>
+<p class="small"><b>5.3 Ablations.</b> Removing arrows or text collapses accuracy (McNemar <i>p</i> &lt; 0.001 on both synthetic sets); the
+other components matter only on real figures, where learned grouping raises label F1 from 0.649 to 0.788.</p>
+
+<div class="row">
+<figure><img src="../../docs/figures/chart_arrows.png">
+<figcaption><b>Figure 6.</b> Arrow extraction. Left: on real AI2D figures the end-to-end arrow F1 is 0.346 [0.23, 0.47], short of the 0.55 target,
+because only 53% of true arrows have both parts found; with true parts the same detector reaches 0.733. Right: Phase 2 → Phase 3.</figcaption></figure>
+<figure><img src="../../docs/figures/chart_failures.png">
+<figcaption><b>Figure 7.</b> Every routed failure, reviewed by hand. Half are routing (the image model overriding a correct “no arrow”); every
+missed arrow (13 of 13 with both parts read) crosses another arrow, against 13 of 313 found arrows.</figcaption></figure>
+</div>
+
+<p><b>5.4 Real textbook figures (AI2D test, 100 unseen diagrams).</b></p>
+<table class="t54">
+<tr><th style="width:31%"></th><th class="n">StudyLens, VLM lists arrows (Phase 2)</th><th class="n">StudyLens, detector (Phase 3)</th><th class="n">B2: VLM boxes its own answer</th></tr>
+<tr><td>Cited arrows that are real</td><td class="n">37% (74/201)</td><td class="n"><b>77% (75/97)</b></td><td class="n">n/a</td></tr>
+<tr><td>Invented references (parts not in the figure)</td><td class="n">0</td><td class="n"><b>0</b></td><td class="n">18</td></tr>
+<tr><td>Pointing: highlight lands on the annotated part</td><td class="n">58.7%</td><td class="n">57.3%</td><td class="n"><b>60.7%</b></td></tr>
+<tr><td>Multiple choice, E3 / E2 (127 questions)</td><td class="n">89.8% / 90.6%</td><td class="n">90.6% / 90.6%</td><td class="n">n/a</td></tr>
+</table>
+<p>The arrow gain holds on unseen figures and StudyLens never names a part that is not there. Two things do not hold: the dev-set
+pointing lead over B2 (68.5% vs 65.3%) becomes a 3-point deficit, because the box rule was tuned on the dev set; and multiple-choice
+accuracy ties, because the graph answers only 12 of 127 AI2D questions (most are about the world, not the arrows).</p>
+<p><b>5.5 Hallucination audit of explanations</b> (50 diagrams, both systems, 220 claim labels; every “absent” or “reversed” verdict checked
+against the image). Invented parts: StudyLens 0 of 261, B2 1 of 316. Arrow claims not supported by the figure: <b>24.7%</b> (24 of 97) for
+StudyLens vs <b>39.2%</b> (38 of 97) for B2, a difference of −14.5 points, CI [−30.3, +0.8]. B2 invented an arrow in 14 of 14 arrow claims on
+parts diagrams, which have leader lines, not flows. The labels were made by one AI rater (Claude) with image checks; no human second
+rater, so no agreement statistic (a limitation).</p>
+<p><b>5.6 Latency and load</b> (<code>results/latency.json</code>, <code>load_test.json</code>). On a T4: a new scene graph takes 20 s (median;
+Phase 2: 31 s), an explanation 19 s, a graph answer about 1 ms. Without a model, one API process served about 200 requests/s with 0 errors
+up to 128 concurrent users.</p>
+
+<h2>6. Business applicability and scalability</h2>
+<p><b>Market.</b> 92% of UK undergraduates used AI tools in 2025 and 51% are put off by hallucinations [5]; AI in education is estimated at
+USD 6.4B in 2025 with 31% annual growth [6]. General assistants (ChatGPT Study Mode, Gemini) are free and capable but cannot show which
+arrow supports an answer; Khanmigo ($4/month) is tied to its own curriculum; Quizlet is text-first [7–9]. <b>Value proposition:</b>
+“answers about <i>your</i> diagram that you can check”: cited arrows, abstentions, and fidelity to the instructor's figure rather than the
+textbook version (§5.2). <b>Go-to-market:</b> (1) freemium students in flowchart- and process-heavy intro courses; (2) a one-course pilot
+with an instructor, measured by usage, diagram-question quiz scores and a survey, with TAs using the graph-keyed quiz; (3) per-seat
+department licences with LMS (LTI) integration; (4) a per-call diagram-to-graph API for EdTech platforms, publishers and accessibility
+(text descriptions of figures).</p>
+<table>
+<tr><th>Scenario (cost model on measured T4 latencies)</th><th class="n">Cost / paying student-month</th><th class="n">Gross margin at $4</th><th class="n">Students per GPU</th></tr>
+<tr class="hl"><td>3B model as served now (non-commercial licence)</td><td class="n">$1.63</td><td class="n">59%</td><td class="n">105</td></tr>
+<tr><td>Commercially licensed 7B, served like the prototype</td><td class="n">$5.67</td><td class="n">−42%</td><td class="n">52</td></tr>
+<tr class="hl"><td>7B + batched serving + explanations on request</td><td class="n">$2.03</td><td class="n">49%</td><td class="n">180</td></tr>
+</table>
+<p><b>Unit economics</b> (<code>scripts/cost_model.py</code>; assumptions: $0.35/h T4, $0.80/h L4 for 7B, 50% utilisation, 30 diagrams and 5
+explained questions per student-month, 4 free users per paying user). Structural answers are free (NetworkX); <b>explanations are 84% of GPU
+time</b>, so explaining on request and caching per figure are the main levers. A figure uploaded by a whole course is extracted once.</p>
+<p><b>Scalability</b> (Fig. 8). The server is stateless: images are processed in memory and the graph lives in the browser, so API replicas
+scale horizontally and there is no student data at rest (easier FERPA review). CPU work (OCR, detector, queries, quiz) is separate from GPU
+work (Qwen calls only). A queue simulation driven by the measured T4 times keeps the 95th-percentile wait under 80 s for about 100
+peak-hour students per T4, and capacity grows linearly with GPUs; 150 students on one T4 would push it to 7 minutes.</p>
+<p><b>Licence path.</b> Both Qwen2.5-VL-3B and AI2D are non-commercial. A product needs a commercially licensed VLM (Phase 1 identified the
+Apache-2.0 7B model; to re-check before launch) and detector/grouping weights retrained on licensed or synthetic data. The synthetic
+flowchart generator built in Phase 3 already produces unlimited unrestricted training diagrams.</p>
+<figure><img src="../../docs/figures/scaling.png" style="width:88%">
+<figcaption><b>Figure 8.</b> Deployment and scaling. CPU-tier numbers are measured; the GPU tier is simulated from measured T4 latencies.</figcaption></figure>
+
+<h2>7. Limitations</h2>
+<ul>
+<li><b>Real figures remain hard.</b> End-to-end arrow F1 on AI2D is 0.346: OCR and grouping recover both labels for only 53% of true arrows,
+and the detector misses arrows that cross others. The editable graph is the safeguard, but it asks effort of the student.</li>
+<li>The counterfactual and pilot diagrams are clean synthetic drawings; they isolate memory vs figure but are easier to read than textbook pages.
+The keyword rules were debugged on pilot wording, so pilot E3 numbers are optimistic.</li>
+<li>The routed policy lets the image model override a correct “no arrow” (43 of 85 failures). The right policy depends on how confident
+extraction is.</li>
+<li>Highlights trail the VLM's own boxes on unseen AI2D figures (57.3% vs 60.7%); explanation sentences from a 3B model can still be wrong (the
+facts and references are checked, the prose is not).</li>
+<li>The hallucination audit had one (AI) rater; load beyond one GPU is simulated; English only; no user study yet; prototype licences are non-commercial.</li>
+</ul>
+
+<h2>8. Roadmap</h2>
+<ul>
+<li><b>Next 3 months:</b> confidence-aware abstention (keep the graph's “no arrow” when the detector is confident); detector recall on crossing
+arrows (more varied synthetic training data); higher-resolution OCR for small labels; PDF and slide-deck input.</li>
+<li><b>Commercial readiness:</b> swap in a commercially licensed VLM with batched serving; retrain the detector and grouping model on
+synthetic and licensed data; explanation caching.</li>
+<li><b>Validation:</b> a one-course pilot with an instructor (usage, quiz scores on diagram questions, survey), a human-rated explanation
+study, and LMS (LTI) integration for department licences.</li>
+</ul>
+
+<h2>9. Changes since Phase 1 and team contribution</h2>
+<p class="small">Changes: plain HTML/JS instead of Next.js; our own pilot instead of the unlicensed Hou et al. suite; AI2D's official split
+instead of a 70/10/20 split; graph correction, LoRA fine-tuning (did not reduce extraction error), the arrow detector, learned grouping and
+the quiz were built; the emphasis moved from single answers to explaining whole diagrams with references. Proposed but not done: PDF
+input, learning history, a human second rater. <b>Contribution:</b> Krish Patel is the sole team member and did the problem definition,
+design, implementation, model training (LoRA adapter, arrow detector, grouping model), all evaluations, the business model, the video and
+this report; the commit history records the work. Claude (Anthropic) was used as a coding and analysis assistant; where it labelled data
+(§5.5) this is stated. Every number in this report is produced by a committed script and results file (README, “Grader checklist”).</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Y. Hou, B. Giledereli, Y. Tu, M. Sachan. Do Vision-Language Models Really Understand Visual Language? ICML 2025, PMLR 267:23910–23959.</li>
+<li>A. Kembhavi et al. A Diagram Is Worth a Dozen Images. ECCV 2016. arXiv:1603.07396.</li>
+<li>Qwen Team. Qwen2.5-VL-3B-Instruct model card and Qwen Research Licence. huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct.</li>
+<li>PaddlePaddle. PaddleOCR (Apache-2.0). github.com/PaddlePaddle/PaddleOCR.</li>
+<li>Higher Education Policy Institute. Student Generative AI Survey 2025 (Feb 2025).</li>
+<li>IMARC Group. AI in Education Market Size, Share &amp; Growth Forecast 2034 (updated Oct 2026).</li>
+<li>AlternativeTo News. ChatGPT launches Study Mode (Jul 29, 2025).</li>
+<li>Khan Academy. Khanmigo pricing (accessed Oct 13, 2026).</li>
+<li>Fortune Education. Quizlet's AI-powered tools (Oct 17, 2023).</li>
+</ol>
+</body>
+</html>
