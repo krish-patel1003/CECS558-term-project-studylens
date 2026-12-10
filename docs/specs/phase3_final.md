@@ -211,6 +211,11 @@ report as history.
     parts diagrams. Labels by the AI assistant, checked against the
     images; no κ. See docs/evaluation.md §10.
 - **E-G. Latency and cost** per stage, as medians on the M4 and T4. This feeds §4.
+  - **Done (Dec 9):** T4 (measured, final run): scene graph 20.0 s median (Phase 2: 31.2 s),
+    explanation 19.2 s, parse 3.2 s, E2 2.3 s. Laptop CPU: all non-model stages 5.8 s, graph query
+    1 ms. Load test: one API process peaks near 200 req/s, 0 errors up to 128 users. Simulated GPU
+    queue: one T4 serves about 100 peak-hour students at p95 < 80 s. The M4 is no longer available,
+    so this laptop's CPU replaces it. See docs/evaluation.md §11.
 
 Output: `docs/evaluation.md` §6–7, `results/*.json`, and 3–4 charts for the slides. The repo and the
 video carry this evidence, not the report. Make the charts

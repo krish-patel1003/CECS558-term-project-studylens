@@ -1,0 +1,99 @@
+{
+ "title": "E-G: latency per stage",
+ "t4": {
+  "source": "final AI2D test grounding run on a Colab T4 (100 diagrams, 127 questions), Qwen2.5-VL-3B fp16",
+  "stages": {
+   "scene_graph_final (v2d: OCR + grouping + detector + Qwen grounding)": {
+    "n": 100,
+    "median_s": 19.95,
+    "mean_s": 22.631,
+    "p90_s": 40.5
+   },
+   "scene_graph_phase2 (v2: Qwen lists the arrows)": {
+    "n": 100,
+    "median_s": 31.2,
+    "mean_s": 33.635,
+    "p90_s": 58.5
+   },
+   "explanation (walk-through with part references)": {
+    "n": 100,
+    "median_s": 19.24,
+    "mean_s": 19.276,
+    "p90_s": 22.8
+   },
+   "question_parse_by_qwen (only when the keyword rules do not parse)": {
+    "n": 117,
+    "median_s": 3.158,
+    "mean_s": 3.239,
+    "p90_s": 3.56
+   },
+   "image_only_answer (E2, also the routed fallback)": {
+    "n": 127,
+    "median_s": 2.338,
+    "mean_s": 2.729,
+    "p90_s": 5.284
+   },
+   "b2_explain_and_box (baseline)": {
+    "n": 100,
+    "median_s": 33.3,
+    "mean_s": 30.495,
+    "p90_s": 42.4
+   }
+  }
+ },
+ "cpu": {
+  "machine": {
+   "platform": "Windows-11-10.0.26200-SP0",
+   "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+   "cpus": 8,
+   "ram_gb": null,
+   "torch_device": "cpu"
+  },
+  "n_images": 57,
+  "detector_load_s": 10.98,
+  "stages": {
+   "ocr": {
+    "n": 57,
+    "median_s": 2.801,
+    "mean_s": 3.392,
+    "p90_s": 5.778
+   },
+   "grouping": {
+    "n": 57,
+    "median_s": 0.003,
+    "mean_s": 0.004,
+    "p90_s": 0.006
+   },
+   "regions": {
+    "n": 57,
+    "median_s": 0.005,
+    "mean_s": 0.024,
+    "p90_s": 0.018
+   },
+   "arrow_detector": {
+    "n": 57,
+    "median_s": 2.804,
+    "mean_s": 2.833,
+    "p90_s": 3.187
+   },
+   "linking": {
+    "n": 57,
+    "median_s": 0.038,
+    "mean_s": 0.047,
+    "p90_s": 0.092
+   },
+   "graph_query": {
+    "n": 57,
+    "median_s": 0.001,
+    "mean_s": 0.001,
+    "p90_s": 0.002
+   },
+   "total": {
+    "n": 57,
+    "median_s": 5.774,
+    "mean_s": 6.3,
+    "p90_s": 9.077
+   }
+  }
+ }
+}

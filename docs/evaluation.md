@@ -655,3 +655,79 @@ labels only).
    B2. It describes structure more often, and its share of supported claims is the same or higher.
 
 **Limitation: one rater, an AI.** All labels were made by the AI assistant and checked against the images; no human second rater re-labelled them, so no agreement (Cohen's κ) is reported. Phase 1 planned a human re-label; the author chose not to do it. The tooling is ready: `python scripts/hallucination_audit.py relabel` writes a blind sheet (78 arrow claims of 10 diagrams) and `kappa` scores it.
+
+## 11. Latency, load and cost (Phase 3, E-G)
+
+The scripts are `scripts/latency_profile.py` (results in `results/latency.json`) and
+`scripts/load_test.py` (results in `results/load_test.json`). The cost model, `scripts/cost_model.py`,
+now reads the measured T4 numbers.
+
+**Model calls, measured on a Colab T4** (Qwen2.5-VL-3B fp16, final AI2D test run: 100 diagrams, 127
+questions):
+
+| Stage | Median | Mean | p90 |
+|---|---|---|---|
+| Scene graph, final system (OCR, grouping, **arrow detector**, Qwen grounding) | **20.0 s** | 22.6 s | 40.5 s |
+| Scene graph, Phase 2 system (Qwen lists the arrows) | 31.2 s | 33.6 s | 58.5 s |
+| Explanation (walk-through with part references) | **19.2 s** | 19.3 s | 22.8 s |
+| Question parse by Qwen (only when the keyword rules do not parse) | 3.2 s | 3.2 s | 3.6 s |
+| Image-only answer (E2; also the routed fallback) | 2.3 s | 2.7 s | 5.3 s |
+| B2: explain and box (baseline) | 33.3 s | 30.5 s | 42.4 s |
+
+**Stages without a model, measured on this laptop's CPU** (8 cores; 57 diagrams: 30 AI2D held-out
+and 27 synthetic):
+
+| Stage | Median | p90 |
+|---|---|---|
+| PaddleOCR (worker process) | 2.80 s | 5.78 s |
+| Arrow detector (Mask R-CNN, on the CPU) | 2.80 s | 3.19 s |
+| Linking | 0.038 s | 0.092 s |
+| Regions (shapes, picture regions) | 0.005 s | 0.018 s |
+| Grouping | 0.003 s | 0.006 s |
+| Graph query (NetworkX) | **0.001 s** | 0.002 s |
+| **Total, no model** | **5.8 s** | 9.1 s |
+
+The arrow detector **cut the scene graph by a third** (33.6 → 22.6 s mean), because Qwen no longer
+lists the arrows. Most of the remaining ~14 s is Qwen locating parts that have no outline. Answering a
+structural question from the graph takes about a millisecond.
+
+**Load test of the API, CPU tier, measured.** One uvicorn worker on this laptop, with the load
+generator on the same machine. One session = list the diagrams, upload a figure (a cache hit: hash
+lookup), and ask 3 graph questions.
+
+| Concurrent users | Requests/s | p50 | p95 | Errors |
+|---|---|---|---|---|
+| 1 | 142 | 6 ms | 14 ms | 0 |
+| 8 | **202** | 33 ms | 86 ms | 0 |
+| 32 | 126 | 151 ms | 771 ms | 0 |
+| 128 | 93 | 855 ms | 4.5 s | 0 |
+
+The single process saturates at about 200 requests/s (about 40 sessions/s) and never fails. Beyond
+that, latency grows, so this tier scales by adding worker processes. It is never the bottleneck: one
+explanation (19 s of GPU) costs as much as about 4,000 requests here.
+
+**GPU tier, simulated.** This is a discrete-event simulation, not a measurement: one FIFO queue per T4,
+one request at a time, with service times drawn from the measured T4 distributions above. The load
+follows the cost model:
+- 30 diagrams per student per month;
+- 15% of a day's load falls in the busiest hour;
+- 20% of uploads are cache hits;
+- 5 explanations per diagram.
+
+| Students active in the peak hour | T4s | GPU busy | Upload → graph, p50 / p95 | Explanation p95 |
+|---|---|---|---|---|
+| 50 | 1 | 26% | 25 s / 54 s | 48 s |
+| **100** | **1** | **47%** | **27 s / 79 s** | **103 s** |
+| 150 | 1 | 79% | 64 s / 431 s | 620 s |
+| 200 | 2 | 47% | 24 s / 50 s | 50 s |
+| 400 | 4 | 47% | 22 s / 42 s | 28 s |
+| 800 | 4 | 94% | 128 s / 375 s | 387 s |
+
+A T4 stays responsive up to about 50% busy, which is about 100 students in the peak hour. Past that,
+queues build quickly (150 students: p95 7 minutes). This supports the cost model's 50% utilisation
+assumption and its about 105 paying students per GPU. Capacity scales linearly with GPUs.
+
+**Cost** (`results/cost_model.json`, `docs/business.md` §6). With the measured explanation time (19.3 s,
+not the derived 17.8 s) and the faster scene graph, a paying student-month costs $1.63 (59% margin at
+$4) with the 3B model. **Explanations are 84% of GPU time**, so the levers are on-request explanations,
+batching and caching. With the commercial 7B model and both levers, the margin is 49%.

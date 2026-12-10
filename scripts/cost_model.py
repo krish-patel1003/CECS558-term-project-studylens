@@ -32,7 +32,7 @@ def measured_latencies() -> dict:
     dsg_m4 = [d["dsg_s"] for d in m4["per_diagram"] if isinstance(d.get("dsg_s"), (int, float))]
     pilot = json.loads((ROOT / "results" / "pilot_eval.json").read_text())
     e2 = [r["E2"]["latency_s"] for r in pilot["records"] if isinstance(r.get("E2"), dict) and "latency_s" in r["E2"]]
-    return {
+    out = {
         "scene_graph_t4_mean_s": round(statistics.mean(dsg_t4), 1),
         "scene_graph_t4_median_s": round(statistics.median(dsg_t4), 1),
         "scene_graph_t4_p90_s": round(sorted(dsg_t4)[int(0.9 * len(dsg_t4)) - 1], 1),
@@ -40,15 +40,28 @@ def measured_latencies() -> dict:
         "n_t4": len(dsg_t4), "n_m4": len(dsg_m4),
         "explanation_m4_median_s": 62.0,  # docs/evaluation.md section 3 (two-call explanation, M4)
         "plain_answer_e2_m4_median_s": round(statistics.median(e2), 1) if e2 else None,
+        "source": "Phase 2 files (scene graph v2; explanation derived from the M4)",
     }
+    out["m4_to_t4_speedup_same_pipeline"] = round(statistics.median(dsg_m4) / statistics.median(dsg_t4), 2)  # v2 on both
+    # Phase 3: per-stage T4 timings of the FINAL system (scripts/latency_profile.py), when available
+    lp = ROOT / "results" / "latency.json"
+    if lp.exists():
+        t4s = json.loads(lp.read_text())["t4"]["stages"]
+        sg = t4s["scene_graph_final (v2d: OCR + grouping + detector + Qwen grounding)"]
+        ex = t4s["explanation (walk-through with part references)"]
+        out.update({"scene_graph_t4_mean_s": round(sg["mean_s"], 1), "scene_graph_t4_median_s": round(sg["median_s"], 1),
+                    "scene_graph_t4_p90_s": round(sg["p90_s"], 1), "n_t4": sg["n"],
+                    "explanation_t4_mean_s": round(ex["mean_s"], 1),
+                    "source": "results/latency.json: final system (v2d, arrow detector) and explanation, both measured on a T4"})
+    return out
 
 
 def model(args) -> dict:
     lat = measured_latencies()
-    speedup = lat["scene_graph_m4_median_s"] / lat["scene_graph_t4_median_s"]  # same pipeline, M4 vs T4
+    speedup = lat["m4_to_t4_speedup_same_pipeline"]  # Phase 2 pipeline (v2) on both machines
     slow = 2.0 if args.model == "7b" else 1.0  # assumption: the 7B model is about 2x slower per call
     extract_s = lat["scene_graph_t4_mean_s"] * slow
-    explain_s = lat["explanation_m4_median_s"] / speedup * slow
+    explain_s = (lat.get("explanation_t4_mean_s") or lat["explanation_m4_median_s"] / speedup) * slow
     gpu_s_per_student = (args.diagrams * (1 - args.cache_hit) * extract_s + args.diagrams * args.questions * explain_s)
     gpu_h = gpu_s_per_student / 3600 / args.utilisation
     gpu_cost = gpu_h * args.gpu_price
@@ -65,7 +78,8 @@ def model(args) -> dict:
             "measured": lat,
             "derived": {
                 "m4_to_t4_speedup": round(speedup, 2),
-                "explanation_t4_s (M4 time / speed-up)": round(explain_s / slow, 1),
+                "explanation_t4_s": round(explain_s / slow, 1),
+                "explanation_t4_basis": "measured" if lat.get("explanation_t4_mean_s") else "M4 time / speed-up",
                 "extraction_s_used (T4 mean x model factor)": round(extract_s, 1),
                 "explanation_s_used": round(explain_s, 1),
             },
@@ -115,8 +129,10 @@ def markdown(r: dict) -> str:
         "",
         "| Quantity | Value | Source |",
         "|---|---|---|",
-        f"| Scene graph per diagram (T4, mean / median / p90) | {m['scene_graph_t4_mean_s']} / {m['scene_graph_t4_median_s']} / {m['scene_graph_t4_p90_s']} s | measured, {m['n_t4']} AI2D test diagrams |",
-        f"| Explanation per question (T4) | {d['explanation_t4_s (M4 time / speed-up)']} s | derived: M4 62 s / {d['m4_to_t4_speedup']}x M4-to-T4 speed-up |",
+        f"| Scene graph per diagram (T4, mean / median / p90) | {m['scene_graph_t4_mean_s']} / {m['scene_graph_t4_median_s']} / {m['scene_graph_t4_p90_s']} s | measured, {m['n_t4']} AI2D test diagrams; {m['source']} |",
+        f"| Explanation per question (T4) | {d['explanation_t4_s']} s | "
+        + ("measured on a T4 (results/latency.json) |" if d["explanation_t4_basis"] == "measured"
+           else f"derived: M4 62 s / {d['m4_to_t4_speedup']}x M4-to-T4 speed-up |"),
         f"| Cost per diagram extraction | ${u['per_diagram_extraction']} | derived |",
         f"| Cost per explained question | ${u['per_explained_question']} | derived |",
         f"| Cost per 1,000 diagrams (with questions) | ${u['per_1000_diagrams_with_questions']} | derived |",

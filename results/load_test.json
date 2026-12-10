@@ -1,0 +1,171 @@
+{
+ "title": "E-G: load test (CPU tier, measured) and GPU queue (simulated from measured T4 times)",
+ "cpu_tier_measured": {
+  "server": "uvicorn, 1 worker process, EXTRACTOR_BACKEND=annotation, this machine",
+  "session": "GET /api/samples, POST /api/extract (cache hit), 3 x POST /api/ask_exact",
+  "levels": [
+   {
+    "virtual_users": 1,
+    "seconds": 20.0,
+    "sessions": 570,
+    "requests": 2850,
+    "sessions_per_s": 28.5,
+    "requests_per_s": 142.5,
+    "latency_p50_ms": 6.0,
+    "latency_p95_ms": 14.0,
+    "latency_max_ms": 46.8,
+    "errors": 0
+   },
+   {
+    "virtual_users": 8,
+    "seconds": 20.1,
+    "sessions": 811,
+    "requests": 4055,
+    "sessions_per_s": 40.3,
+    "requests_per_s": 201.6,
+    "latency_p50_ms": 32.8,
+    "latency_p95_ms": 85.7,
+    "latency_max_ms": 211.5,
+    "errors": 0
+   },
+   {
+    "virtual_users": 32,
+    "seconds": 20.4,
+    "sessions": 516,
+    "requests": 2580,
+    "sessions_per_s": 25.2,
+    "requests_per_s": 126.2,
+    "latency_p50_ms": 151.1,
+    "latency_p95_ms": 770.8,
+    "latency_max_ms": 3415.9,
+    "errors": 0
+   },
+   {
+    "virtual_users": 128,
+    "seconds": 23.2,
+    "sessions": 431,
+    "requests": 2155,
+    "sessions_per_s": 18.6,
+    "requests_per_s": 92.9,
+    "latency_p50_ms": 854.6,
+    "latency_p95_ms": 4494.1,
+    "latency_max_ms": 9712.3,
+    "errors": 0
+   }
+  ]
+ },
+ "gpu_tier_simulated": {
+  "model": "discrete-event simulation, FIFO, one request per GPU at a time (no batching)",
+  "service_times": {
+   "scene_graph_s (measured T4, v2d)": {
+    "n": 100,
+    "median_s": 19.95,
+    "mean_s": 22.631,
+    "p90_s": 40.5
+   },
+   "explanation_s (measured T4)": {
+    "n": 100,
+    "median_s": 19.24,
+    "mean_s": 19.276,
+    "p90_s": 22.8
+   }
+  },
+  "load": {
+   "diagrams_per_active_student_month": 30,
+   "peak_hour_share_of_daily_load": 0.15,
+   "cache_hit_rate": 0.2,
+   "explanations_per_diagram": 5,
+   "diagram_uploads_per_student_in_peak_hour": 0.15
+  },
+  "rows": [
+   {
+    "students_active_in_peak_hour": 25,
+    "gpus": 1,
+    "utilisation": 0.15,
+    "upload_to_graph_p50_s": 24.6,
+    "upload_to_graph_p95_s": 44.5,
+    "explanation_p95_s": 34.9
+   },
+   {
+    "students_active_in_peak_hour": 50,
+    "gpus": 1,
+    "utilisation": 0.26,
+    "upload_to_graph_p50_s": 25.3,
+    "upload_to_graph_p95_s": 53.9,
+    "explanation_p95_s": 47.6
+   },
+   {
+    "students_active_in_peak_hour": 100,
+    "gpus": 1,
+    "utilisation": 0.47,
+    "upload_to_graph_p50_s": 27.2,
+    "upload_to_graph_p95_s": 78.7,
+    "explanation_p95_s": 103.0
+   },
+   {
+    "students_active_in_peak_hour": 150,
+    "gpus": 1,
+    "utilisation": 0.79,
+    "upload_to_graph_p50_s": 64.0,
+    "upload_to_graph_p95_s": 430.8,
+    "explanation_p95_s": 619.5
+   },
+   {
+    "students_active_in_peak_hour": 200,
+    "gpus": 1,
+    "utilisation": 0.96,
+    "upload_to_graph_p50_s": 635.2,
+    "upload_to_graph_p95_s": 1327.8,
+    "explanation_p95_s": 1387.4
+   },
+   {
+    "students_active_in_peak_hour": 200,
+    "gpus": 2,
+    "utilisation": 0.47,
+    "upload_to_graph_p50_s": 24.3,
+    "upload_to_graph_p95_s": 50.2,
+    "explanation_p95_s": 50.4
+   },
+   {
+    "students_active_in_peak_hour": 300,
+    "gpus": 2,
+    "utilisation": 0.72,
+    "upload_to_graph_p50_s": 33.5,
+    "upload_to_graph_p95_s": 179.3,
+    "explanation_p95_s": 201.8
+   },
+   {
+    "students_active_in_peak_hour": 400,
+    "gpus": 2,
+    "utilisation": 0.95,
+    "upload_to_graph_p50_s": 323.7,
+    "upload_to_graph_p95_s": 1069.8,
+    "explanation_p95_s": 1029.6
+   },
+   {
+    "students_active_in_peak_hour": 400,
+    "gpus": 4,
+    "utilisation": 0.47,
+    "upload_to_graph_p50_s": 22.0,
+    "upload_to_graph_p95_s": 42.2,
+    "explanation_p95_s": 27.7
+   },
+   {
+    "students_active_in_peak_hour": 600,
+    "gpus": 4,
+    "utilisation": 0.7,
+    "upload_to_graph_p50_s": 26.4,
+    "upload_to_graph_p95_s": 96.4,
+    "explanation_p95_s": 111.4
+   },
+   {
+    "students_active_in_peak_hour": 800,
+    "gpus": 4,
+    "utilisation": 0.94,
+    "upload_to_graph_p50_s": 128.0,
+    "upload_to_graph_p95_s": 375.3,
+    "explanation_p95_s": 386.6
+   }
+  ]
+ }
+}
