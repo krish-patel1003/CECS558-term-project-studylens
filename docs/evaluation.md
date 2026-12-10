@@ -654,7 +654,4 @@ labels only).
 4. **Fewer claims, fewer errors.** StudyLens makes no arrow claim in 11 flow explanations, against 22 for
    B2. It describes structure more often, and its share of supported claims is the same or higher.
 
-**Agreement.** `external/audit/relabel.csv` holds the 78 arrow claims of 10 diagrams with the labels
-hidden. The author re-labels them from the images. `python scripts/hallucination_audit.py kappa` then
-adds Cohen's κ to the results file. This is a second rater rather than the same rater after a week, as
-Phase 1 planned (see the spec).
+**Limitation: one rater, an AI.** All labels were made by the AI assistant and checked against the images; no human second rater re-labelled them, so no agreement (Cohen's κ) is reported. Phase 1 planned a human re-label; the author chose not to do it. The tooling is ready: `python scripts/hallucination_audit.py relabel` writes a blind sheet (78 arrow claims of 10 diagrams) and `kappa` scores it.
