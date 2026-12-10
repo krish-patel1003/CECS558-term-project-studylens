@@ -205,6 +205,11 @@ report as history.
 - **E-F. Hallucination audit** (P1): 50 cached explanations, each claim hand-labelled as supported,
   contradicted or absent. Re-label 10 after at least 24 h and report Cohen's κ, noting that the gap is
   shorter than Phase 1's one week.
+  - **Done (Dec 9), κ pending:** 50 diagrams × 2 systems, 220 hand labels, every hallucination verdict
+    checked against the image. Arrow claims hallucinated: StudyLens 24.7% vs B2 39.2% (flow diagrams
+    24.7% vs 28.9%, CI of the difference crosses 0). Invented parts: 0 vs 1. B2 invents arrows on all
+    parts diagrams. κ: the author blind re-labels external/audit/relabel.csv (78 arrow claims), then
+    `hallucination_audit.py kappa`. See docs/evaluation.md §10.
 - **E-G. Latency and cost** per stage, as medians on the M4 and T4. This feeds §4.
 
 Output: `docs/evaluation.md` §6–7, `results/*.json`, and 3–4 charts for the slides. The repo and the

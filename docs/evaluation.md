@@ -596,3 +596,65 @@ The fix is specific: add crossing connectors to the synthetic training generator
   shown" would remove them.
 - On real AI2D figures, the picture is different (§7). There, the query layer (question coverage) and
   label recovery dominate.
+
+## 10. Hallucination audit of explanations (Phase 3, E-F)
+
+The question: when StudyLens walks a student through a diagram, how often does it claim something the
+figure does not show? I compared it with the same Qwen2.5-VL-3B explaining the diagram and boxing parts
+itself (B2).
+
+The data is the final AI2D test grounding run (`v2d x3`). Its cache is on Drive and is used locally only,
+because it quotes AI2D text. The sample is 50 diagrams: all 40 flow diagrams (food webs, life cycles,
+rock cycle, photosynthesis) and 10 "parts of" diagrams (seed 458). Each was audited for both systems.
+
+Script: `scripts/hallucination_audit.py`. Results: `results/hallucination_audit.json` (claim ids and
+labels only).
+
+**Method.**
+- **Claims about the figure:**
+  - **Part claims:** a part named as a heading or listed part. It is supported if it is labelled or
+    drawn in the figure, and absent if it was invented.
+  - **Arrow claims:** "X eats Y", "X turns into Y", "the arrow from X to Y". Each is labelled supported,
+    reversed (the figure's arrow goes the other way) or absent (no arrow between the two).
+- **Not labelled:** background knowledge ("the lungs exchange gases") cannot be checked from a figure.
+- **Pre-labelling:** claims were extracted and pre-labelled automatically against the AI2D annotation.
+- **Hand review:** I (Claude, the assistant) reviewed every one of the 220 labels by hand.
+  - 38 pre-labels were corrected.
+  - 9 extractions that misread a sentence were marked invalid and excluded.
+  - **Every absent or reversed verdict was checked against the image.**
+  - Every claim on diagrams whose annotation is incomplete was checked too. For example, 1952 has 5 of
+    its ~16 arrows annotated, and 113, 2499 and 478 each miss one. Relying on the annotation alone
+    would have counted 13 real arrows as hallucinations.
+
+| | StudyLens | B2 (VLM with native grounding) |
+|---|---|---|
+| Part claims: invented parts | **0 of 261** | 1 of 316 ("petal" on a leaf diagram) |
+| Arrow claims: hallucinated (reversed + absent) | **24 of 97 (24.7%)**: 4 reversed, 20 absent | 38 of 97 (39.2%): 7 reversed, 31 absent |
+| … flow diagrams only | 24 of 97 (24.7%) | 24 of 83 (28.9%) |
+| … parts diagrams (their lines are leader lines, not flows) | 0 claims | **14 of 14 invented** ("the arrow from the stomach to the duodenum") |
+| Explanations with at least one hallucinated arrow | 12 of 50 | 15 of 50 |
+| Difference in arrow hallucination rate | −14.5 pts, 95% CI [−30.3, +0.8] (bootstrap over diagrams) | |
+
+**What the audit shows.**
+1. **Parts are reliable for both systems.** Labels and drawings are read correctly. The only invented
+   part comes from B2.
+2. **StudyLens never invents flows where there are none.** On the parts diagrams B2 describes made-up
+   arrows ("arrows from the stamen to the stigma show the movement of pollen"); StudyLens makes no arrow
+   claim there.
+3. **On flow diagrams, both systems still hallucinate about a quarter of the arrows they mention.**
+   - The difference is not significant (CI crosses zero).
+   - StudyLens' errors come from the language model filling gaps from knowledge when the extracted graph
+     misses arrows. Examples: "the deer consumes grass, shown by the arrow from Grass to Deer" (the figure
+     has trees → deer), and "plankton feeds on krill".
+   - In one 2068 explanation, StudyLens describes arrows such as "Coyote has an arrow pointing to
+     Jackrabbit" in the wrong direction, while saying correctly who eats whom.
+   - The flow check in the app tags unsupported flows, but the text still states them. Rewriting or
+     removing flows that the graph does not support is the next fix. The same E3 principle (answer from
+     the graph, not from memory) applied to explanations is on the roadmap.
+4. **Fewer claims, fewer errors.** StudyLens makes no arrow claim in 11 flow explanations, against 22 for
+   B2. It describes structure more often, and its share of supported claims is the same or higher.
+
+**Agreement.** `external/audit/relabel.csv` holds the 78 arrow claims of 10 diagrams with the labels
+hidden. The author re-labels them from the images. `python scripts/hallucination_audit.py kappa` then
+adds Cohen's κ to the results file. This is a second rater rather than the same rater after a week, as
+Phase 1 planned (see the spec).
