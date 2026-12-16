@@ -57,11 +57,16 @@
       become one too. References are computed, never generated.
    4. **UI:** each reference is a chip. Clicking a part spotlights its region (the rest is dimmed); clicking
       a flow animates its arrows one by one.
-5. **Quiz** (`POST /api/quiz`, `studylens/quiz.py`; Phase 3). Question templates are filled from the
-   graph (successors, predecessors, start, end, real and reversed arrows, paths). Distractors are near
-   misses: the same neighbours in the wrong direction, then parts two arrows away. Every item is checked
-   with `graph_qa.execute` before it is shown: the keyed answer must follow from the graph and no
-   distractor may. After an answer, the arrows that prove it are animated on the diagram. No AI.
+5. **Quiz** (`POST /api/quiz`, `studylens/quiz.py`; Phase 3). Reasoning questions come first, in an
+   order that changes with each new quiz: what if a part were removed (which part, or how many, can no
+   longer be reached; true/false), every route passes through which part, fill the gap A → ? → C, which
+   order follows the arrows, fewest arrows from A to C, which part is on a loop, which part does NOT lead
+   to X, and the part with the most inputs or outputs. One-arrow questions (successors, predecessors,
+   real and reversed arrows, paths, start, end) only fill quizzes on small graphs. Distractors are near
+   misses. Every item is re-verified before it is shown (the keyed answer must follow from the graph and
+   no distractor may): one-arrow items with `graph_qa.execute`, reasoning items by recomputing the set of
+   correct answers; the tests check both against a brute-force oracle. After an answer, the arrows that
+   prove it are animated on the diagram. No AI.
 6. **Compare with plain AI** (on demand; pipelines E1, E2 and E3 in `studylens/pipelines.py`):
    * **E1:** PaddleOCR text → Qwen, text only.
    * **E2:** image → Qwen.
