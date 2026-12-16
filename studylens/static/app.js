@@ -7,6 +7,8 @@ let evidence = new Set(); // "src->tgt" keys to highlight
 let answerNodes = new Set();
 let health = null;
 let curatedQs = [];   // example questions shipped with a bundled sample (none for uploads)
+// Session history (history.js, notes.js): what the current image is and where it is stored.
+let cur = { diagramId: null, questionId: null, kind: null, name: null, sample: null, title: null, hash: null, pending: null };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const label = (id) => (graph.nodes.find((n) => n.id === id) || { label: id }).label;
@@ -36,10 +38,12 @@ async function init() {
   $("samples").onchange = async (e) => {
     if (!e.target.value) return;
     const blob = await (await fetch(`/api/samples/${e.target.value}`)).blob();
-    loadImage(blob, s.samples.find((x) => x.file === e.target.value).example_questions);
+    const smp = s.samples.find((x) => x.file === e.target.value);
+    loadImage(blob, smp.example_questions, { kind: "sample", sample: smp.file, name: smp.file, title: smp.title });
   };
-  $("file").onchange = (e) => { const f = e.target.files[0]; if (f) loadImage(f, []); e.target.value = ""; };
+  $("file").onchange = (e) => { const f = e.target.files[0]; if (f) loadImage(f, [], { kind: "upload", name: f.name }); e.target.value = ""; };
   setupDropAndPaste();
+  setupHistory();
 }
 
 // ---- drag-and-drop and clipboard paste: both go through loadImage, exactly like "Upload image"
@@ -51,7 +55,7 @@ function imageFrom(items) {
   }
   return null;
 }
-function takeImage(f) { $("samples").value = ""; loadImage(f, []); }
+function takeImage(f, kind) { $("samples").value = ""; loadImage(f, [], { kind, name: f.name && f.name !== "image.png" ? f.name : null }); }
 
 function setupDropAndPaste() {
   const stage = $("stage");
@@ -70,7 +74,7 @@ function setupDropAndPaste() {
     e.preventDefault(); clear();
     if ($("tab-ask").hidden) return;
     const f = imageFrom(e.dataTransfer.items) || imageFrom(e.dataTransfer.files);
-    if (f) takeImage(f);
+    if (f) takeImage(f, "drop");
     else setStatus("That file is not an image. Drop a PNG, JPEG, WebP, HEIC or other image file.");
   });
   // Paste anywhere on the Ask tab. Plain text pastes (e.g. into the question box) are left alone.
@@ -78,28 +82,35 @@ function setupDropAndPaste() {
     if ($("tab-ask").hidden) return;
     const f = imageFrom(e.clipboardData?.items);
     if (!f) return;
-    e.preventDefault(); takeImage(f);
+    e.preventDefault(); takeImage(f, "paste");
   });
 }
 
 let extractCtl = null; // AbortController of a running extraction
 
 // Picking an image only previews it; the "Extract graph" button starts the model.
-function loadImage(blob, examples) {
-  if (health && blob.size > health.max_upload_mb * 1024 * 1024) { setStatus(`File is larger than ${health.max_upload_mb} MB.`); return; }
+function showImage(blob) {
   if (extractCtl) extractCtl.abort();
   imageBlob = blob; graph = null; evidence.clear(); answerNodes.clear();
   $("img").onerror = () => { $("img").removeAttribute("src"); $("empty").hidden = false; $("empty").textContent = "Your browser cannot preview this format; the graph can still be extracted."; };
+  if ($("img").src.startsWith("blob:")) URL.revokeObjectURL($("img").src);
   $("img").src = URL.createObjectURL(blob); $("empty").hidden = true;
-  $("rawbox").hidden = true; $("progress").hidden = true;
+  $("rawbox").hidden = true; $("progress").hidden = true; $("histOffer").hidden = true; $("histBanner").hidden = true;
   ocrLines = null; if (askCtl) askCtl.abort(); buildPipes(); buildMain(); refs = []; focus = null;
   $("exAnswer").innerHTML = `<p class="hint">Extract the graph, then ask a question.</p>`; $("exRefs").innerHTML = "";
+}
+
+function loadImage(blob, examples, meta = {}) {
+  if (health && blob.size > health.max_upload_mb * 1024 * 1024) { setStatus(`File is larger than ${health.max_upload_mb} MB.`); return; }
+  showImage(blob);
+  cur = { diagramId: null, questionId: null, kind: meta.kind || "upload", name: meta.name || null, sample: meta.sample || null, title: meta.title || null, hash: null, pending: null };
   renderGraph();
   curatedQs = examples || [];
   setChips(curatedQs, curatedQs.length ? "Try:" : "");
   $("extractBtn").disabled = false; $("extractBtn").textContent = "Extract graph";
   $("extractHint").textContent = health && health.extractor_is_ai ? "Runs the vision-language model (≈20–90 s on a laptop; dense diagrams with many boxes can take several minutes)." : "Uses the bundled ground-truth graph (no model loaded).";
   setStatus("");
+  offerFromHistory(blob);
 }
 
 // ---- progress bar driven by real server events (NDJSON stream from /api/extract_stream)
@@ -178,6 +189,7 @@ async function extractGraph() {
   setStatus("Review the entities and arrows, fix any mistakes, then ask a question.");
   renderGraph();
   refreshSuggestions();
+  recordDiagram((performance.now() - progT0) / 1000);
 }
 $("extractBtn").onclick = extractGraph;
 
@@ -262,6 +274,8 @@ function markEdited() {
   if (!graph.source.includes("user-edited")) graph.source += " + user-edited";
   evidence.clear(); answerNodes.clear(); buildPipes(); renderGraph();
   refreshSuggestions();
+  $("histBanner").hidden = true; // an edited snapshot becomes the diagram's current graph
+  saveEditedGraph();
 }
 
 $("addEdge").onclick = () => {
@@ -465,7 +479,7 @@ const QSTAT = {
 function onPipeEvent(ev) {
   const k = ev.pipeline;
   if (!k || !PIPES[k]) return;
-  if ("result" in ev) { stopPipeTimer(k); renderResult(k, ev.result); return; }
+  if ("result" in ev) { stopPipeTimer(k); renderResult(k, ev.result); recordResult(k, ev.result); return; }
   startPipeTimer(k);
   setStage(k, ev.stage, ev.state);
   if (ev.state === "error") { plog(k, `⚠ ${esc(ev.stage)}: ${esc(ev.detail || "error")}`, "err"); return; }
@@ -564,7 +578,8 @@ async function ask() {
   const q = $("q").value.trim();
   if (!q) return;
   if (!graph) { setStatus(imageBlob ? "Click “Extract graph” first, then ask." : "Choose an image and extract its graph first."); return; }
-  lastAsk = { q, ch: choicesList() };
+  lastAsk = { q, ch: choicesList(), graph: structuredClone(graph) };
+  $("histBanner").hidden = true;
   clearFocus();
   $("exAnswer").innerHTML = `<p class="hint">Working on it… (≈20–60 s on a laptop)</p>`; $("exRefs").innerHTML = "";
   $("askBtn").disabled = true; $("compareBtn").disabled = true;
@@ -576,7 +591,10 @@ $("askForm").onsubmit = (e) => { e.preventDefault(); ask(); };
 $("compareBtn").onclick = async () => {
   if (!lastAsk || !graph) { setStatus("Ask a question first."); return; }
   $("compareBox").open = true; $("compareBtn").disabled = true; $("askBtn").disabled = true;
+  compareRun = {};
   await runPipelines(["E3", "E2", "E1"], lastAsk.q, lastAsk.ch);
+  const got = compareRun; compareRun = null;
+  if (cur.questionId && Object.keys(got).length) SLHistory.updateQuestion(cur.questionId, { compare: got }).catch(histError);
   $("compareBtn").disabled = false; $("askBtn").disabled = false;
 };
 
@@ -646,6 +664,7 @@ function resetQuiz() {
   quiz = null;
   if (!$("quizBtn")) return;
   $("quizBody").innerHTML = "";
+  $("quizSave").hidden = true;
   $("quizNew").hidden = true;
   $("quizBtn").disabled = !(graph && graph.edges && graph.edges.length);
   $("quizHint").textContent = !graph ? "Extract the graph first. If an arrow is wrong, fix it: the quiz follows the graph."
@@ -666,6 +685,7 @@ function animateArrows(arrows, text) {
 }
 async function makeQuiz(seed) {
   quizSeed = seed;
+  $("quizSave").hidden = true; // a new quiz replaces the attempt; it is not kept unless saved as notes
   $("quizBtn").disabled = true;
   $("quizBody").innerHTML = '<p class="hint">Building questions from the graph…</p>';
   try {
@@ -673,7 +693,7 @@ async function makeQuiz(seed) {
       body: JSON.stringify({ graph, n: 6, seed }) });
     if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
     const q = await r.json();
-    quiz = { items: q.items, i: 0, score: 0, answered: false };
+    quiz = { items: q.items, i: 0, score: 0, answered: false, answers: q.items.map(() => null) };
     $("quizNew").hidden = false;
     if (!q.items.length) { $("quizBody").innerHTML = '<p class="hint">This graph is too small for a quiz (it needs a few connected parts).</p>'; return; }
     showQuizItem();
@@ -695,6 +715,8 @@ function showQuizItem() {
 function answerQuiz(k) {
   if (quiz.answered) return;
   quiz.answered = true;
+  quiz.answers[quiz.i] = k;
+  $("quizSave").hidden = false;
   const it = quiz.items[quiz.i], ok = k === it.answer;
   if (ok) quiz.score++;
   $("qzscore").textContent = `Score ${quiz.score}`;
@@ -718,6 +740,239 @@ function answerQuiz(k) {
 $("quizBtn").onclick = () => makeQuiz(quizSeed);
 $("quizNew").onclick = () => makeQuiz(quizSeed + 1);
 resetQuiz();
+
+// ------------------------------------------------------------------ session history (docs/specs/session_history.md)
+// Kept only in this browser (history.js); cleared when the browser closes. Restoring calls no model.
+let compareRun = null;      // results of a running "Compare with plain AI", saved with the question
+let editTimer = null;
+const appVersion = () => (health?.version ? `StudyLens ${health.version}` : "StudyLens");
+const noteMeta = () => ({ app_version: appVersion(), extractor: health?.extractor, graph_source: graph?.source });
+const when = (t) => new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+function histError(e) { console.warn("history:", e); setStatus("History could not be saved (" + (e?.message || e) + "); the app keeps working."); }
+
+async function sha256(blob) {
+  try { return [...new Uint8Array(await crypto.subtle.digest("SHA-256", await blob.arrayBuffer()))].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+  catch { return null; } // crypto.subtle needs a secure context (https or localhost)
+}
+
+// "You worked on this image before": offered, never automatic (spec §5.4)
+async function offerFromHistory(blob) {
+  const hash = await sha256(blob);
+  if (imageBlob !== blob) return; // another image was loaded meanwhile
+  cur.hash = hash;
+  const d = await SLHistory.findByHash(hash).catch(() => null);
+  if (!d || imageBlob !== blob) return;
+  const box = $("histOffer");
+  box.innerHTML = `<span>You worked on this image before (${esc(when(d.created))}, ${d.n_questions} question${d.n_questions === 1 ? "" : "s"}).</span>
+    <button type="button" id="hoOpen">Open it</button><button type="button" id="hoAgain" class="secondary">Extract again</button>`;
+  box.hidden = false;
+  $("hoOpen").onclick = () => openDiagram(d.id);
+  $("hoAgain").onclick = () => { box.hidden = true; extractGraph(); };
+}
+
+function diagramTitle(g) {
+  const t = (g.texts || []).find((x) => x.role === "title")?.text;
+  if (t && t.trim()) return t.trim().slice(0, 80);
+  if (cur.title) return cur.title;
+  if (cur.name) return cur.name.replace(/\.[a-z0-9]+$/i, "");
+  return cur.kind === "paste" ? "Pasted image" : cur.kind === "drop" ? "Dropped image" : "Uploaded image";
+}
+
+function recordDiagram(extractS) {
+  const blob = imageBlob, g = structuredClone(graph), meta = { ...cur };
+  cur.pending = (async () => {
+    const hash = meta.hash || await sha256(blob);
+    const { id, evicted } = await SLHistory.addDiagram({
+      hash, title: diagramTitle(g), source_kind: meta.kind, sample_file: meta.sample,
+      image: meta.kind === "sample" ? null : blob, image_type: blob.type || "", thumb: await SLNotes.thumbnail(blob),
+      graph_extracted: g, graph: g, ocr_lines: ocrLines, extract_s: Math.round(extractS * 10) / 10,
+      examples: curatedQs, app_version: appVersion(),
+    });
+    if (imageBlob === blob) { cur.diagramId = id; cur.hash = hash; $("notesRow").hidden = false; }
+    if (evicted.length) setStatus(`Removed the oldest diagram from history (limit ${SLHistory.limits.MAX_DIAGRAMS}): ${evicted.join(", ")}`);
+    refreshHistory();
+    return id;
+  })().catch((e) => { histError(e); return null; });
+}
+
+function saveEditedGraph() {
+  clearTimeout(editTimer);
+  const g = structuredClone(graph);
+  editTimer = setTimeout(async () => {
+    const id = cur.diagramId || await cur.pending;
+    if (id) SLHistory.updateDiagram(id, { graph: g, edited: true }).then(refreshHistory).catch(histError);
+  }, 500);
+}
+
+async function recordResult(k, r) {
+  if (compareRun && k !== "EX") { if (r) compareRun[k] = r; return; }
+  if (k !== "EX" || !r || r.status === "error" || r.text == null || !lastAsk) return;
+  const id = cur.diagramId || await cur.pending;
+  if (!id) return;
+  try {
+    cur.questionId = await SLHistory.addQuestion({ diagram_id: id, question: lastAsk.q, choices: lastAsk.ch, graph: lastAsk.graph, ex: r, app_version: appVersion() });
+    refreshHistory();
+  } catch (e) { histError(e); }
+}
+
+async function blobOf(d) {
+  if (d.image) return d.image;
+  if (d.sample_file) return (await fetch(`/api/samples/${encodeURIComponent(d.sample_file)}`)).blob();
+  return null;
+}
+
+async function openDiagram(id, { quiet = false } = {}) {
+  const d = await SLHistory.getDiagram(id);
+  if (!d) { setStatus("That diagram is no longer in the history."); refreshHistory(); return null; }
+  const blob = await blobOf(d);
+  if (!blob) { setStatus("The image of this diagram is not available any more."); return null; }
+  showImage(blob);
+  $("samples").value = "";
+  cur = { diagramId: d.id, questionId: null, kind: d.source_kind, name: null, sample: d.sample_file, title: d.title, hash: d.hash, pending: null };
+  graph = structuredClone(d.graph);
+  ocrLines = d.ocr_lines || (graph.texts?.length ? graph.texts.map((t) => ({ text: t.text, box: t.box, score: 1 })) : null);
+  curatedQs = d.examples || [];
+  renderGraph(); refreshSuggestions();
+  $("extractBtn").disabled = false; $("extractBtn").textContent = "Re-extract";
+  $("extractHint").textContent = "Restored from history, not re-extracted. Re-extract runs the model again.";
+  $("notesRow").hidden = false;
+  setStatus(`Restored “${d.title}” from history (${when(d.created)}).`);
+  closeDrawer();
+  if (!quiet) window.scrollTo({ top: 0, behavior: "smooth" });
+  return d;
+}
+
+async function openQuestion(qid) {
+  const q = await SLHistory.getQuestion(qid);
+  if (!q) { refreshHistory(); return; }
+  const d = await openDiagram(q.diagram_id, { quiet: true });
+  if (!d) return;
+  graph = structuredClone(q.graph); // the graph the answer was computed from, so its references line up
+  renderGraph();
+  cur.questionId = q.id;
+  lastAsk = { q: q.question, ch: q.choices || [], graph: structuredClone(q.graph) };
+  $("q").value = q.question; $("choices").value = (q.choices || []).join("\n");
+  if (q.compare) { $("compareBox").open = true; buildPipes(); for (const k of ORDER) if (q.compare[k]) renderResult(k, q.compare[k]); }
+  renderExplanation(q.ex);
+  const same = JSON.stringify(q.graph.edges) === JSON.stringify(d.graph.edges) && JSON.stringify(q.graph.nodes) === JSON.stringify(d.graph.nodes);
+  const b = $("histBanner");
+  b.innerHTML = `<span><b>From your history</b> · asked ${esc(when(q.created))} · shown with the graph as it was then${same ? "" : " (it has changed since)"}</span>
+    <button type="button" id="hbAgain">Ask again</button>${same ? "" : '<button type="button" id="hbUse" class="secondary">Use this graph</button>'}`;
+  b.hidden = false;
+  $("hbAgain").onclick = async () => {
+    const dd = await SLHistory.getDiagram(d.id);
+    if (dd) { graph = structuredClone(dd.graph); renderGraph(); }
+    b.hidden = true; ask();
+  };
+  if (!same) $("hbUse").onclick = async () => {
+    await SLHistory.updateDiagram(d.id, { graph: structuredClone(q.graph), edited: true }).catch(histError);
+    $("hbUse").remove(); setStatus("This graph is now the diagram's current graph."); refreshHistory();
+  };
+  setStatus(`Restored a question from history (${when(q.created)}); no model was called.`);
+  $("answerPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function saveDiagramNotes(id, fmt) {
+  try {
+    const d = await SLHistory.getDiagram(id);
+    if (!d) return;
+    const doc = await SLNotes.diagramDoc(d, await SLHistory.questionsOf(id), noteMeta(), await blobOf(d));
+    if (fmt === "pdf") SLNotes.printPDF(doc); else SLNotes.downloadMarkdown(doc);
+  } catch (e) { setStatus("Could not make the notes: " + (e?.message || e)); }
+}
+
+async function saveQuizNotes(fmt) {
+  if (!quiz) return;
+  const d = cur.diagramId ? await SLHistory.getDiagram(cur.diagramId).catch(() => null) : null;
+  const doc = await SLNotes.quizDoc(quiz, { title: d?.title || (graph ? diagramTitle(graph) : "Diagram") }, noteMeta(), imageBlob);
+  if (fmt === "pdf") SLNotes.printPDF(doc); else SLNotes.downloadMarkdown(doc);
+}
+
+// ---- the drawer
+const expanded = new Set();
+let thumbURLs = [];
+function openDrawer() { $("histDrawer").hidden = false; $("histBtn").setAttribute("aria-expanded", "true"); renderDrawer(); $("histClose").focus(); }
+function closeDrawer() { $("histDrawer").hidden = true; $("histBtn").setAttribute("aria-expanded", "false"); }
+
+async function refreshHistory() {
+  try {
+    const c = await SLHistory.counts();
+    $("histCount").textContent = c.diagrams;
+    if (!$("histDrawer").hidden) renderDrawer();
+  } catch (e) { console.warn(e); }
+}
+
+async function renderDrawer() {
+  const list = $("histList");
+  const ds = await SLHistory.listDiagrams();
+  thumbURLs.forEach((u) => URL.revokeObjectURL(u)); thumbURLs = [];
+  if (!ds.length) { list.innerHTML = `<p class="hint">Nothing yet. Diagrams appear here after “Extract graph”, with every question you ask about them.</p>`; }
+  else {
+    const rows = [];
+    for (const d of ds) {
+      const th = d.thumb ? URL.createObjectURL(d.thumb) : null;
+      if (th) thumbURLs.push(th);
+      let qs = "";
+      if (expanded.has(d.id)) {
+        const qq = await SLHistory.questionsOf(d.id);
+        qs = `<ul class="hq">${qq.length ? qq.map((q) => `<li><button type="button" class="hqopen" data-q="${q.id}" title="${esc(q.question)}"><span class="hqtext">${esc(q.question)}</span>${q.ex?.query?.status === "answered" ? '<span class="htag ok">computed</span>' : ""}${q.compare ? '<span class="htag">compared</span>' : ""}<span class="htime">${esc(when(q.created))}</span></button><button type="button" class="hdel" data-delq="${q.id}" title="Delete this question" aria-label="Delete this question">✕</button></li>`).join("")
+          : '<li class="hint">No questions asked yet.</li>'}</ul>`;
+      }
+      const n = d.graph?.nodes?.length || 0, m = d.graph?.edges?.length || 0;
+      rows.push(`<div class="hd${d.id === cur.diagramId ? " current" : ""}">
+        <div class="hdrow">
+          <button type="button" class="hdopen" data-d="${d.id}" title="Open this diagram">
+            ${th ? `<img src="${th}" alt="">` : '<span class="nothumb">no preview</span>'}
+            <span class="hdtext"><b>${esc(d.title)}</b><span class="hint">${esc(when(d.created))} · ${n} parts · ${m} arrows · ${d.n_questions} question${d.n_questions === 1 ? "" : "s"}${d.edited ? ' · <span class="htag warn">edited</span>' : ""}</span></span>
+          </button>
+          <button type="button" class="hdel" data-deld="${d.id}" title="Delete this diagram and its questions" aria-label="Delete this diagram">✕</button>
+        </div>
+        <div class="hdact">
+          <button type="button" class="linkbtn" data-exp="${d.id}" aria-expanded="${expanded.has(d.id)}">${expanded.has(d.id) ? "▾ Hide questions" : "▸ Questions"}</button>
+          <span class="hint">Save notes:</span><button type="button" class="linkbtn" data-md="${d.id}">Markdown</button><button type="button" class="linkbtn" data-pdf="${d.id}">PDF</button>
+        </div>${qs}</div>`);
+    }
+    list.innerHTML = rows.join("");
+  }
+  list.querySelectorAll("[data-d]").forEach((b) => (b.onclick = () => openDiagram(b.dataset.d)));
+  list.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => openQuestion(b.dataset.q)));
+  list.querySelectorAll("[data-exp]").forEach((b) => (b.onclick = () => { const id = b.dataset.exp; expanded.has(id) ? expanded.delete(id) : expanded.add(id); renderDrawer(); }));
+  list.querySelectorAll("[data-md]").forEach((b) => (b.onclick = () => saveDiagramNotes(b.dataset.md, "md")));
+  list.querySelectorAll("[data-pdf]").forEach((b) => (b.onclick = () => saveDiagramNotes(b.dataset.pdf, "pdf")));
+  list.querySelectorAll("[data-deld]").forEach((b) => (b.onclick = async () => {
+    const d = ds.find((x) => x.id === b.dataset.deld);
+    if (!confirm(`Delete “${d.title}” and its ${d.n_questions} question(s) from the history?`)) return;
+    await SLHistory.remove(d.id);
+    if (cur.diagramId === d.id) { cur.diagramId = null; cur.questionId = null; $("notesRow").hidden = true; }
+    refreshHistory(); renderDrawer();
+  }));
+  list.querySelectorAll("[data-delq]").forEach((b) => (b.onclick = async () => {
+    if (!confirm("Delete this question from the history?")) return;
+    await SLHistory.removeQuestion(b.dataset.delq);
+    if (cur.questionId === b.dataset.delq) cur.questionId = null;
+    refreshHistory(); renderDrawer();
+  }));
+  $("histMem").hidden = !SLHistory.inMemory();
+}
+
+function setupHistory() {
+  $("histBtn").onclick = () => ($("histDrawer").hidden ? openDrawer() : closeDrawer());
+  $("histClose").onclick = closeDrawer;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("histDrawer").hidden) closeDrawer(); });
+  $("histClear").onclick = async () => {
+    const c = await SLHistory.counts();
+    if (!c.diagrams) return;
+    if (!confirm(`Delete the whole history: ${c.diagrams} diagram(s) and ${c.questions} question(s)?`)) return;
+    await SLHistory.clear();
+    cur.diagramId = null; cur.questionId = null; $("notesRow").hidden = true; expanded.clear();
+    refreshHistory(); renderDrawer();
+  };
+  $("notesMd").onclick = () => cur.diagramId && saveDiagramNotes(cur.diagramId, "md");
+  $("notesPdf").onclick = () => cur.diagramId && saveDiagramNotes(cur.diagramId, "pdf");
+  $("quizMd").onclick = () => saveQuizNotes("md");
+  $("quizPdf").onclick = () => saveQuizNotes("pdf");
+  SLHistory.ready.then(refreshHistory).catch(console.warn);
+}
 
 // ------------------------------------------------------------------ evaluation tab
 let runsLoaded = false;

@@ -191,3 +191,17 @@ def test_extract_stream_reports_progress_and_errors(monkeypatch):
 def test_extract_stream_rejects_bad_upload():
     r = client.post("/api/extract_stream", files={"file": ("x.png", b"not an image", "image/png")})
     assert r.status_code == 400
+
+
+def test_health_reports_app_version_for_notes_header():
+    # the front end prints "StudyLens <version>" in saved notes (docs/specs/session_history.md §5.6)
+    h = client.get("/api/health").json()
+    assert h["version"] == app.version and h["version"]
+
+
+def test_static_history_and_notes_scripts_are_served_before_app():
+    html = client.get("/").text
+    i_hist, i_notes, i_app = (html.index(f"/static/{n}.js") for n in ("history", "notes", "app"))
+    assert i_hist < i_notes < i_app
+    for n in ("history", "notes"):
+        assert client.get(f"/static/{n}.js").status_code == 200

@@ -1,6 +1,6 @@
 # Spec: Session history
 
-Status: **decided, in build** · Owner: Krish Patel · Area: front end (`studylens/static/`) · Server changes: one
+Status: **built** (v0.4.0) · Owner: Krish Patel · Area: front end (`studylens/static/`) · Server changes: one
 additive field (`version`) in `GET /api/health`, for the notes header
 
 ## 1. Problem
@@ -262,8 +262,9 @@ that a restore can set the image and graph without resetting them.
     quiz-related is written to IndexedDB.
 
 **Tests:**
-- There's no JavaScript test framework in the repo. Add a Playwright script `scripts/check_history.py`, run
-  against `EXTRACTOR_BACKEND=annotation` on the bundled samples (no GPU), covering criteria 1–6.
+- There's no JavaScript test framework in the repo. `scripts/check_history.py` (Playwright + Chrome) covers
+  criteria 1–7 and 9–11. It needs a server **with the model**, because only real explanations are recorded
+  (the annotation backend writes none). `pytest` covers criterion 8 (the `version` field and script order).
 - Unit-test the storage module's eviction and hash lookup through the same script, using `page.evaluate`.
 
 ## 9. Decisions (were open questions)

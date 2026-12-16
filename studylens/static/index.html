@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StudyLens</title>
-<link rel="stylesheet" href="/static/style.css?v=0.5.3">
+<link rel="stylesheet" href="/static/style.css?v=0.6.0">
 </head>
 <body>
 <header>
@@ -13,8 +13,19 @@
     <button class="tab active" data-tab="ask">Ask</button>
     <button class="tab" data-tab="eval">Evaluation</button>
   </nav>
+  <button type="button" id="histBtn" class="histbtn" aria-controls="histDrawer" aria-expanded="false">History <span id="histCount" class="histcount">0</span></button>
   <span id="backend" class="badge">checking backend…</span>
 </header>
+
+<aside id="histDrawer" class="drawer" hidden role="dialog" aria-label="Session history">
+  <div class="drawerhead"><h2>Session history</h2><button type="button" id="histClose" class="linkbtn" aria-label="Close history">✕</button></div>
+  <div id="histList" class="drawerbody"></div>
+  <div class="drawerfoot">
+    <button type="button" id="histClear" class="secondary">Clear history</button>
+    <p class="hint">Kept only in this browser, never on the server, and cleared when the browser closes. A browser set to restore your last session may keep it; use “Clear history” on a shared computer.</p>
+    <p class="hint warnline" id="histMem" hidden>This browser does not allow local storage here: the history will be lost when this tab closes.</p>
+  </div>
+</aside>
 
 <main id="tab-ask" class="flow">
   <section class="panel">
@@ -35,6 +46,9 @@
           <button id="extractBtn" type="button" disabled>Extract graph</button>
           <span class="hint" id="extractHint">Choose an image first.</span>
         </div>
+        <div id="histOffer" class="histoffer" hidden></div>
+        <div class="row small" id="notesRow" hidden><span class="hint">Save notes for this diagram and its questions:</span>
+          <button type="button" id="notesMd" class="secondary">Markdown</button><button type="button" id="notesPdf" class="secondary">PDF</button></div>
         <div id="progress" hidden role="status" aria-live="polite">
           <div class="ptrack"><div class="pfill" id="pfill"></div></div>
           <div class="pmeta"><span id="plabel"></span><span id="ptime"></span></div>
@@ -78,6 +92,7 @@
         <div class="pipe" id="pipe-EX-wrap"><div id="pipes-main"></div></div>
       </div>
       <div>
+        <div id="histBanner" class="histbanner" hidden></div>
         <div id="exAnswer" class="exanswer"><p class="hint">Extract the graph, then ask a question. The answer explains the diagram and cites its parts; click a reference to see it on the image.</p></div>
         <div id="exRefs"></div>
       </div>
@@ -94,6 +109,8 @@
     <h2>4 · Quiz yourself <small>the answer key is computed from the graph, never by the model</small></h2>
     <div class="row"><button type="button" id="quizBtn" disabled>Make a quiz</button>
       <button type="button" id="quizNew" class="secondary" hidden>New quiz</button>
+      <span id="quizSave" class="quizsave" hidden><span class="hint">Save quiz as notes:</span>
+        <button type="button" id="quizMd" class="secondary">Markdown</button><button type="button" id="quizPdf" class="secondary">PDF</button></span>
       <span class="hint" id="quizHint">Extract the graph first. If an arrow is wrong, fix it: the quiz follows the graph.</span></div>
     <div id="quizBody"></div>
   </section>
@@ -105,6 +122,8 @@
     <div id="evalBody"><p class="hint">Loading…</p></div>
   </section>
 </main>
-<script src="/static/app.js?v=0.5.3"></script>
+<script src="/static/history.js?v=0.6.0"></script>
+<script src="/static/notes.js?v=0.6.0"></script>
+<script src="/static/app.js?v=0.6.0"></script>
 </body>
 </html>

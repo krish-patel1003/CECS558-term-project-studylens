@@ -57,7 +57,7 @@ _LIMIT = settings.max_upload_mb * 1024 * 1024
 # to the upload limit so accepted uploads stay in memory only (see README "Data handling").
 MultiPartParser.max_file_size = _LIMIT + 1
 
-app = FastAPI(title="StudyLens", version="0.3.0")
+app = FastAPI(title="StudyLens", version="0.4.0")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
@@ -93,6 +93,7 @@ def health():
     ext = get_extractor(settings.extractor_backend)
     return {
         "status": "ok",
+        "version": app.version,
         "extractor": ext.name,
         "extractor_is_ai": ext.is_ai,
         "adapter_path": getattr(ext, "adapter_path", "") or None,

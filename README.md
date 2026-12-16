@@ -255,7 +255,10 @@ Results and their interpretation: [`docs/evaluation.md`](docs/evaluation.md).
   in memory**. Starlette's spool-to-disk threshold is raised to the upload limit and oversized
   requests are refused before parsing. Images sent to the OCR worker go over a pipe, not via files.
   Nothing is retained after the request; the server is stateless.
-* The extracted graph and OCR lines live only in the browser tab and disappear on reload.
+* The extracted graph and OCR lines live only in the browser. The **session history** (images, graphs,
+  questions and answers, see [`docs/specs/session_history.md`](docs/specs/session_history.md)) is kept in this
+  browser's IndexedDB, never sent to or stored on the server, and cleared when the browser closes or with
+  "Clear history". Notes (Markdown/PDF) are built in the browser.
 * No accounts, analytics, database or logs of uploaded content.
 * No credentials are stored in the repository; `.env` is git-ignored.
 
