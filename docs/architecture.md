@@ -67,6 +67,11 @@
    no distractor may): one-arrow items with `graph_qa.execute`, reasoning items by recomputing the set of
    correct answers; the tests check both against a brute-force oracle. After an answer, the arrows that
    prove it are animated on the diagram. No AI.
+   **Question style** (`studylens/quiz_style.py`): the title, labels and shape of the graph decide whether it
+   is a food web, a cycle, a process or a system (the student can override it). The style changes only the
+   wording ("Which organism eats X?", "Which stage comes right after X?", "single point of failure") and adds
+   concept questions for that kind of diagram (food web: which organism would run out of food; cycle: is it a
+   closed cycle, how many stages); every key is still computed from the graph.
 6. **Compare with plain AI** (on demand; pipelines E1, E2 and E3 in `studylens/pipelines.py`):
    * **E1:** PaddleOCR text → Qwen, text only.
    * **E2:** image → Qwen.

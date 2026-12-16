@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StudyLens</title>
-<link rel="stylesheet" href="/static/style.css?v=0.6.0">
+<link rel="stylesheet" href="/static/style.css?v=0.6.1">
 </head>
 <body>
 <header>
@@ -109,9 +109,15 @@
     <h2>4 · Quiz yourself <small>the answer key is computed from the graph, never by the model</small></h2>
     <div class="row"><button type="button" id="quizBtn" disabled>Make a quiz</button>
       <button type="button" id="quizNew" class="secondary" hidden>New quiz</button>
+      <label class="hint quizstyle">Question style
+        <select id="quizStyle" title="How the questions are worded. Auto detects it from the title, the labels and the shape of the graph.">
+          <option value="auto">Auto</option><option value="food_web">Food web</option><option value="cycle">Cycle</option>
+          <option value="process">Process / pipeline</option><option value="system">System / architecture</option><option value="generic">Generic</option>
+        </select></label>
       <span id="quizSave" class="quizsave" hidden><span class="hint">Save quiz as notes:</span>
         <button type="button" id="quizMd" class="secondary">Markdown</button><button type="button" id="quizPdf" class="secondary">PDF</button></span>
       <span class="hint" id="quizHint">Extract the graph first. If an arrow is wrong, fix it: the quiz follows the graph.</span></div>
+    <p class="hint" id="quizStyleWhy" hidden></p>
     <div id="quizBody"></div>
   </section>
 </main>
@@ -122,8 +128,8 @@
     <div id="evalBody"><p class="hint">Loading…</p></div>
   </section>
 </main>
-<script src="/static/history.js?v=0.6.0"></script>
-<script src="/static/notes.js?v=0.6.0"></script>
-<script src="/static/app.js?v=0.6.0"></script>
+<script src="/static/history.js?v=0.6.1"></script>
+<script src="/static/notes.js?v=0.6.1"></script>
+<script src="/static/app.js?v=0.6.1"></script>
 </body>
 </html>

@@ -665,6 +665,7 @@ function resetQuiz() {
   if (!$("quizBtn")) return;
   $("quizBody").innerHTML = "";
   $("quizSave").hidden = true;
+  $("quizStyleWhy").hidden = true;
   $("quizNew").hidden = true;
   $("quizBtn").disabled = !(graph && graph.edges && graph.edges.length);
   $("quizHint").textContent = !graph ? "Extract the graph first. If an arrow is wrong, fix it: the quiz follows the graph."
@@ -690,10 +691,12 @@ async function makeQuiz(seed) {
   $("quizBody").innerHTML = '<p class="hint">Building questions from the graph…</p>';
   try {
     const r = await fetch("/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ graph, n: 6, seed }) });
+      body: JSON.stringify({ graph, n: 6, seed, style: $("quizStyle").value }) });
     if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
     const q = await r.json();
-    quiz = { items: q.items, i: 0, score: 0, answered: false, answers: q.items.map(() => null) };
+    quiz = { items: q.items, i: 0, score: 0, answered: false, answers: q.items.map(() => null), style: q.style_name };
+    $("quizStyleWhy").textContent = `Question style: ${q.style_name}${$("quizStyle").value === "auto" ? ` (detected: ${q.style_reason})` : ""}. Wording only: every answer is still computed from the graph.`;
+    $("quizStyleWhy").hidden = false;
     $("quizNew").hidden = false;
     if (!q.items.length) { $("quizBody").innerHTML = '<p class="hint">This graph is too small for a quiz (it needs a few connected parts).</p>'; return; }
     showQuizItem();
@@ -739,6 +742,7 @@ function answerQuiz(k) {
 }
 $("quizBtn").onclick = () => makeQuiz(quizSeed);
 $("quizNew").onclick = () => makeQuiz(quizSeed + 1);
+$("quizStyle").onchange = () => { if (quiz) makeQuiz(quizSeed); };
 resetQuiz();
 
 // ------------------------------------------------------------------ session history (docs/specs/session_history.md)
@@ -884,7 +888,7 @@ async function saveDiagramNotes(id, fmt) {
 async function saveQuizNotes(fmt) {
   if (!quiz) return;
   const d = cur.diagramId ? await SLHistory.getDiagram(cur.diagramId).catch(() => null) : null;
-  const doc = await SLNotes.quizDoc(quiz, { title: d?.title || (graph ? diagramTitle(graph) : "Diagram") }, noteMeta(), imageBlob);
+  const doc = await SLNotes.quizDoc(quiz, { title: d?.title || (graph ? diagramTitle(graph) : "Diagram") }, { ...noteMeta(), quiz_style: quiz.style }, imageBlob);
   if (fmt === "pdf") SLNotes.printPDF(doc); else SLNotes.downloadMarkdown(doc);
 }
 

@@ -42,6 +42,7 @@ const SLNotes = (() => {
         ["App version", meta.app_version],
         ["Extractor", meta.extractor],
         ["Graph source", meta.graph_source],
+        ["Question style", meta.quiz_style],
         ["Saved", stamp()],
       ].filter(([, v]) => v) },
     ];

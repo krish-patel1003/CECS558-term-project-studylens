@@ -204,3 +204,5 @@ ul.hq li { padding:0; align-items:center; }
 .histoffer span, .histbanner span { flex:1; min-width:200px; }
 .quizsave { display:inline-flex; gap:6px; align-items:center; }
 @media (max-width: 640px) { .drawer { width:100vw; } }
+.quizstyle { display:inline-flex; gap:6px; align-items:center; }
+.quizstyle select { padding:4px 6px; }

@@ -16,6 +16,12 @@ Reasoning question types (asked first: they need more than one arrow)
   mc  not_upstream  "Which of these does NOT lead to X, directly or through other parts?"
   mc  hub           "Which part receives arrows from the most parts?" / "... sends arrows to the most parts?"
 
+Concept question types for one diagram style (studylens/quiz_style.py; all wording depends on the style)
+  mc  starve        food web: "If X disappeared, which organism would run out of food?"
+  mc  starve_count  food web: "... how many organisms would run out of food?"
+  tf  is_cycle      cycle / process: "This diagram is a closed cycle ..."
+  mc  cycle_len     cycle: "How many stages make up one full cycle?"
+
 One-arrow question types (fill the quiz when the graph is too small for the above)
   mc  successors    "Which part does an arrow from X point to?"
   mc  predecessors  "Which part has an arrow pointing to X?"
@@ -39,6 +45,7 @@ from typing import Any
 
 import networkx as nx
 
+from . import quiz_style
 from .graph_qa import _ev, execute
 from .schema import DiagramGraph, Edge
 
@@ -127,7 +134,7 @@ def candidates(graph: DiagramGraph, rng: random.Random) -> list[dict]:
 
 
 # ------------------------------------------------------------------ reasoning templates
-REASONING_OPS = ("what_if", "what_if_count", "what_if_tf", "bottleneck", "fill_gap", "order", "path_len", "loop", "not_upstream", "hub_in", "hub_out")
+REASONING_OPS = ("starve", "starve_count", "is_cycle", "cycle_len", "what_if", "what_if_count", "what_if_tf", "bottleneck", "fill_gap", "order", "path_len", "loop", "not_upstream", "hub_in", "hub_out")
 
 
 def _without(G: nx.DiGraph, x: str) -> nx.DiGraph:
@@ -324,10 +331,69 @@ def reasoning_candidates(graph: DiagramGraph, rng: random.Random) -> list[dict]:
     return [i for i in items if i is not None]
 
 
+def _starving(G: nx.DiGraph, x: str) -> set[str]:
+    """Food web: organisms that get energy from a producer now, but from none once x is gone (x excluded).
+    Producers are the parts nothing points to (they make their own food)."""
+    prod = {v for v in G if G.in_degree(v) == 0}
+    fed = set().union(*(nx.descendants(G, p) for p in prod)) - prod if prod else set()
+    H = _without(G, x)
+    still = set().union(*(nx.descendants(H, p) for p in prod - {x})) if prod - {x} else set()
+    return fed - still - {x}
+
+
+def style_candidates(graph: DiagramGraph, style: str, rng: random.Random) -> list[dict]:
+    G = graph.to_networkx()
+    pool = [n for n in _labelled(graph) if n in G]
+    P = set(pool)
+    L = graph.label_of
+    items: list[dict | None] = []
+    if style == "food_web" and nx.is_directed_acyclic_graph(G):
+        for x in pool:
+            gone = _starving(G, x)
+            if not gone:
+                continue
+            fine = [v for v in pool if v != x and v not in gone]
+            names = ", ".join(L(v) for v in sorted(gone, key=L))
+            if gone & P:
+                c = rng.choice(sorted(gone & P))
+                route = next((nx.shortest_path(G, p, c) for p in sorted(G) if G.in_degree(p) == 0 and nx.has_path(G, p, c)), [])
+                items.append(_rmc(graph, rng, "starve", "", c, _near(G, c, [], set(), fine, rng), {"op": "starve", "x": x, "y": None},
+                                  f"Without {L(x)}, no food chain from a producer reaches: {names}.", _path_edges(graph, route)))
+            n = len(gone)
+            nums = [n] + [v for v in (n + 1, n - 1, n + 2, n + 3) if v >= 0 and v != n]
+            items.append(_rmc(graph, rng, "starve_count", "", n, nums[1:], {"op": "starve_count", "x": x, "y": None},
+                              f"Without {L(x)}, no food chain from a producer reaches: {names} ({n}).",
+                              _edges_of(graph, lambda e, x=x: e.source == x), labels={v: str(v) for v in nums}))
+    if style in ("cycle", "process") and G.number_of_nodes() >= 3:
+        closed = nx.is_strongly_connected(G)
+        cyc = next(iter(nx.simple_cycles(G)), None)
+        items.append({"kind": "tf", "template": "is_cycle", "options": ["True", "False"], "option_nodes": [], "question": "",
+                      "answer": 0 if closed else 1, "check": {"op": "is_cycle", "x": None, "y": None},
+                      "explanation": ("Yes: from every part the arrows lead back to it." if closed
+                                      else "No: some parts cannot be returned to by following the arrows."),
+                      "evidence": _path_edges(graph, cyc + [cyc[0]]) if closed and cyc else []})
+    if style == "cycle" and quiz_style.is_closed_cycle(G):
+        n = G.number_of_nodes()
+        nums = [n, n - 1, n + 1, n + 2] if n > 3 else [n, n + 1, n + 2, n + 3]
+        cyc = next(iter(nx.simple_cycles(G)))
+        items.append(_rmc(graph, rng, "cycle_len", "", n, nums[1:], {"op": "cycle_len", "x": None, "y": None},
+                          f"One full cycle: {' → '.join(L(v) for v in cyc + [cyc[0]])} ({n} stages).",
+                          _path_edges(graph, cyc + [cyc[0]]), labels={v: str(v) for v in nums}))
+    return [i for i in items if i is not None]
+
+
 def _correct_set(item: dict, G: nx.DiGraph) -> set | bool:
     """Every correct answer for a reasoning item, recomputed from the graph (for tf: the truth value)."""
     c = item["check"]
     op, x, y = c["op"], c.get("x"), c.get("y")
+    if op == "starve":
+        return _starving(G, x)
+    if op == "starve_count":
+        return {len(_starving(G, x))}
+    if op == "is_cycle":
+        return nx.is_strongly_connected(G)
+    if op == "cycle_len":
+        return {G.number_of_nodes()} if quiz_style.is_closed_cycle(G) else set()
     if op == "what_if":
         return _cut_off(G, y, x)
     if op == "what_if_count":
@@ -382,18 +448,36 @@ def verify(item: dict, graph: DiagramGraph) -> tuple[bool, Any]:
     return keyed in ans and not (ans & set(others)), r
 
 
-def generate_quiz(graph: DiagramGraph, n: int = 6, seed: int = 0) -> dict:
-    """Up to n verified items, mixing the question types; deterministic for (graph, seed)."""
+def generate_quiz(graph: DiagramGraph, n: int = 6, seed: int = 0, style: str | None = None) -> dict:
+    """Up to n verified items, mixing the question types; deterministic for (graph, seed, style).
+
+    ``style`` (quiz_style.STYLES) sets the wording and the concept questions; None or "auto" detects it."""
     rng = random.Random(seed)
-    pool = reasoning_candidates(graph, rng) + candidates(graph, rng)
+    if style in quiz_style.STYLES:
+        reason = "chosen by you"
+    else:
+        style, reason = quiz_style.detect_style(graph)
+    skip = quiz_style.CLOSED_CYCLE_SKIP if quiz_style.is_closed_cycle(graph.to_networkx()) else set()
+    pool = [it for it in style_candidates(graph, style, rng) + reasoning_candidates(graph, rng) + candidates(graph, rng)
+            if it["template"] not in skip]
+    for it in pool:
+        q = quiz_style.phrase(it, style, graph.label_of)
+        if q:
+            it["question"] = q
+    pool = [it for it in pool if it["question"]]
     rng.shuffle(pool)
     by_t: dict[str, list[dict]] = {}
     for it in pool:
         by_t.setdefault(it["template"], []).append(it)
-    # reasoning questions first; one-arrow questions only fill the quiz when the graph is too small
-    reasoning = ["what_if", "what_if_count", "bottleneck", "fill_gap", "order", "not_upstream", "path_len", "loop", "hub_in", "hub_out", "what_if_tf"]
-    rng.shuffle(reasoning)  # "New quiz" (another seed) leads with different question types
-    order = reasoning + ["path", "successors", "reversed", "predecessors", "sources", "edge", "sinks"]
+    # up to 3 concept questions for this kind of diagram, then the reasoning questions, then one-arrow questions
+    # only to fill small graphs. Shuffled per seed, so "New quiz" leads with different question types.
+    first = list(quiz_style.STYLE_FIRST.get(style, []))
+    rng.shuffle(first)
+    reasoning = [t for t in ["what_if", "what_if_count", "bottleneck", "fill_gap", "order", "not_upstream", "path_len",
+                             "loop", "hub_in", "hub_out", "what_if_tf"] if t not in first[:3]]
+    rng.shuffle(reasoning)
+    order = list(dict.fromkeys(first[:3] + reasoning + first[3:] + ["path", "successors", "reversed", "predecessors",
+                                                                    "sources", "edge", "sinks"]))
     chosen, used_q, rejected = [], set(), 0
     while len(chosen) < n and any(by_t.get(t) for t in order):
         for t in order:
@@ -415,5 +499,6 @@ def generate_quiz(graph: DiagramGraph, n: int = 6, seed: int = 0) -> dict:
                 k = it["option_nodes"][it["answer"]]  # show only the arrow that proves the keyed option
                 keyed_edges = [e for e in r.evidence if k in (e["source"], e["target"])]
             chosen.append({**it, "id": f"q{len(chosen) + 1}", "evidence": keyed_edges, "explanation": r.answer})
-    return {"seed": seed, "n_candidates": len(pool), "rejected": rejected, "items": chosen,
-            "method": "answer key computed by NetworkX (graph_qa.execute); every item re-verified"}
+    return {"seed": seed, "style": style, "style_name": quiz_style.STYLE_NAMES[style], "style_reason": reason,
+            "n_candidates": len(pool), "rejected": rejected, "items": chosen,
+            "method": "answer key computed by NetworkX; every item re-verified"}

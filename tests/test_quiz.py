@@ -92,6 +92,16 @@ def _oracle(it, G):
     paths = lambda a, b: list(nx.all_simple_paths(G, a, b)) if a != b else []  # noqa: E731
     if op == "what_if":  # reachable from y before, and every path from y to it uses x
         return {v for v in G if v not in (x, y) and paths(y, v) and all(x in pth for pth in paths(y, v))}
+    if op in ("starve", "starve_count"):  # fed by some producer before, by none without x (paths avoiding x)
+        prod = [v for v in G if not list(G.predecessors(v))]
+        fed = lambda v, avoid: any(avoid not in pth for p_ in prod if p_ != avoid for pth in paths(p_, v))  # noqa: E731
+        gone = {v for v in G if v not in prod and v != x and fed(v, None) and not fed(v, x)}
+        return gone if op == "starve" else {len(gone)}
+    if op == "is_cycle":
+        return all(u == v or paths(u, v) for u in G for v in G)
+    if op == "cycle_len":
+        cycles = list(nx.simple_cycles(G))
+        return {len(cycles[0])} if len(cycles) == 1 and len(cycles[0]) == G.number_of_nodes() else set()
     if op == "what_if_count":
         return {len({v for v in G if v not in (x, y) and paths(y, v) and all(x in pth for pth in paths(y, v))})}
     if op == "what_if_tf":
@@ -156,3 +166,44 @@ def test_what_if_on_a_known_graph():
     assert all(i["answer"] == 0 for i in tf)  # Fox is still reachable through Mouse
     bn = [i for i in items if i["template"] == "bottleneck" and i["check"]["x"] == "sun" and i["check"]["y"] == "fox"]
     assert all(i["option_nodes"][i["answer"]] == "grass" for i in bn)
+
+
+from studylens.quiz_style import detect_style  # noqa: E402
+
+TITLED = {"Pond food web": "food_web", "Food chain": "food_web", "Ocean food chain": "food_web", "Water cycle": "cycle",
+          "Butterfly life cycle": "cycle", "Cell cycle": "cycle", "CI/CD pipeline": "process", "Compiler stages": "process",
+          "Waterfall model": "process", "Web service architecture": "system", "Home network": "system", "Web request": "system"}
+
+
+@pytest.mark.parametrize("title,expected", sorted(TITLED.items()))
+def test_style_detection(title, expected):
+    g = next(DiagramGraph.from_dict(d["graph"]) for sub in ("synthetic", "counterfactual")
+             for d in json.loads((ROOT / "data" / sub / "manifest.json").read_text())["diagrams"] if d["title"] == title)
+    assert detect_style(g, title)[0] == expected
+    assert detect_style(g, "")[0] == expected  # the labels alone are enough for these
+
+
+def test_nonsense_labels_get_neutral_wording():
+    g = next(g for n, g in GRAPHS if n == "diagram_16.png")
+    assert detect_style(g, "")[0] == "generic"
+
+
+def test_food_web_wording_and_starvation_key():
+    names = ["Grass", "Rabbit", "Mouse", "Fox"]
+    g = DiagramGraph.from_dict({"nodes": [{"id": n.lower(), "label": n} for n in names],
+                                "edges": [{"source": a, "target": b} for a, b in (("grass", "rabbit"), ("grass", "mouse"), ("rabbit", "fox"), ("mouse", "fox"))]})
+    items = [i for s in range(15) for i in generate_quiz(g, n=8, seed=s, style="food_web")["items"]]
+    st = [i for i in items if i["template"] == "starve_count"]
+    assert st and all(i["options"][i["answer"]] == {"grass": "3", "rabbit": "0", "mouse": "0"}.get(i["check"]["x"], "x") for i in st if i["check"]["x"] == "grass")
+    edge_q = [i["question"] for i in items if i["template"] == "edge"]
+    assert all(" eats " in q for q in edge_q)
+    assert any(i["question"].startswith("Which organism is the top predator") for i in items)
+
+
+def test_api_reports_detected_style_and_accepts_override():
+    client = TestClient(app)
+    g = next(g for n, g in GRAPHS if n == "diagram_08.png").to_dict()  # pond food web
+    auto = client.post("/api/quiz", json={"graph": g, "n": 6, "seed": 0}).json()
+    assert auto["style"] == "food_web" and auto["style_reason"]
+    forced = client.post("/api/quiz", json={"graph": g, "n": 6, "seed": 0, "style": "generic"}).json()
+    assert forced["style"] == "generic" and forced["style_reason"] == "chosen by you"

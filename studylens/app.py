@@ -78,6 +78,7 @@ class AskExactRequest(BaseModel):
 class QuizRequest(BaseModel):
     graph: dict
     n: int = Field(6, ge=1, le=20)
+    style: str | None = None  # food_web | cycle | process | system | generic; None/"auto" = detect
     seed: int = 0
 
 
@@ -314,7 +315,7 @@ async def ask(file: UploadFile | None = File(None), question: str = Form(...), g
 def quiz(req: QuizRequest):
     """Practice questions about this diagram. The answer key is computed by NetworkX from the graph (never by
     the model) and every item is re-verified with graph_qa.execute; deterministic for a graph and seed."""
-    return generate_quiz(_parse_graph(req.graph), n=req.n, seed=req.seed)
+    return generate_quiz(_parse_graph(req.graph), n=req.n, seed=req.seed, style=req.style)
 
 
 @app.post("/api/ask_exact")
