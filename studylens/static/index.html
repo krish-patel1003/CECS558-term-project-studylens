@@ -25,11 +25,11 @@
           <label class="btn">Upload image<input type="file" id="file" accept="image/*,.heic,.heif" hidden></label>
           <select id="samples"><option value="">…or pick a bundled sample</option></select>
         </div>
-        <p class="hint" id="limits">Images are processed in memory and not stored on the server.</p>
+        <p class="hint" id="limits">You can also drag an image onto the page or paste it from the clipboard. Images are processed in memory and not stored on the server.</p>
         <div id="stage">
           <img id="img" alt="">
           <svg id="overlay"></svg>
-          <div id="empty">No diagram loaded</div>
+          <div id="empty">No diagram loaded<br><span class="hint">Drop an image here or paste one (Ctrl+V / ⌘V)</span></div>
         </div>
         <div class="row extract-row">
           <button id="extractBtn" type="button" disabled>Extract graph</button>

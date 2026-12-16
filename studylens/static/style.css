@@ -22,7 +22,9 @@ select, input { font:inherit; padding:6px 8px; border:1px solid var(--line); bor
 #stage { position:relative; border:1px dashed var(--line); border-radius:8px; min-height:240px; margin-top:8px; overflow:hidden; background:#fafafa; }
 #img { display:block; max-width:100%; height:auto; }
 #overlay { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-#empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); }
+#empty { position:absolute; inset:0; display:flex; flex-direction:column; gap:4px; align-items:center; justify-content:center; text-align:center; color:var(--muted); }
+#stage.dragover { border:2px dashed var(--accent); background:#eef2ff; }
+#stage.dragover::after { content:"Drop the image to load it"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:600; color:var(--accent); background:#eef2ff; pointer-events:none; z-index:2; }
 .cols { display:grid; grid-template-columns:1fr 1.3fr; gap:12px; }
 ul { list-style:none; padding:0; margin:0; max-height:220px; overflow:auto; }
 li { padding:3px 6px; border-radius:4px; display:flex; justify-content:space-between; gap:6px; font-size:14px; }

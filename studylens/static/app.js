@@ -27,7 +27,7 @@ async function init() {
     const b = $("backend");
     if (health.extractor_is_ai) { b.textContent = `Model: ${health.extractor}`; b.className = "badge ai"; }
     else { b.textContent = "No model loaded: ground-truth annotation fallback (NOT AI)"; b.className = "badge fallback"; }
-    $("limits").textContent = `Any image: ${health.formats.join(", ")} · max ${health.max_upload_mb} MB. Processed in memory, never stored on the server.`;
+    $("limits").textContent = `Upload, drag and drop, or paste (Ctrl+V / ⌘V) an image. Any format: ${health.formats.join(", ")} · max ${health.max_upload_mb} MB. Processed in memory, never stored on the server.`;
   } catch { $("backend").textContent = "backend unreachable"; }
   const s = await (await fetch("/api/samples")).json();
   for (const smp of s.samples) {
@@ -39,6 +39,47 @@ async function init() {
     loadImage(blob, s.samples.find((x) => x.file === e.target.value).example_questions);
   };
   $("file").onchange = (e) => { const f = e.target.files[0]; if (f) loadImage(f, []); e.target.value = ""; };
+  setupDropAndPaste();
+}
+
+// ---- drag-and-drop and clipboard paste: both go through loadImage, exactly like "Upload image"
+const isImageFile = (f) => f && (f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name || ""));
+function imageFrom(items) {
+  for (const it of items || []) {
+    const f = it.kind === "file" ? it.getAsFile() : it instanceof File ? it : null;
+    if (isImageFile(f)) return f;
+  }
+  return null;
+}
+function takeImage(f) { $("samples").value = ""; loadImage(f, []); }
+
+function setupDropAndPaste() {
+  const stage = $("stage");
+  const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
+  let depth = 0; // dragenter/dragleave fire for every child element, so count them
+  const clear = () => { depth = 0; stage.classList.remove("dragover"); };
+  document.addEventListener("dragenter", (e) => {
+    if (!hasFiles(e) || $("tab-ask").hidden) return;
+    depth++; stage.classList.add("dragover");
+  });
+  document.addEventListener("dragleave", () => { if (--depth <= 0) clear(); });
+  // Without preventDefault the browser would open the dropped file in place of the app.
+  document.addEventListener("dragover", (e) => { if (hasFiles(e)) e.preventDefault(); });
+  document.addEventListener("drop", (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); clear();
+    if ($("tab-ask").hidden) return;
+    const f = imageFrom(e.dataTransfer.items) || imageFrom(e.dataTransfer.files);
+    if (f) takeImage(f);
+    else setStatus("That file is not an image. Drop a PNG, JPEG, WebP, HEIC or other image file.");
+  });
+  // Paste anywhere on the Ask tab. Plain text pastes (e.g. into the question box) are left alone.
+  document.addEventListener("paste", (e) => {
+    if ($("tab-ask").hidden) return;
+    const f = imageFrom(e.clipboardData?.items);
+    if (!f) return;
+    e.preventDefault(); takeImage(f);
+  });
 }
 
 let extractCtl = null; // AbortController of a running extraction
