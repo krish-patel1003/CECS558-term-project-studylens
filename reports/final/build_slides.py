@@ -20,17 +20,25 @@ HERE = Path(__file__).resolve().parent
 LIMIT_S = 10 * 60
 
 
+def _sections(src: str) -> list[str]:
+    src = re.sub(r"<!--.*?-->", "", src, flags=re.S)  # the header comment mentions <section> and <aside> too
+    return re.findall(r'<section class="slide[^"]*">(.*?)</section>', src, flags=re.S)
+
+
 def notes_of(src: str) -> list[str]:
-    secs = re.findall(r'<section class="slide[^"]*">(.*?)</section>', src, flags=re.S)
     out = []
-    for s in secs:
+    for s in _sections(src):
         m = re.search(r'<aside class="notes">(.*?)</aside>', s, flags=re.S)
-        out.append(html.unescape(re.sub(r"\s+", " ", m.group(1)).strip()) if m else "")
+        if not m:
+            out.append("")
+            continue
+        lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in m.group(1).splitlines()]  # keep line breaks (demo steps)
+        out.append(html.unescape("\n".join(ln for ln in lines if ln)))
     return out
 
 
 def titles_of(src: str) -> list[str]:
-    secs = re.findall(r'<section class="slide[^"]*">(.*?)</section>', src, flags=re.S)
+    secs = _sections(src)
     return [html.unescape(re.sub(r"<[^>]+>", "", (re.search(r"<h1[^>]*>(.*?)</h1>", s, flags=re.S) or [None, ""])[1])).strip() for s in secs]
 
 
@@ -82,7 +90,8 @@ def main():
         m = re.match(r"\[(\d+):(\d\d)\]\s*", n)
         sec = int(m.group(1)) * 60 + int(m.group(2)) if m else 0
         total += sec
-        lines += [f"## {i + 1}. {t}  ({m.group(1)}:{m.group(2)})" if m else f"## {i + 1}. {t}", "", n[m.end():] if m else n, ""]
+        body = (n[m.end():] if m else n).replace("\n", "\n\n")  # one paragraph per line in Markdown
+        lines += [f"## {i + 1}. {t}  ({m.group(1)}:{m.group(2)})" if m else f"## {i + 1}. {t}", "", body, ""]
     lines.insert(4, f"**Total budget: {total // 60}:{total % 60:02d}** (spec target 9:30, leaving a 30 s margin).\n")
     (HERE / "video_script.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote slides.pdf, slides.pptx ({doc.page_count} slides), video_script.md (budget {total // 60}:{total % 60:02d})")

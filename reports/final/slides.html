@@ -120,7 +120,7 @@
     </div>
   </div>
   <div class="foot"><span>Web app: FastAPI + single-page UI</span><span>4</span></div>
-  <aside class="notes">[0:35] The solution is a visible, checkable middle step. You upload a figure, and StudyLens builds a scene graph: the parts and the directed arrows, drawn over the image. If an arrow is wrong, you fix it in two clicks. Then you ask anything. Structural facts are computed from the graph, the model writes the explanation, and every part it mentions is a reference you can click to see on the figure. Finally, a quiz whose answer key also comes from the graph.</aside>
+  <aside class="notes">[0:40] The solution is a visible, checkable middle step. You upload, drag in or paste a figure, and StudyLens builds a scene graph: the parts and the directed arrows, drawn over the image. If an arrow is wrong, you fix it in two clicks. Then you ask anything. Structural facts are computed from the graph, the model writes the explanation, and every part it mentions is a reference you can click to see on the figure. The quiz is worded for the kind of diagram, a food web, a cycle, a process or a system, and its answer key also comes from the graph. Everything you do is kept in a session history in your browser, and you can save any diagram or quiz as study notes.</aside>
 </section>
 
 <!-- 5 -->
@@ -148,7 +148,14 @@
   <h1 style="font-size:50pt">Upload → graph → fix → ask → compare → quiz</h1>
   <p class="muted" style="font-size:20pt; margin-top:0.25in">A real run of the app with the model loaded. Waits for the model are cut and captioned, not hidden.</p>
   <div class="foot"><span>Demo diagram: not a bundled sample</span><span>demo</span></div>
-  <aside class="notes">[3:00] DEMO (recorded separately and spliced in). 1) Upload an unfamiliar diagram (not a bundled sample); show the progress bar and the extracted graph; caption the wait (“sped up”). 2) Fix one arrow: delete or add it in the arrow list and show the overlay update. 3) Ask a structural question; show the green computed fact, click a part reference (spotlight) and a flow reference (animated arrows). 4) Key moment: upload data/counterfactual/cf_01_all_reversed.png (the reversed food chain), ask “What eats the grasshopper?”, open “Compare with plain AI”: E2 answers Frog and Snake from memory, E3 answers from the drawn arrows. 5) Click “Make a quiz”, answer two questions, show the proving arrows animate and the score.</aside>
+  <aside class="notes">[3:15] DEMO, recorded separately and spliced in. Real model running on the laptop. Use a fresh browser window, so the history starts empty. Caption every model wait as “sped up” (answers take about 40–75 s on an M4); never hide that there was a wait.
+1. (0:00–0:15) App open, “Model: qwen2.5-vl-3b” badge visible. Say: “This is StudyLens running with the real model on my laptop.”
+2. (0:15–0:45) Open data/demo_inputs/photo_rotated.jpg in Preview, copy it, and paste it into the app with Cmd+V. Click Extract graph. Say: “I paste a tilted phone photo of a pond food chain. It isn't a bundled sample. OCR, the grouping model and the arrow detector build the graph in about a second: four parts and three arrows, drawn on the photo.”
+3. (0:45–1:05) Delete the arrow Water flea → Small fish with its ✕ and show the overlay update, then add it back with the add row. Say: “If the graph is wrong, I fix it, and everything after this uses my corrected graph.”
+4. (1:05–1:45) Ask: “What does the small fish eat?” Point at the green box. Say: “The fact is computed from the graph: water flea.” Click a part reference to show the spotlight, then a flow reference to show the arrows animate. Say: “Every part the explanation mentions links to the figure.”
+5. (1:45–2:25) KEY MOMENT. Drag data/counterfactual/cf_01_all_reversed.png onto the page and extract it. Say: “Here the arrows are reversed on purpose.” Ask: “What eats the grasshopper?” Point at the green fact, Grass, then open Compare with plain AI. Say: “The plain model answers frog and snake, the textbook answer from memory. StudyLens answers from the arrows that are drawn.” Do not read the explanation paragraph aloud: the 3B model's wording can drift back to the textbook, and the computed fact is the claim.
+6. (2:25–2:55) Open History. Say: “My session history stays in this browser.” Click the pond food chain and show it restore instantly with no model call. Click Make a quiz. Point at “Question style: Food web (detected)”. Answer two questions, for example “Which organism is a producer?” and a “would run out of food” question, and show the proving arrows animate. Say: “The quiz is worded for a food web, and every answer key is computed from the graph.”
+7. (2:55–3:15) Click Save quiz as notes → PDF and show the print preview with the app version in the header. In History, click Markdown for the reversed food chain. Say: “Any diagram, its questions, or a quiz can be saved as study notes.” Cut back to the slides.</aside>
 </section>
 
 <!-- 6 -->
@@ -226,7 +233,7 @@
     </div>
   </div>
   <div class="foot"><span>results/load_test.json · results/latency.json</span><span>9</span></div>
-  <aside class="notes">[0:30] Scaling. The server keeps no state. Images are processed in memory and the graph lives in the browser, so API servers scale horizontally, and one process handled about 200 requests a second with no errors. Only model calls queue for the GPU. A new diagram takes 20 seconds on a T4, and a simulation driven by the measured times puts one T4 at about 100 peak-hour students. Both the model and the dataset are non-commercial, so launch means a licensed model and retraining on synthetic data, and I've already built that generator.</aside>
+  <aside class="notes">[0:30] Scaling. The server keeps no state. Images are processed in memory, and the graph and the session history live in the browser, so API servers scale horizontally, and one process handled about 200 requests a second with no errors. Only model calls queue for the GPU. A new diagram takes 20 seconds on a T4, and a simulation driven by the measured times puts one T4 at about 100 peak-hour students. Both the model and the dataset are non-commercial, so launch means a licensed model and retraining on synthetic data, and I've already built that generator.</aside>
 </section>
 
 <!-- 10 -->
