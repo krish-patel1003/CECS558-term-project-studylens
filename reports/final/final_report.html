@@ -40,7 +40,7 @@
   <h1>StudyLens: Checkable, Graph-Grounded Answers about Diagrams</h1>
   <div class="sub">CECS 458/558 Term Project · Final Report (Phases 1–3 combined) · December 2026</div>
   <div class="sub"><b>Krish Patel</b> (sole team member)</div>
-  <div class="sub">Repository: <a href="https://github.com/krish-patel1003/CECS558-term-project-studylens">github.com/krish-patel1003/CECS558-term-project-studylens</a> (branch <code>phase3-graph</code>)</div>
+  <div class="sub">Repository: <a href="https://github.com/krish-patel1003/CECS558-term-project-studylens">github.com/krish-patel1003/CECS558-term-project-studylens</a> (branch <code>main</code>)</div>
   <div class="video">Pitch video with live demo: <a href="{{VIDEO_URL}}">{{VIDEO_URL}}</a></div>
 </div>
 
@@ -66,12 +66,15 @@ outside office hours. <b>Secondary users:</b> TAs and instructors who prepare pr
 <p><b>Pain point.</b> A student pastes a figure into a general assistant and asks “what feeds into X?”. The answer is fluent, but nothing
 shows whether it follows the arrows in <i>this</i> figure. Hou et al. [1] found that VLMs recognise diagram entities almost perfectly
 (87.5% on average) but recognise explicit relations only 58.9% of the time; GPT-4o gave the same food-web answer after every arrow
-was deleted or randomised. A reversed arrow in a pathway or flowchart is a conceptual error students carry into exams, and it is most
+was deleted or randomised. On the OpenStax renin–angiotensin–aldosterone figure, asked “What points to Aldosterone?”, the plain VLM
+answers “Widespread vasoconstriction”, a different arrow; the figure shows the adrenal cortex (StudyLens returns this from its graph).
+A reversed arrow in a pathway or flowchart is a conceptual error students carry into exams, and it is most
 likely on instructor-modified figures, exactly where help is needed. With 92% of students using AI to study [5], answers that can be
 checked against the figure fill a gap that general assistants leave open.</p>
 
 <h2>2. Solution and workflow</h2>
-<p>StudyLens is a web app (FastAPI back end, single-page front end). The workflow, shown live in the video:</p>
+<p>StudyLens is a web app (FastAPI back end, single-page front end). The workflow, shown in the video's app demo on three real undergraduate figures (physiology: renin–angiotensin–aldosterone; cell
+biology: MAPK signalling; computer science: a microservices architecture):</p>
 <ul>
 <li><b>Upload</b> any diagram image (PNG, JPEG, WebP, HEIC…; processed in memory, never stored). A progress bar follows the real extraction stages.</li>
 <li><b>Review the scene graph</b> drawn over the image; <b>fix</b> a wrong or missing arrow in two clicks. Everything downstream follows the corrected graph.</li>
@@ -80,7 +83,9 @@ model writes an explanation, and every part or flow it mentions becomes a refere
 arrows. When no arrow supports an answer, it says so.</li>
 <li><b>Compare with plain AI:</b> the same question through E1 (OCR text → VLM), E2 (image → VLM) and E3 (StudyLens), drawn live.</li>
 <li><b>Quiz</b> (Phase 3): multiple-choice and true/false questions whose key is computed from the graph and re-verified; after each answer
-the arrows that prove it are animated.</li>
+the arrows that prove it are animated. Questions are worded for the detected kind of diagram (food web, process, system).</li>
+<li><b>History and notes:</b> the session's diagrams, questions and quizzes stay in the browser and restore with no model call; any of
+them can be saved as Markdown or PDF study notes.</li>
 </ul>
 
 <h2 style="clear:both">3. AI technology and architecture</h2>
@@ -214,8 +219,9 @@ facts and references are checked, the prose is not).</li>
 
 <h2>8. Roadmap</h2>
 <ul>
-<li><b>Next 3 months:</b> confidence-aware abstention (keep the graph's “no arrow” when the detector is confident); detector recall on crossing
-arrows (more varied synthetic training data); higher-resolution OCR for small labels; PDF and slide-deck input.</li>
+<li><b>Next improvements:</b> confidence-aware abstention (keep the graph's “no arrow” when the detector is confident); detector recall on crossing
+arrows (more varied synthetic training data); arrow labels (yes/no, Query, task) read as arrow relations, so flowcharts can be asked what
+flows along each arrow; higher-resolution OCR for small labels; PDF and slide-deck input.</li>
 <li><b>Commercial readiness:</b> swap in a commercially licensed VLM with batched serving; retrain the detector and grouping model on
 synthetic and licensed data; explanation caching.</li>
 <li><b>Validation:</b> a one-course pilot with an instructor (usage, quiz scores on diagram questions, survey), a human-rated explanation
@@ -226,7 +232,7 @@ study, and LMS (LTI) integration for department licences.</li>
 <p class="small">Changes: plain HTML/JS instead of Next.js; our own pilot instead of the unlicensed Hou et al. suite; AI2D's official split
 instead of a 70/10/20 split; graph correction, LoRA fine-tuning (did not reduce extraction error), the arrow detector, learned grouping and
 the quiz were built; the emphasis moved from single answers to explaining whole diagrams with references. Proposed but not done: PDF
-input, learning history, a human second rater. <b>Contribution:</b> Krish Patel is the sole team member and did the problem definition,
+input, a long-term learning history across sessions (only the in-browser session history was built), a human second rater. <b>Contribution:</b> Krish Patel is the sole team member and did the problem definition,
 design, implementation, model training (LoRA adapter, arrow detector, grouping model), all evaluations, the business model, the video and
 this report; the commit history records the work. Claude (Anthropic) was used as a coding and analysis assistant; where it labelled data
 (§5.5) this is stated. Every number in this report is produced by a committed script and results file (README, “Grader checklist”).</p>
