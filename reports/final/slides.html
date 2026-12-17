@@ -57,13 +57,8 @@
   <div style="margin-top:0.9in" class="kicker">CECS 458/558 · Final pitch</div>
   <h1 style="font-size:58pt">StudyLens</h1>
   <p style="font-size:26pt; margin-top:0.1in">Answers about <i>your</i> diagram that you can check</p>
-  <div class="cols" style="margin-top:0.7in">
-    <div class="card" style="flex:1"><div class="stat" style="color:var(--amber)">98.9%</div><div class="statlab">right on diagrams whose arrows contradict the textbook (plain AI: 11.0%)</div></div>
-    <div class="card" style="flex:1"><div class="stat">0</div><div class="statlab">invented parts on 100 unseen textbook figures (plain AI's own boxes: 18)</div></div>
-    <div class="card" style="flex:1"><div class="stat">$1.63</div><div class="statlab">cost per paying student-month; 59% margin at $4</div></div>
-  </div>
   <div class="foot"><span>Krish Patel · sole team member</span><span>github.com/krish-patel1003/CECS558-term-project-studylens</span></div>
-  <aside class="notes">[0:15] Hi, I'm Krish Patel, and I built StudyLens on my own for this course. StudyLens gives students answers about their own diagrams that they can check. Three numbers to remember, and I'll show where each one comes from.</aside>
+  <aside class="notes">[0:15] Hi, I'm Krish Patel, and I built StudyLens on my own for this course. StudyLens gives students answers about their own diagrams that they can check.</aside>
 </section>
 
 <!-- 2 -->
@@ -78,13 +73,13 @@
       <div class="statlab">of the time, a plain VLM gives the <b>textbook</b> answer when the figure's arrows say otherwise (our counterfactual test, 166 questions)</div></div>
     </div>
     <div style="flex:1">
-      <p>A student pastes a figure into a chatbot: <i>“What eats the grasshopper?”</i></p>
-      <p>The model answers <b>“Frog and Snake”</b> on all three versions of the food chain, including the one where the figure shows that nothing does.</p>
+      <p>A student pastes a protein-synthesis figure from the lecture notes into a chatbot: <i>“Can you get from DNA to Protein by following the arrows?”</i></p>
+      <p>The model answers <b>“Yes”</b> on all three versions of the figure, including the two where an arrow is reversed and no such path exists.</p>
       <p class="muted">The answer is fluent, so the student does not notice. Reversed arrows in pathways, cycles and flowcharts become exam errors, most often on instructor-modified figures.</p>
     </div>
   </div>
   <div class="foot"><span>Sources: Hou et al. 2025 [1]; results/counterfactual_eval.json</span><span>2</span></div>
-  <aside class="notes">[0:35] The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. Asked what eats the grasshopper, it said frog and snake on every version, even when the figure showed nothing does. Students can't see that happening, because the answer sounds right.</aside>
+  <aside class="notes">[0:35] The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. Asked whether you can get from DNA to protein by following the arrows, it said yes on every version, even when a reversed arrow broke the path. Students can't see that happening, because the answer sounds right.</aside>
 </section>
 
 <!-- 3 -->

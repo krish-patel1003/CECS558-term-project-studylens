@@ -7,11 +7,11 @@ the hard limit is 10:00. The demo is recorded separately and spliced in after sl
 
 ## 1. StudyLens  (0:15)
 
-Hi, I'm Krish Patel, and I built StudyLens on my own for this course. StudyLens gives students answers about their own diagrams that they can check. Three numbers to remember, and I'll show where each one comes from.
+Hi, I'm Krish Patel, and I built StudyLens on my own for this course. StudyLens gives students answers about their own diagrams that they can check.
 
 ## 2. AI reads the labels and guesses the arrows  (0:35)
 
-The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. Asked what eats the grasshopper, it said frog and snake on every version, even when the figure showed nothing does. Students can't see that happening, because the answer sounds right.
+The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. Asked whether you can get from DNA to protein by following the arrows, it said yes on every version, even when a reversed arrow broke the path. Students can't see that happening, because the answer sounds right.
 
 ## 3. Students studying diagrams alone, and their TAs  (0:20)
 
