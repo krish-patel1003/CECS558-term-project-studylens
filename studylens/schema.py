@@ -35,8 +35,9 @@ class Node:
 class Edge:
     source: str  # node id
     target: str  # node id
-    relation: str = "points_to"
+    relation: str = "points_to"  # "points_to", or the label written on the arrow ("yes", "Query", "task")
     confidence: float | None = None
+    label_bbox: list[float] | None = None  # where the arrow's label is, when it has one
 
     @property
     def key(self) -> tuple[str, str]:
@@ -87,6 +88,7 @@ class DiagramGraph:
                 source=str(e["source"]),
                 target=str(e["target"]),
                 relation=str(e.get("relation") or "points_to"),
+                label_bbox=_clean_bbox(e.get("label_bbox")),
                 confidence=e.get("confidence"),
             )
             for e in d.get("edges", [])
@@ -140,6 +142,8 @@ class DiagramGraph:
         return g
 
     def edge_text(self, e: Edge) -> str:
+        if e.relation and e.relation != "points_to":
+            return f"{self.label_of(e.source)} -> {self.label_of(e.target)} (labelled \"{e.relation}\")"
         return f"{self.label_of(e.source)} -> {self.label_of(e.target)}"
 
     def as_text(self) -> str:

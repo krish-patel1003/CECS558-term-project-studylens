@@ -1,0 +1,159 @@
+[
+ {
+  "image": "agent_loop.png",
+  "title": "Agent loop",
+  "nodes": [
+   "User",
+   "Agent",
+   "Environment"
+  ],
+  "edges": [
+   {
+    "source": "User",
+    "target": "Agent",
+    "label": "Query"
+   },
+   {
+    "source": "Agent",
+    "target": "User",
+    "label": "Answer"
+   },
+   {
+    "source": "Agent",
+    "target": "Environment",
+    "label": "Action"
+   },
+   {
+    "source": "Environment",
+    "target": "Agent",
+    "label": "Feedback"
+   }
+  ],
+  "box_size": [
+   150,
+   56
+  ]
+ },
+ {
+  "image": "delegation.png",
+  "title": "Multi-agent delegation",
+  "nodes": [
+   "Parent",
+   "Child",
+   "Tools"
+  ],
+  "edges": [
+   {
+    "source": "Parent",
+    "target": "Child",
+    "label": "task"
+   },
+   {
+    "source": "Child",
+    "target": "Parent",
+    "label": "summary"
+   },
+   {
+    "source": "Child",
+    "target": "Tools",
+    "label": ""
+   }
+  ],
+  "box_size": [
+   150,
+   56
+  ]
+ },
+ {
+  "image": "login_flow.png",
+  "title": "Login flowchart",
+  "nodes": [
+   "Start",
+   "Password",
+   "Valid?",
+   "Dashboard",
+   "Show error"
+  ],
+  "edges": [
+   {
+    "source": "Start",
+    "target": "Password",
+    "label": ""
+   },
+   {
+    "source": "Password",
+    "target": "Valid?",
+    "label": ""
+   },
+   {
+    "source": "Valid?",
+    "target": "Dashboard",
+    "label": "yes"
+   },
+   {
+    "source": "Valid?",
+    "target": "Show error",
+    "label": "no"
+   }
+  ],
+  "box_size": [
+   150,
+   56
+  ]
+ },
+ {
+  "image": "water_cycle.png",
+  "title": "Water cycle",
+  "nodes": [
+   "Ocean",
+   "Clouds",
+   "Land"
+  ],
+  "edges": [
+   {
+    "source": "Ocean",
+    "target": "Clouds",
+    "label": "evaporation"
+   },
+   {
+    "source": "Clouds",
+    "target": "Land",
+    "label": "precipitation"
+   },
+   {
+    "source": "Land",
+    "target": "Ocean",
+    "label": "runoff"
+   }
+  ],
+  "box_size": [
+   150,
+   56
+  ]
+ },
+ {
+  "image": "plain_chain.png",
+  "title": "Plain chain (no labels)",
+  "nodes": [
+   "Input",
+   "Filter",
+   "Output"
+  ],
+  "edges": [
+   {
+    "source": "Input",
+    "target": "Filter",
+    "label": ""
+   },
+   {
+    "source": "Filter",
+    "target": "Output",
+    "label": ""
+   }
+  ],
+  "box_size": [
+   150,
+   56
+  ]
+ }
+]

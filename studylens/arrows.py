@@ -292,16 +292,18 @@ def _nearest_candidates(p, nodes, L) -> list[tuple[float, object]]:
 
 
 def link_arrows(arrows: list[dict], heads: list[list[float]], nodes, size: tuple[int, int],
-                explain: dict | None = None) -> list[tuple[str, str]]:
+                explain: dict | None = None, per_arrow: list | None = None) -> list[tuple[str, str]]:
     """Directed (source id, target id) pairs for the arrows, deduplicated; see the comment above.
-    ``explain`` (optional dict) receives the reason the last arrow was skipped, for diagnostics."""
+    ``explain`` (optional dict) receives the reason the last arrow was skipped, for diagnostics.
+    ``per_arrow`` (optional list) receives (arrow index, source id, target id) for every linked arrow,
+    duplicates included (used to give an edge the label written on its arrow)."""
     L = max(size)
     out: list[tuple[str, str]] = []
     why = explain if explain is not None else {}
     if len(nodes) < 2:
         why["reason"] = "too_few_parts"
         return out
-    for a in arrows:
+    for ai, a in enumerate(arrows):
         if CFG["ends"] == "geodesic":
             ends = geodesic_ends(a)
         else:
@@ -344,6 +346,8 @@ def link_arrows(arrows: list[dict], heads: list[list[float]], nodes, size: tuple
             if t_node is None:
                 why["reason"] = "same_part"
                 continue
+        if per_arrow is not None:
+            per_arrow.append((ai, s_node.id, t_node.id))
         if (s_node.id, t_node.id) not in out:
             out.append((s_node.id, t_node.id))
     return out

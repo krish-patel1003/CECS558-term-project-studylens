@@ -400,7 +400,16 @@ class DSGExtractor:
             erase = arrow_pixels(det[0], det[1], image.size) if det is not None else None
             pictures = picture_regions(ink, free, [t["box"] for t in texts], erase=erase,
                                        shapes=[q["shape"] for q in parts if q["shape"] is not None])
-        need = [q["label"] for k, q in enumerate(parts) if q["shape"] is None and k not in pictures][: self.max_grounding]
+        # Arrow labels (studylens/arrow_labels.py): short text with no outline or picture that sits along
+        # the middle of a detected arrow names that arrow ("yes", "Query", "task"); it is not a part.
+        on_arrow: dict[int, int] = {}
+        if det is not None:
+            from . import arrow_labels
+            if arrow_labels.enabled():
+                cands = {k: (q["label"], q["label_box"]) for k, q in enumerate(parts) if q["shape"] is None and k not in pictures}
+                on_arrow = arrow_labels.find_arrow_labels(det[0], cands, image.size)
+        need = [q["label"] for k, q in enumerate(parts)
+                if q["shape"] is None and k not in pictures and k not in on_arrow][: self.max_grounding]
         located = {}
         if need:
             yield {"stage": "locating", "n": len(need)}
@@ -408,6 +417,10 @@ class DSGExtractor:
         byid = {t["id"]: t for t in texts}
         nodes = []
         for k, q in enumerate(parts, start=1):
+            if k - 1 in on_arrow:
+                for t in q["text_ids"]:
+                    byid[t]["role"] = "arrow_label"
+                continue
             if q["shape"] is not None:
                 region, src = q["shape"], "shape"
             elif k - 1 in pictures:
@@ -426,7 +439,14 @@ class DSGExtractor:
             edges = [Edge(source=f"n{s_ + 1}", target=f"n{t_ + 1}") for s_, t_ in arrows]
         else:
             from .arrows import link_arrows
-            edges = [Edge(source=a, target=b) for a, b in link_arrows(det[0], det[1], nodes, image.size)]
+            linked: list = []
+            edges = [Edge(source=a, target=b) for a, b in link_arrows(det[0], det[1], nodes, image.size, per_arrow=linked)]
+            label_of_arrow = {i: parts[k] for k, i in on_arrow.items()}
+            by_pair = {(e.source, e.target): e for e in edges}
+            for i, s_, t_ in linked:
+                e = by_pair[(s_, t_)]
+                if i in label_of_arrow and e.relation == "points_to":
+                    e.relation, e.label_bbox = label_of_arrow[i]["label"], list(label_of_arrow[i]["label_box"])
         how = "Qwen2.5-VL-3B arrows" if det is None else "arrow detector"
         g = DiagramGraph(nodes=nodes, edges=edges, source=f"dsg: PaddleOCR + {how} + shape/grounded regions",
                          image_size=list(image.size), warnings=warnings, texts=texts, title=byid[title]["text"] if title else None)
