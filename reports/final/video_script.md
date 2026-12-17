@@ -27,21 +27,23 @@ Under the hood, learned models do perception and deterministic code makes the de
 
 ## 6. Upload → graph → fix → ask → compare → quiz  (3:15)
 
-DEMO, recorded separately and spliced in. Real model running on the laptop. Use a fresh browser window, so the history starts empty. Caption every model wait as “sped up” (answers take about 40–75 s on an M4); never hide that there was a wait.
+DEMO VIDEO: reports/final/studylens_app_demo.mp4 (3:09, silent, recorded with the real model on the laptop). Splice it in here and talk over it. Model waits are sped up to about 1.5 s each (real answers take about 40–75 s on an M4); say so once.
 
-1. (0:00–0:15) App open, “Model: qwen2.5-vl-3b” badge visible. Say: “This is StudyLens running with the real model on my laptop.”
+1. (0:00–0:10) Landing page, “Model: qwen2.5-vl-3b” badge. Say: “This is StudyLens running with the real model on my laptop. I'll try three real figures from three subjects.”
 
-2. (0:15–0:45) Open data/demo_inputs/photo_rotated.jpg in Preview, copy it, and paste it into the app with Cmd+V. Click Extract graph. Say: “I paste a tilted phone photo of a pond food chain. It isn't a bundled sample. OCR, the grouping model and the arrow detector build the graph in about a second: four parts and three arrows, drawn on the photo.”
+2. (0:10–0:45) PHYSIOLOGY. The OpenStax renin–angiotensin–aldosterone figure is pasted in and extracted. Ask: “Is there a path from Angiotensin I to Aldosterone?” Say: “The green box is computed from the graph: Angiotensin I, the enzyme reaction, Angiotensin II, the adrenal cortex, aldosterone. Every part the explanation mentions links back to the figure.” The path animates and a part is spotlighted.
 
-3. (0:45–1:05) Delete the arrow Water flea → Small fish with its ✕ and show the overlay update, then add it back with the add row. Say: “If the graph is wrong, I fix it, and everything after this uses my corrected graph.”
+3. (0:45–0:55) Compare with plain AI runs on the same question. Say: “On this one the plain model also says yes, but only StudyLens shows which arrows prove it.”
 
-4. (1:05–1:45) Ask: “What does the small fish eat?” Point at the green box. Say: “The fact is computed from the graph: water flea.” Click a part reference to show the spotlight, then a flow reference to show the arrows animate. Say: “Every part the explanation mentions links to the figure.”
+4. (0:55–1:25) CELL BIOLOGY. The MAPK signalling cascade is dropped onto the page. Two arrows come out reversed (MAPK → MEK and RAS → EGFR); I delete them. Say: “Extraction isn't perfect, so I can fix the graph, and everything after this uses my corrected version.” Ask: “Which proteins are upstream of MAPK?” Answer: EGFR, GTP, GTP-RAS and MEK.
 
-5. (1:45–2:25) KEY MOMENT. Drag data/counterfactual/cf_01_all_reversed.png onto the page and extract it. Say: “Here the arrows are reversed on purpose.” Ask: “What eats the grasshopper?” Point at the green fact, Grass, then open Compare with plain AI. Say: “The plain model answers frog and snake, the textbook answer from memory. StudyLens answers from the arrows that are drawn.” Do not read the explanation paragraph aloud: the 3B model's wording can drift back to the textbook, and the computed fact is the claim.
+5. (1:25–1:55) COMPUTER SCIENCE. Online Boutique microservices, picked from the demo menu. Ask: “Which entities have no incoming arrows?” The first answer wrongly includes payment, because one arrow was read the wrong way. I remove payment → email, add checkout → payment, and ask again: now only loadgenerator. Say: “One wrong arrow changes the answer, and fixing it fixes the answer.”
 
-6. (2:25–2:55) Open History. Say: “My session history stays in this browser.” Click the pond food chain and show it restore instantly with no model call. Click Make a quiz. Point at “Question style: Food web (detected)”. Answer two questions, for example “Which organism is a producer?” and a “would run out of food” question, and show the proving arrows animate. Say: “The quiz is worded for a food web, and every answer key is computed from the graph.”
+6. (1:55–2:35) Make a quiz. Point at “Question style: System / architecture (detected)”. Say: “The quiz is worded for this kind of diagram, and every answer key is computed from the graph, never the model.” A wrong answer shows the arrows that prove the right one. Switch the style, make a new quiz, save it as notes.
 
-7. (2:55–3:15) Click Save quiz as notes → PDF and show the print preview with the app version in the header. In History, click Markdown for the reversed food chain. Say: “Any diagram, its questions, or a quiz can be saved as study notes.” Cut back to the slides.
+7. (2:35–2:55) Open History. Say: “My session stays in this browser.” The physiology figure and its question come back instantly with no model call; save its notes as Markdown.
+
+8. (2:55–3:10) Evaluation tab: the synthetic pilot and the counterfactual run, the same results as the next slides. Cut back to the slides.
 
 ## 7. Same questions, four conditions, paired tests  (0:45)
 
