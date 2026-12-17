@@ -2,7 +2,7 @@
 
 Generated from the speaker notes in `slides.html` (`build_slides.py`). Times are the budget per segment;
 the hard limit is 10:00. The demo is recorded separately and spliced in after slide 5.
-**Total budget: 9:30** (spec target 9:30, leaving a 30 s margin).
+**Total budget: 9:33** (spec target 9:30, leaving a 30 s margin).
 
 
 ## 1. StudyLens  (0:15)
@@ -63,9 +63,9 @@ Scaling. The server keeps no state. Images are processed in memory, and the grap
 
 Limitations. I reviewed every one of the 85 failures by hand. Half are routing: the graph correctly says there is no arrow, and the policy lets the image model answer anyway. Every missed arrow crosses another arrow. On real textbook figures, arrow extraction is still weak, and my highlights trail the model's own boxes slightly. The test diagrams are cleaner than real pages, and there is no user study yet.
 
-## 12. From prototype to a course pilot  (0:25)
+## 12. From prototype to a course pilot  (0:28)
 
-Next. In the short term: keep the graph's "no arrow" answer when the detector is confident, which removes half the failures, improve recall on crossing arrows, and add PDF input. For a commercial product: a licensed model with batched serving, and detectors retrained on synthetic data. And to validate it: a pilot in one course with an instructor, human-rated explanations, and LMS integration.
+Next. In the short term: keep the graph's "no arrow" answer when the detector is confident, which removes half the failures, improve recall on crossing arrows, read arrow labels like yes and no as arrow relations, so flowcharts get questions about what flows along each arrow, and add PDF input. For a commercial product: a licensed model with batched serving, and detectors retrained on synthetic data. And to validate it: a pilot in one course with an instructor, human-rated explanations, and LMS integration.
 
 ## 13. Structure you can see, answers you can check  (0:10)
 
