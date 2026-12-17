@@ -6,7 +6,7 @@ CECS 458/558 term project · **Final submission (Phase 3)** · Krish Patel (sole
 |---|---|
 | **Pitch video (≤ 10 min, includes the live demo)** | _URL added at submission_ |
 | **Final report (≤ 8 pages)** | [`reports/final/final_report.pdf`](reports/final/final_report.pdf) |
-| Repository | `https://github.com/krish-patel1003/CECS558-term-project-studylens` (branch `phase3-graph`) |
+| Repository | `https://github.com/krish-patel1003/CECS558-term-project-studylens` (branch `main`) |
 
 ## Grader checklist
 
@@ -310,6 +310,6 @@ This is an academic prototype; we make no commercial-readiness claims. Details:
 
 **Krish Patel** (sole member): problem definition, design, implementation (app, scene graph, query
 layer, quiz), model training (LoRA adapter, arrow detector, grouping model), all evaluations, business
-model, documentation, video and report. The commit history on `phase3-graph` records the work. Claude
+model, documentation, video and report. The commit history on `main` records the work. Claude
 (Anthropic) was used as a coding and analysis assistant; where it labelled data (the hallucination
 audit) this is stated in `docs/evaluation.md` §10.
