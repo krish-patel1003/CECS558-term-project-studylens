@@ -20,3 +20,11 @@ checkpoints/
 data/internet/
 
 reports/final/_slide_png/
+
+# Final deliverables: only the report PDF, the slides (PDF, PPTX) and the app demo video are published;
+# the build sources, speaker script and raw recordings stay local
+reports/final/*.py
+reports/final/*.html
+reports/final/video_script.md
+reports/final/*.mov
+reports/final/*_edited.mp4

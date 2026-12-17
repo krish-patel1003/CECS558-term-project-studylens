@@ -78,8 +78,7 @@ some side arrows are wrong, so keep to the chain.
 ## Weaker figures (also in the menu, for limitations or fixing arrows by hand)
 
 All ten figures are in the menu. Each one's suggestion chips, the question left out to type on camera,
-and the expected answers are in `reports/final/video_script.md` (section "Demo set"), generated from
-`manifest.json`. These ones extract poorly on `main`:
+and the expected answers are in `manifest.json`. These ones extract poorly on `main`:
 
 | Figure | What happened |
 |---|---|
