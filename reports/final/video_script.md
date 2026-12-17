@@ -11,7 +11,7 @@ Hi, I'm Krish Patel, and I built StudyLens on my own for this course. StudyLens 
 
 ## 2. AI reads the labels and guesses the arrows  (0:35)
 
-The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. Asked whether you can get from DNA to protein by following the arrows, it said yes on every version, even when a reversed arrow broke the path. Students can't see that happening, because the answer sounds right.
+The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. A physiology student checking an instructor's circulation figure, with one arrow reversed, asks whether you can get from the right atrium to the left ventricle. The model says yes, the textbook circuit, even though the reversed arrow breaks the path. Students can't see that happening, because the answer sounds right.
 
 ## 3. Students studying diagrams alone, and their TAs  (0:20)
 

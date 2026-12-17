@@ -73,13 +73,13 @@
       <div class="statlab">of the time, a plain VLM gives the <b>textbook</b> answer when the figure's arrows say otherwise (our counterfactual test, 166 questions)</div></div>
     </div>
     <div style="flex:1">
-      <p>A student pastes a protein-synthesis figure from the lecture notes into a chatbot: <i>“Can you get from DNA to Protein by following the arrows?”</i></p>
-      <p>The model answers <b>“Yes”</b> on all three versions of the figure, including the two where an arrow is reversed and no such path exists.</p>
+      <p>A physiology student uploads the instructor's quiz version of a heart-circulation figure, with one arrow reversed, and asks: <i>“Can you get from the right atrium to the left ventricle by following the arrows?”</i></p>
+      <p>The model answers <b>“Yes”</b>, the textbook circuit, although the reversed arrow breaks the path. With every arrow reversed, it still says blood leaves the right ventricle for the <b>lungs</b>; the figure says the right atrium.</p>
       <p class="muted">The answer is fluent, so the student does not notice. Reversed arrows in pathways, cycles and flowcharts become exam errors, most often on instructor-modified figures.</p>
     </div>
   </div>
   <div class="foot"><span>Sources: Hou et al. 2025 [1]; results/counterfactual_eval.json</span><span>2</span></div>
-  <aside class="notes">[0:35] The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. Asked whether you can get from DNA to protein by following the arrows, it said yes on every version, even when a reversed arrow broke the path. Students can't see that happening, because the answer sounds right.</aside>
+  <aside class="notes">[0:35] The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. A physiology student checking an instructor's circulation figure, with one arrow reversed, asks whether you can get from the right atrium to the left ventricle. The model says yes, the textbook circuit, even though the reversed arrow breaks the path. Students can't see that happening, because the answer sounds right.</aside>
 </section>
 
 <!-- 3 -->
