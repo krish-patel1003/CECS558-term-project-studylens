@@ -134,7 +134,7 @@ def candidates(graph: DiagramGraph, rng: random.Random) -> list[dict]:
 
 
 # ------------------------------------------------------------------ reasoning templates
-REASONING_OPS = ("starve", "starve_count", "is_cycle", "cycle_len", "what_if", "what_if_count", "what_if_tf", "bottleneck", "fill_gap", "order", "path_len", "loop", "not_upstream", "hub_in", "hub_out")
+REASONING_OPS = ("rel_label", "rel_tf", "rel_edge", "rel_branch", "starve", "starve_count", "is_cycle", "cycle_len", "what_if", "what_if_count", "what_if_tf", "bottleneck", "fill_gap", "order", "path_len", "loop", "not_upstream", "hub_in", "hub_out")
 
 
 def _without(G: nx.DiGraph, x: str) -> nx.DiGraph:
@@ -382,10 +382,90 @@ def style_candidates(graph: DiagramGraph, style: str, rng: random.Random) -> lis
     return [i for i in items if i is not None]
 
 
+# ---------------------------------------------------------------------------------------------------
+# Arrow labels: questions about what is written on an arrow ("yes", "task", "evaporation"), asked only
+# when the graph has labelled arrows. Option keys: "r:<label>" for a label, "e:<source>><target>" for an arrow.
+# ---------------------------------------------------------------------------------------------------
+REL_WORDING = {  # (what is on the arrow from x to y?, which arrow carries z?)
+    "system": ("What does {x} send to {y}?", "Which connection carries “{z}”?"),
+    "cycle": ("Which process takes {x} to {y}?", "Which step of the cycle is “{z}”?"),
+    "process": ("What is written on the arrow from {x} to {y}?", "Which arrow is labelled “{z}”?"),
+}
+REL_DEFAULT = ("What is written on the arrow from {x} to {y}?", "Which arrow is labelled “{z}”?")
+
+
+def _rel(G: nx.DiGraph, u: str, v: str) -> str | None:
+    r = G.edges[u, v].get("relation") if G.has_edge(u, v) else None
+    return r.strip() if r and r != "points_to" and r.strip() else None
+
+
+def _rkey(r: str) -> str:
+    return "r:" + r.lower()
+
+
+def relation_candidates(graph: DiagramGraph, rng: random.Random, style: str = "generic") -> list[dict]:
+    G = graph.to_networkx()
+    L = graph.label_of
+    lab = [(u, v, _rel(G, u, v)) for u, v in G.edges if _rel(G, u, v)]
+    if not lab:
+        return []
+    names = {}  # one spelling per label (case-insensitive)
+    for _, _, r in lab:
+        names.setdefault(_rkey(r), r)
+    ask_label, ask_edge = REL_WORDING.get(style, REL_DEFAULT)
+    items: list[dict | None] = []
+    for u, v, r in lab:
+        ev = _edges_of(graph, lambda e: e.source == u and e.target == v)
+        # what is on the arrow from u to v? (multiple choice when there are 4+ different labels, else true/false)
+        wrong = [k for k in names if k != _rkey(r)]
+        rng.shuffle(wrong)
+        it = _rmc(graph, rng, "rel_label", ask_label.format(x=L(u), y=L(v)), _rkey(r), wrong,
+                  {"op": "rel_label", "x": u, "y": v}, f"The arrow {L(u)} → {L(v)} is labelled “{r}”.", ev, labels=names)
+        if it is None and wrong:
+            z, truth = (r, True) if rng.random() < 0.5 else (names[rng.choice(wrong)], False)
+            it = {"kind": "tf", "template": "rel_tf", "options": ["True", "False"], "option_nodes": [],
+                  "question": f"The arrow from {L(u)} to {L(v)} is labelled “{z}”.", "answer": 0 if truth else 1,
+                  "check": {"op": "rel_tf", "x": u, "y": v, "label": z},
+                  "explanation": f"The arrow {L(u)} → {L(v)} is labelled “{r}”.", "evidence": ev}
+        items.append(it)
+        # which arrow carries this label? The reverse arrow is the natural wrong answer.
+        same = {(a, b) for a, b, q in lab if q.lower() == r.lower()}
+        if len(same) == 1:
+            ek = lambda a, b: f"e:{a}>{b}"  # noqa: E731
+            rest = [(a, b) for a, b in G.edges if (a, b) != (u, v) and (a, b) != (v, u)]
+            rng.shuffle(rest)
+            pool = [(v, u)] + rest
+            opts = {ek(a, b): f"{L(a)} → {L(b)}" for a, b in [(u, v)] + pool}
+            items.append(_rmc(graph, rng, "rel_edge", ask_edge.format(z=r), ek(u, v), [ek(a, b) for a, b in pool],
+                              {"op": "rel_edge", "label": r}, f"“{r}” is written on the arrow {L(u)} → {L(v)}.", ev, labels=opts))
+    # branches: a part with 2+ labelled arrows leaving it (a decision): where does the "no" arrow lead?
+    for x in G:
+        outs = [(v, _rel(G, x, v)) for v in G.successors(x) if _rel(G, x, v)]
+        if len(outs) < 2:
+            continue
+        v, r = rng.choice(outs)
+        if sum(1 for _, q in outs if q.lower() == r.lower()) > 1:
+            continue
+        wrong = [w for w, _ in outs if w != v] + [w for w in G if w not in (x, v) and not G.has_edge(x, w)]
+        items.append(_rmc(graph, rng, "rel_branch", f"At {L(x)}, where does the “{r}” arrow lead?", v, wrong,
+                          {"op": "rel_branch", "x": x, "label": r}, f"From {L(x)}, the arrow labelled “{r}” goes to {L(v)}.",
+                          _edges_of(graph, lambda e: e.source == x and e.target == v)))
+    return [it for it in items if it]
+
+
 def _correct_set(item: dict, G: nx.DiGraph) -> set | bool:
     """Every correct answer for a reasoning item, recomputed from the graph (for tf: the truth value)."""
     c = item["check"]
     op, x, y = c["op"], c.get("x"), c.get("y")
+    if op == "rel_label":
+        r = _rel(G, x, y)
+        return {_rkey(r)} if r else set()
+    if op == "rel_tf":
+        return (_rel(G, x, y) or "").lower() == c["label"].lower()
+    if op == "rel_edge":
+        return {f"e:{a}>{b}" for a, b in G.edges if (_rel(G, a, b) or "").lower() == c["label"].lower()}
+    if op == "rel_branch":
+        return {v for v in G.successors(x) if (_rel(G, x, v) or "").lower() == c["label"].lower()}
     if op == "starve":
         return _starving(G, x)
     if op == "starve_count":
@@ -458,8 +538,8 @@ def generate_quiz(graph: DiagramGraph, n: int = 6, seed: int = 0, style: str | N
     else:
         style, reason = quiz_style.detect_style(graph)
     skip = quiz_style.CLOSED_CYCLE_SKIP if quiz_style.is_closed_cycle(graph.to_networkx()) else set()
-    pool = [it for it in style_candidates(graph, style, rng) + reasoning_candidates(graph, rng) + candidates(graph, rng)
-            if it["template"] not in skip]
+    pool = [it for it in relation_candidates(graph, rng, style) + style_candidates(graph, style, rng)
+            + reasoning_candidates(graph, rng) + candidates(graph, rng) if it["template"] not in skip]
     for it in pool:
         q = quiz_style.phrase(it, style, graph.label_of)
         if q:
@@ -476,7 +556,10 @@ def generate_quiz(graph: DiagramGraph, n: int = 6, seed: int = 0, style: str | N
     reasoning = [t for t in ["what_if", "what_if_count", "bottleneck", "fill_gap", "order", "not_upstream", "path_len",
                              "loop", "hub_in", "hub_out", "what_if_tf"] if t not in first[:3]]
     rng.shuffle(reasoning)
-    order = list(dict.fromkeys(first[:3] + reasoning + first[3:] + ["path", "successors", "reversed", "predecessors",
+    # questions about arrow labels come early when the diagram has them: they are its most specific facts
+    rel = ["rel_branch", "rel_label", "rel_edge", "rel_tf"]
+    rng.shuffle(rel)
+    order = list(dict.fromkeys(first[:2] + rel[:2] + first[2:3] + reasoning + rel[2:] + first[3:] + ["path", "successors", "reversed", "predecessors",
                                                                     "sources", "edge", "sinks"]))
     chosen, used_q, rejected = [], set(), 0
     while len(chosen) < n and any(by_t.get(t) for t in order):

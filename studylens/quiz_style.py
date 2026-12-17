@@ -59,6 +59,13 @@ def is_closed_cycle(G: nx.DiGraph) -> bool:
             and nx.is_strongly_connected(G))
 
 
+# Arrow labels that point to a kind of diagram.
+_BRANCH = {"yes", "no", "true", "false", "y", "n", "pass", "fail", "valid", "invalid"}
+_MESSAGES = set("""query answer request response reply task summary action feedback message messages data call
+result results event events command commands token tokens packet packets signal signals input output prompt
+api http rpc sql write read publish subscribe""".split())
+
+
 def detect_style(graph: DiagramGraph, title: str | None = None) -> tuple[str, str]:
     """(style, reason). Title words count most, then part labels, then the shape of the graph."""
     G = graph.to_networkx()
@@ -80,6 +87,15 @@ def detect_style(graph: DiagramGraph, title: str | None = None) -> tuple[str, st
         if hits:
             score[s] += 3 * share + 0.5 * min(len(hits), 3)
             why[s].append("parts such as " + ", ".join(hits[:3]))
+    # arrow labels (studylens/arrow_labels.py): yes/no branches mean a flowchart; message words mean a system
+    rels = {e.relation.strip().lower() for e in graph.edges if e.relation and e.relation != "points_to"}
+    if rels & _BRANCH:
+        score["process"] += 2.5
+        why["process"].append("arrows labelled " + " / ".join(sorted(rels & _BRANCH)[:2]))
+    msg = sorted(r for r in rels if r in _MESSAGES or set(r.split()) & _MESSAGES)
+    if msg:
+        score["system"] += 2 + 0.5 * min(len(msg) - 1, 2)
+        why["system"].append("arrows labelled " + ", ".join(msg[:3]))
     if is_closed_cycle(G):
         score["cycle"] += 2.5
         why["cycle"].append("the arrows form one closed loop")

@@ -67,6 +67,11 @@
    no distractor may): one-arrow items with `graph_qa.execute`, reasoning items by recomputing the set of
    correct answers; the tests check both against a brute-force oracle. After an answer, the arrows that
    prove it are animated on the diagram. No AI.
+   **Arrow labels** (`studylens/arrow_labels.py`, branch `arrow-relations`): short text with no outline or
+   picture that sits beside the middle of a detected arrow (not at either end) is the arrow's label, stored as
+   the edge's `relation` (with `label_bbox`), not a part. It is found before grounding, so it costs no model
+   call. The quiz asks about labels (what is on the arrow from X to Y, which arrow carries "task", where the
+   "no" branch leads), and yes/no or message labels count as evidence for a flowchart or a system diagram.
    **Question style** (`studylens/quiz_style.py`): the title, labels and shape of the graph decide whether it
    is a food web, a cycle, a process or a system (the student can override it). The style changes only the
    wording ("Which organism eats X?", "Which stage comes right after X?", "single point of failure") and adds

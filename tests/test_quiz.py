@@ -90,6 +90,16 @@ def _oracle(it, G):
     c = it["check"]
     op, x, y = c["op"], c.get("x"), c.get("y")
     paths = lambda a, b: list(nx.all_simple_paths(G, a, b)) if a != b else []  # noqa: E731
+    # arrow labels: read straight off the edge list (the generator goes through networkx edge attributes)
+    rel = {(e.source, e.target): e.relation.lower() for e in it["_graph"].edges if e.relation != "points_to"} if op.startswith("rel_") else {}
+    if op == "rel_label":
+        return {"r:" + rel[(x, y)]} if (x, y) in rel else set()
+    if op == "rel_tf":
+        return rel.get((x, y)) == c["label"].lower()
+    if op == "rel_edge":
+        return {f"e:{a}>{b}" for (a, b), r in rel.items() if r == c["label"].lower()}
+    if op == "rel_branch":
+        return {b for (a, b), r in rel.items() if a == x and r == c["label"].lower()}
     if op == "what_if":  # reachable from y before, and every path from y to it uses x
         return {v for v in G if v not in (x, y) and paths(y, v) and all(x in pth for pth in paths(y, v))}
     if op in ("starve", "starve_count"):  # fed by some producer before, by none without x (paths avoiding x)
@@ -207,3 +217,64 @@ def test_api_reports_detected_style_and_accepts_override():
     assert auto["style"] == "food_web" and auto["style_reason"]
     forced = client.post("/api/quiz", json={"graph": g, "n": 6, "seed": 0, "style": "generic"}).json()
     assert forced["style"] == "generic" and forced["style_reason"] == "chosen by you"
+
+
+# ---- arrow labels -----------------------------------------------------------------------------------
+def _labelled_graph(nodes, edges):
+    return DiagramGraph.from_dict({"nodes": [{"id": n.lower().replace(" ", "_").rstrip("?"), "label": n} for n in nodes],
+                                   "edges": [{"source": a.lower().replace(" ", "_").rstrip("?"), "target": b.lower().replace(" ", "_").rstrip("?"),
+                                              "relation": r or "points_to"} for a, b, r in edges]})
+
+
+LABELLED = [
+    _labelled_graph(["User", "Agent", "Environment"],
+                    [("User", "Agent", "Query"), ("Agent", "User", "Answer"), ("Agent", "Environment", "Action"),
+                     ("Environment", "Agent", "Feedback")]),
+    _labelled_graph(["Start", "Password", "Valid?", "Dashboard", "Show error"],
+                    [("Start", "Password", ""), ("Password", "Valid?", ""), ("Valid?", "Dashboard", "yes"),
+                     ("Valid?", "Show error", "no"), ("Show error", "Password", "retry")]),
+    _labelled_graph(["Ocean", "Clouds", "Land"],
+                    [("Ocean", "Clouds", "evaporation"), ("Clouds", "Land", "precipitation"), ("Land", "Ocean", "runoff")]),
+    _labelled_graph(["Parent", "Child", "Tools"], [("Parent", "Child", "task"), ("Child", "Parent", "summary"), ("Child", "Tools", "")]),
+]
+
+
+def test_arrow_label_questions_are_asked_and_their_keys_are_right():
+    seen = set()
+    for g in LABELLED:
+        G = g.to_networkx()
+        for seed in range(8):
+            q = generate_quiz(g, n=8, seed=seed)
+            assert q["rejected"] == 0
+            for it in q["items"]:
+                if it["check"]["op"].startswith("rel_"):
+                    seen.add(it["template"])
+                    _check_reasoning_independently({**it, "_graph": g}, G)
+    assert seen == {"rel_label", "rel_tf", "rel_edge", "rel_branch"}, seen
+
+
+def test_arrow_label_question_wording():
+    q = generate_quiz(LABELLED[1], n=10, seed=1)
+    texts = [it["question"] for it in q["items"] if it["template"] == "rel_branch"]
+    assert texts and texts[0].startswith("At Valid?, where does the “")
+    agent = LABELLED[0]
+    qs = {it["question"] for s in range(10) for it in generate_quiz(agent, n=10, seed=s, style="system")["items"]}
+    assert "What does User send to Agent?" in qs or "Which connection carries “Query”?" in qs
+    # the reverse arrow is offered as the tempting wrong answer
+    edge_items = [it for s in range(10) for it in generate_quiz(agent, n=10, seed=s)["items"] if it["template"] == "rel_edge"]
+    assert edge_items and all(len(it["options"]) == 4 for it in edge_items)
+
+
+def test_graphs_without_labels_get_no_label_questions():
+    for _, g in GRAPHS:
+        assert not any(it["template"].startswith("rel_") for it in generate_quiz(g, n=8, seed=0)["items"])
+
+
+def test_arrow_labels_tell_the_kind_of_diagram():
+    from studylens.quiz_style import detect_style
+    assert detect_style(LABELLED[0], "")[0] == "system"  # Query / Answer / Action / Feedback
+    assert detect_style(LABELLED[1], "")[0] == "process"  # yes / no branches
+    assert detect_style(LABELLED[3], "")[0] == "system"  # task / summary
+    unlabelled = DiagramGraph.from_dict({**LABELLED[3].to_dict(), "edges": [
+        {"source": e.source, "target": e.target} for e in LABELLED[3].edges]})
+    assert detect_style(unlabelled, "")[0] == "generic"
