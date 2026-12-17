@@ -4,7 +4,7 @@ CECS 458/558 term project · **Final submission (Phase 3)** · Krish Patel (sole
 
 | | |
 |---|---|
-| **Pitch video (≤ 10 min, includes the live demo)** | _URL added at submission_ |
+| **Pitch video (≤ 10 min, includes the live demo)** | https://youtu.be/VQo9GMlYYMk |
 | **Final report (≤ 8 pages)** | [`reports/final/final_report.pdf`](reports/final/final_report.pdf) |
 | Repository | `https://github.com/krish-patel1003/CECS558-term-project-studylens` (branch `main`) |
 
