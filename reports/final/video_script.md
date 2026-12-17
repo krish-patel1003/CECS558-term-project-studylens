@@ -2,76 +2,76 @@
 
 Generated from the speaker notes in `slides.html` (`build_slides.py`). Times are the budget per segment;
 the hard limit is 10:00. The demo is recorded separately and spliced in after slide 5.
-**Total budget: 9:33** (spec target 9:30, leaving a 30 s margin).
+**Total budget: 9:47** (spec target 9:30, leaving a 30 s margin).
 
 
-## 1. StudyLens  (0:15)
+## 1. StudyLens  (0:17)
 
-Hi, I'm Krish Patel, and I built StudyLens on my own for this course. StudyLens gives students answers about their own diagrams that they can check.
+Hi, I'm Krish Patel. I built StudyLens by myself for this course. It's a study tool that answers questions about a diagram you give it, and it shows you which parts of the diagram each answer comes from, so you can check it.
 
-## 2. AI reads the labels and guesses the arrows  (0:35)
+## 2. AI reads the labels and guesses the arrows  (0:53)
 
-The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. Here's a real example. A physiology student gives this OpenStax figure of the renin-angiotensin-aldosterone system to a plain vision model and asks what points to aldosterone. It answers widespread vasoconstriction, which is a different arrow. The figure says the adrenal cortex. Students can't see that happening, because the answer sounds right.
+When you give a diagram to an AI model, it reads the labels well, but it often gets the arrows wrong. A 2025 study of nine vision-language models found they recognised the parts of a diagram 87.5 percent of the time, but the arrows between them only 58.9 percent of the time. In my own test, with the arrows of well-known diagrams reversed, the plain model still gave the textbook answer 80 percent of the time. Here is a real case. This is the architecture of an online shop, with an arrow for every call one service makes to another. I asked a plain vision model which services checkout calls. It said payment and email. The figure shows six: payment, email, shipping, currency, cart and the product catalog. A student can't tell, because the answer sounds right.
 
-## 3. Students studying diagrams alone, and their TAs  (0:20)
+## 3. Students studying diagrams alone, and their TAs  (0:27)
 
-Who is it for? First, students in diagram-heavy courses who study alone, and almost all of them already use AI. Second, TAs and instructors, who want answers and practice questions that follow their own figures. Third, platforms that need a checkable diagram-to-graph step.
+StudyLens is mainly for students in courses with a lot of diagrams, like intro biology or computer science, who study on their own. Almost all of them already use AI to study, and about half worry that it makes things up. It's also for TAs and instructors, who want practice questions built from their own figures, and for education platforms that need to turn a figure into structured data.
 
 ## 4. A checkable middle step: the scene graph  (0:40)
 
-The solution is a visible, checkable middle step. You upload, drag in or paste a figure, and StudyLens builds a scene graph: the parts and the directed arrows, drawn over the image. If an arrow is wrong, you fix it in two clicks. Then you ask anything. Structural facts are computed from the graph, the model writes the explanation, and every part it mentions is a reference you can click to see on the figure. The quiz is worded for the kind of diagram, a food web, a cycle, a process or a system, and its answer key also comes from the graph. Everything you do is kept in a session history in your browser, and you can save any diagram or quiz as study notes.
+The idea is to add a step in the middle that you can see and check. StudyLens turns the figure into a scene graph, which is the list of parts and the arrows between them, drawn on top of the image. If an arrow is wrong, you fix it with two clicks. Questions about structure, like what feeds into a part, are answered by a query on the graph, so they are never guessed. The language model only writes the explanation, and every part it mentions links back to the figure. The quiz works the same way: its answer key comes from the graph.
 
-## 5. Learned models perceive; code decides  (0:40)
+## 5. Learned models perceive; code decides  (0:37)
 
-Under the hood, learned models do perception and deterministic code makes the decisions. PaddleOCR reads the text. A small learned model groups text lines into part labels. A Mask R-CNN arrow detector, which I trained on AI2D plus synthetic flowcharts, finds each arrow and its head, and a linker with no AI attaches the ends to parts. Qwen 2.5 VL, a 3-billion-parameter vision-language model, only locates parts without outlines and writes explanations. Answers, quiz keys and references come from NetworkX. The model never invents a coordinate or an answer key. Now let me show it running.
+Inside, AI models handle the reading, and plain code makes the decisions. PaddleOCR reads the text and where it sits. A small model I trained groups the lines of text into part labels. An arrow detector I trained finds each arrow and its head, and simple code attaches both ends to the nearest parts. Qwen, a three-billion-parameter vision-language model, only finds parts that have no box around them and writes the explanations. Answers and quiz keys come from a graph library called NetworkX, so the model never makes up an answer. Let me show you the app.
 
 ## 6. Upload → graph → fix → ask → compare → quiz  (3:15)
 
-DEMO VIDEO: reports/final/studylens_app_demo.mp4 (3:09, silent, recorded with the real model on the laptop). Splice it in here and talk over it. Model waits are sped up to about 1.5 s each (real answers take about 40–75 s on an M4); say so once.
+DEMO VIDEO: reports/final/studylens_app_demo.mp4 (3:09, silent). Splice it in here and talk over it. The model waits are sped up; say so once.
 
-1. (0:00–0:10) Landing page, “Model: qwen2.5-vl-3b” badge. Say: “This is StudyLens running with the real model on my laptop. I'll try three real figures from three subjects.”
+1. (0:00–0:10) Landing page. Say: “This is StudyLens running on my laptop with the real model. I'll try it on three real figures from three different subjects: physiology, cell biology and computer science. The waits for the model are sped up in this video.”
 
-2. (0:10–0:45) PHYSIOLOGY. The OpenStax renin–angiotensin–aldosterone figure is pasted in and extracted. Ask: “Is there a path from Angiotensin I to Aldosterone?” Say: “The green box is computed from the graph: Angiotensin I, the enzyme reaction, Angiotensin II, the adrenal cortex, aldosterone. Every part the explanation mentions links back to the figure.” The path animates and a part is spotlighted.
+2. (0:10–0:45) Physiology figure is pasted in and extracted, then asked “Is there a path from Angiotensin I to Aldosterone?” Say: “First, a figure from a physiology textbook about how the body controls blood pressure. I paste it in, and StudyLens finds the parts and the arrows and draws them on the image. I ask whether there is a path from the first hormone in the chain to the last one. The green box is the answer computed from the graph, and it lists every step of the path. When I click a part in the explanation, it lights up on the figure.”
 
-3. (0:45–0:55) Compare with plain AI runs on the same question. Say: “On this one the plain model also says yes, but only StudyLens shows which arrows prove it.”
+3. (0:45–0:55) Compare with plain AI. Say: “Here I run the same question through the plain model. It also says yes this time, but it can't show which arrows its answer is based on.”
 
-4. (0:55–1:25) CELL BIOLOGY. The MAPK signalling cascade is dropped onto the page. One arrow comes out pointing backwards (MAPK → MEK); I delete it. Say: “Extraction isn't perfect, so I can fix the graph, and everything after this uses my corrected version.” Ask: “Which proteins are upstream of MAPK?” Answer: EGFR, RAS, GTP, GTP-RAS and MEK.
+4. (0:55–1:25) MAPK figure is dropped in; the backwards arrow MAPK → MEK is deleted; then “Which proteins are upstream of MAPK?” Say: “Next, a cell biology figure that shows how a signal travels from the cell surface to the nucleus. I drag it in. The detector read one arrow backwards, so I delete it. Now when I ask which proteins come before MAPK, the answer is computed from my corrected graph.”
 
-5. (1:25–1:55) COMPUTER SCIENCE. Online Boutique microservices, picked from the demo menu. Ask: “Which entities have no incoming arrows?” The first answer wrongly includes payment, because one arrow was read the wrong way. I remove payment → email, add checkout → payment, and ask again: now only loadgenerator. Say: “One wrong arrow changes the answer, and fixing it fixes the answer.”
+5. (1:25–1:55) Online Boutique microservices from the menu; “Which entities have no incoming arrows?”; payment → email removed, checkout → payment added; asked again. Say: “The last figure is a computer science one, a microservices architecture. I ask which services have no incoming arrows. It says loadgenerator and payment, but that's wrong, because checkout calls payment. One arrow was read the wrong way. I remove it, add the right one, and ask again. Now the answer is only loadgenerator.”
 
-6. (1:55–2:35) Make a quiz. Point at “Question style: System / architecture (detected)”. Say: “The quiz is worded for this kind of diagram, and every answer key is computed from the graph, never the model.” A wrong answer shows the arrows that prove the right one. Switch the style, make a new quiz, save it as notes.
+6. (1:55–2:35) Quiz. Say: “Now the quiz. It noticed this is a system diagram, so the questions are about services and requests. The answer key comes from the graph, not from the model. When I pick a wrong answer, it shows the arrows that prove the right one. I can save the quiz as notes.”
 
-7. (2:35–2:55) Open History. Say: “My session stays in this browser.” The physiology figure and its question come back instantly with no model call; save its notes as Markdown.
+7. (2:35–2:55) History. Say: “Everything I did is saved in my browser's history. I can open the first figure again, and its answer comes back right away, without running the model.”
 
-8. (2:55–3:10) Evaluation tab: the synthetic pilot and the counterfactual run, the same results as the next slides. Cut back to the slides.
+8. (2:55–3:10) Evaluation tab. Say: “The app also shows my evaluation results, which I'll go through next.”
 
-## 7. Same questions, four conditions, paired tests  (0:45)
+## 7. Same questions, four conditions, paired tests  (0:40)
 
-How I measured it. Every condition answers the same questions: the plain model alone, StudyLens, StudyLens on the true graph as an upper bound, and the model boxing its own answer. I report bootstrap confidence intervals and paired McNemar tests, and I froze the system before the final runs. The biggest Phase 3 change was graph detection: a trained arrow detector replaced the model's arrow list. Arrow F1 on the pilot went from 0.61 to 0.94, and on unseen textbook figures the share of cited arrows that are real went from 37 to 77 percent. I'll be honest that on real figures the end-to-end F1 is still 0.35, because only half the arrows have both of their parts found.
+To measure this, I asked every system the same questions: the plain vision model, StudyLens, and StudyLens given the correct graph, which shows the best it could do. The biggest change in this phase was a trained arrow detector, which replaced the model's own list of arrows. On my synthetic diagrams, arrow F1 went from 0.61 to 0.94. On textbook figures it had never seen, the share of cited arrows that really exist went from 37 to 77 percent. Real figures are still hard: end-to-end arrow F1 there is only 0.35, mostly because one end of many arrows isn't matched to a part.
 
-## 8. Following the figure, not the textbook  (0:45)
+## 8. Following the figure, not the textbook  (0:38)
 
-The results. On the synthetic pilot, StudyLens gets 83 percent against 50 for the plain model, and every remaining error is an extraction error, not a reasoning error. The key result is on the right: diagrams of well-known processes with the arrows reversed. The plain model drops from 89 to 11 percent because it answers from memory. StudyLens stays at 99 percent when it keeps the graph's "no arrow" answers. It beats the plain model on 111 questions and loses on none.
+On the synthetic questions, StudyLens was right 83 percent of the time, against 50 percent for the plain model, and every one of its remaining errors came from reading the diagram, not from reasoning. The chart on the right matters most. These are familiar processes with every arrow reversed. The plain model falls from 89 percent to 11, because it answers with the textbook instead of the figure. StudyLens stays at 99 percent when it trusts the graph's “no arrow” answers. It was right where the plain model was wrong 111 times, and never the other way around.
 
-## 9. Freemium for students, licences for courses  (0:40)
+## 9. Freemium for students, licences for courses  (0:38)
 
-The business. Students get a freemium plan at about four dollars a month, close to Khanmigo. Using measured GPU times, a paying student costs a dollar sixty-three a month with the current model, a 59 percent margin. A product needs a commercially licensed 7-billion-parameter model. Served naively it loses money, but with batching and explanations on request it keeps a 49 percent margin, because explanations are 84 percent of GPU time. The path to market is intro courses, then a pilot with one instructor, then department licences inside the LMS, and an extraction API. The edge over free assistants is checkability and following the instructor's figure.
+Students would get a free tier and a paid plan at about four dollars a month, close to Khanmigo. With the GPU times I measured, a paying student costs about a dollar sixty-three a month to serve, a 59 percent margin. A real product needs a commercially licensed model, which costs more, but explanations take 84 percent of GPU time, so batching and writing explanations only on request keeps the margin at 49 percent. I would start with one course, then sell department licences. Free assistants can't show which arrow an answer came from, and that is the advantage.
 
-## 10. Stateless servers, a GPU queue, linear scaling  (0:30)
+## 10. Stateless servers, a GPU queue, linear scaling  (0:38)
 
-Scaling. The server keeps no state. Images are processed in memory, and the graph and the session history live in the browser, so API servers scale horizontally, and one process handled about 200 requests a second with no errors. Only model calls queue for the GPU. A new diagram takes 20 seconds on a T4, and a simulation driven by the measured times puts one T4 at about 100 peak-hour students. Both the model and the dataset are non-commercial, so launch means a licensed model and retraining on synthetic data, and I've already built that generator.
+The server doesn't store anything. Images are processed in memory, and the graph and history stay in the browser, so servers can be added freely. In a load test, one server process handled about 200 requests a second with no errors. The only bottleneck is the GPU. A new diagram takes about 20 seconds on a T4, and a simulation based on my measurements puts one T4 at about 100 students at peak hours. The current model and dataset are non-commercial, so a launch means a licensed model and retraining on synthetic data; I've already built the data generator.
 
-## 11. Where it still fails, and why  (0:30)
+## 11. Where it still fails, and why  (0:27)
 
-Limitations. I reviewed every one of the 85 failures by hand. Half are routing: the graph correctly says there is no arrow, and the policy lets the image model answer anyway. Every missed arrow crosses another arrow. On real textbook figures, arrow extraction is still weak, and my highlights trail the model's own boxes slightly. The test diagrams are cleaner than real pages, and there is no user study yet.
+I went through all 85 failures by hand. About half are a routing problem: the graph correctly says there is no arrow, but the image model is allowed to answer anyway, from memory. Every arrow the detector missed crosses another arrow. On real textbook pages, arrow extraction is still the weak point. My test diagrams are also cleaner than real pages, and I haven't tested it with students yet.
 
-## 12. From prototype to a course pilot  (0:28)
+## 12. From prototype to a course pilot  (0:27)
 
-Next. In the short term: keep the graph's "no arrow" answer when the detector is confident, which removes half the failures, improve recall on crossing arrows, read arrow labels like yes and no as arrow relations, so flowcharts get questions about what flows along each arrow, and add PDF input. For a commercial product: a licensed model with batched serving, and detectors retrained on synthetic data. And to validate it: a pilot in one course with an instructor, human-rated explanations, and LMS integration.
+The first fix is to trust the graph when the detector is confident there is no arrow, which removes about half the failures. After that, I would improve crossing arrows, read labels on arrows such as yes and no in flowcharts, and accept PDFs. A product needs a licensed model and detectors retrained on synthetic data. To validate it, I would run a pilot in one course with an instructor.
 
 ## 13. Structure you can see, answers you can check  (0:10)
 
-To sum up: StudyLens makes the structure of a diagram visible and its answers checkable. Every number in this video is linked from the README's grader checklist to the script that produced it. Thank you.
+So, StudyLens turns a diagram into a graph you can see and correct, and every answer it gives can be checked against the figure. Thank you.
 
 ---
 
