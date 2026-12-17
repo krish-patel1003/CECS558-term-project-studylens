@@ -112,8 +112,9 @@ def samples():
     out = []
     demo = settings.demo_dir / "manifest.json"
     if demo.exists():  # the demo set first: real figures, with questions checked to give a computed fact
+        # "chips" are suggestions; the "type_yourself" question is left out on purpose (typed on camera)
         out += [{"file": d["file"], "title": d["title"], "group": "Demo set (real figures)",
-                 "example_questions": d["example_questions"][:4]} for d in json.loads(demo.read_text())["diagrams"]]
+                 "example_questions": [c["q"] for c in d["chips"]][:6]} for d in json.loads(demo.read_text())["diagrams"]]
     path = settings.synthetic_dir / "manifest.json"
     if path.exists():
         out += [{"file": d["file"], "title": d["title"], "group": "Synthetic test diagrams",

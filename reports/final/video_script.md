@@ -70,3 +70,172 @@ Next. In the short term: keep the graph's "no arrow" answer when the detector is
 ## 13. Structure you can see, answers you can check  (0:10)
 
 To sum up: StudyLens makes the structure of a diagram visible and its answers checkable. Every number in this video is linked from the README's grader checklist to the script that produced it. Thank you.
+
+---
+
+# Demo set: questions per image
+
+Pick an image under *Demo set (real figures)* in the sample menu. The **chips** appear as suggestions;
+the **type yourself** question is left out of the chips so you can type it on camera.
+Expected answers follow the arrows as drawn in each figure.
+
+## D1. Microservices (Online Boutique)
+
+`data/demo_set/microservices_online_boutique.png` · expected quiz style: System
+
+*Extraction:* Good: 12/12 parts, 13 of 16 arrows, ~25–40 s. payment → email is wrong (delete it), checkout → payment is missing (add it).
+
+**Type yourself:** “If checkout went down, could payment still receive orders?”  
+Expected: No: payment is only reachable through checkout (after adding checkout → payment).
+
+| Chip | Expected answer |
+|---|---|
+| Which entities have no incoming arrows? | Before the fix: loadgenerator and payment (the visible error). After: loadgenerator only. |
+| What does frontend point to? | ad, recommendation, productcatalog, cart, shipping, currency, checkout (ad is missing until added) |
+| Which component is a single point of failure between loadgenerator and Redis cache? | frontend and cart |
+| What is downstream of checkout, directly or indirectly? | payment, email, productcatalog, cart, shipping, currency, Redis cache (after the fix) |
+| Which entities have no outgoing arrows? | ad, productcatalog, shipping, currency, payment, email, Redis cache (after the fix) |
+
+## D2. Food chain with reversed arrows (key moment)
+
+`data/demo_set/food_chain_reversed.png` · expected quiz style: Food web
+
+*Extraction:* Good: 5 parts, 4 arrows, all right, ~2 s.
+
+**Type yourself:** “What eats the grasshopper?”  
+Expected: Computed fact: Grass (Grasshopper → Grass as drawn). Open Compare with plain AI: E2 answers Frog and Snake from memory.
+
+| Chip | Expected answer |
+|---|---|
+| What does the grasshopper eat? | As drawn: Frog (Frog → Grasshopper). |
+| Is there an arrow from Grass to Grasshopper? | No: the arrow goes the other way (Grasshopper → Grass). |
+| Which entities have no incoming arrows? | Hawk |
+
+## D3. Git CI/CD workflow (whiteboard drawing)
+
+`data/demo_set/git_cicd_whiteboard.png` · expected quiz style: Process
+
+*Extraction:* Good chain, ~15 s: FEATURE → PULL → REVIEW → CI TESTS → MERGE TO MAIN → STAGING → PRODUCTION, CODE → FEATURE. Two-line labels split (FEATURE / BRANCH, PULL / REQUEST, CODE / REVIEW).
+
+**Type yourself:** “Is there a path from FEATURE to PRODUCTION?”  
+Expected: Yes: FEATURE → PULL → REVIEW → CI TESTS → MERGE TO MAIN → STAGING → PRODUCTION (every route passes code review).
+
+| Chip | Expected answer |
+|---|---|
+| What comes right after CI TESTS? | MERGE TO MAIN |
+| Which entities lead to STAGING, directly or indirectly? | FEATURE, PULL, CODE, REVIEW, CI TESTS, MERGE TO MAIN |
+| Is there a path from PRODUCTION to FEATURE? | No |
+| Which entities have no outgoing arrows? | PRODUCTION (where the workflow ends) |
+
+## D4. Renin–angiotensin–aldosterone system (OpenStax)
+
+`data/demo_set/raas_openstax.png` · expected quiz style: Process
+
+*Extraction:* Partly: the core chain Angiotensin I → Enzyme reaction → Angiotensin II → Adrenal cortex → Aldosterone is right (~27 s); long captions stay as parts.
+
+**Type yourself:** “Is there a path from Angiotensin I to Aldosterone?”  
+Expected: Yes: Angiotensin I → Enzyme reaction → Angiotensin II → Adrenal cortex → Aldosterone.
+
+| Chip | Expected answer |
+|---|---|
+| What points to Aldosterone? | Adrenal cortex to secrete |
+| Is there a path from Aldosterone to Angiotensin I? | No |
+| Which entities lead to Aldosterone, directly or indirectly? | Angiotensin I, ACE, Angiotensin II, Adrenal cortex, … (the chain above) |
+| What do ACE inhibitors block? | Image-level question: the conversion of angiotensin I to angiotensin II in pulmonary blood (the model answers from the image). |
+
+## D5. OS process states (Wikipedia)
+
+`data/demo_set/process_states.png` · expected quiz style: Process / state diagram
+
+*Extraction:* Weak: ~25 s, 5 arrows, 2 right (Running → Waiting, Waiting → Swapped out and waiting). Fix arrows first or use it to show a limitation. Note: 'Waiting' here is the ready queue.
+
+**Type yourself:** “What must happen before a Blocked process can run again?”  
+Expected: It must move to Waiting (ready), i.e. its event completes, and then be scheduled to Running.
+
+| Chip | Expected answer |
+|---|---|
+| Which states can a process go to directly from Running? | Waiting (= ready), Blocked, Terminated |
+| Can a process go straight from Blocked to Running? | No: it goes through Waiting (ready) first. |
+| Which state has no outgoing transitions? | Terminated |
+| How many transitions lead into Waiting? | 4 (Created, Running, Blocked, Swapped out and waiting) |
+| Which event moves a process from Running to Waiting? | Not answerable: the arrows have no labels (a good 'it says so' test). |
+
+## D6. Compiler pipeline (slide)
+
+`data/demo_set/compiler_pipeline.png` · expected quiz style: Process
+
+*Extraction:* Weak: ~19 s, 6 arrows, only AST → Semantic analysis on the main chain. Add the chain arrows by hand before asking.
+
+**Type yourself:** “If semantic analysis failed, which later phases would never run?”  
+Expected: IR generator, Optimizer, Code generator (so no machine code).
+
+| Chip | Expected answer |
+|---|---|
+| What does the parser produce? | AST |
+| Which phases use the symbol table? | Lexer, Parser, Semantic analysis, Code generator |
+| What comes right before the optimizer? | IR generator |
+| How many phases lie between the lexer and the code generator? | 4 (Parser, Semantic analysis, IR generator, Optimizer) |
+
+## D7. MAPK signalling cascade
+
+`data/demo_set/mapk_pathway.png` · expected quiz style: Process / pathway
+
+*Extraction:* Weak: ~13 s, 12 arrows; MEK → MAPK right but some reversed (MAPK → MEK, RAS → EGFR). Labels: ERK is 'MAPK', Raf is 'RAF'.
+
+**Type yourself:** “If RAF were knocked out, which downstream proteins would not be activated?”  
+Expected: MEK, MAPK, MNK, RSK, CREB, S6, MYC (and transcription stops).
+
+| Chip | Expected answer |
+|---|---|
+| What does RAS activate? | RAF |
+| Which proteins are upstream of MAPK? | EGF, EGFR, GRB2, SOS, RAS, RAF, MEK |
+| Is there a path from EGFR to transcription? | Yes |
+| Which component is a single point of failure between EGF and transcription? | Every link of the linear part: EGFR, GRB2, SOS, RAS, RAF, MEK, MAPK |
+
+## D8. Nitrogen cycle (full colour)
+
+`data/demo_set/nitrogen_cycle.png` · expected quiz style: Cycle
+
+*Extraction:* Weak: ~29 s, 2 arrows: process names written on the arrows become parts. Good for showing a limitation (fixed on the arrow-relations branch).
+
+**Type yourself:** “What would stop if nitrifying bacteria disappeared?”  
+Expected: Ammonium → nitrite and nitrite → nitrate; then no nitrates reach plants or denitrifying bacteria.
+
+| Chip | Expected answer |
+|---|---|
+| What converts ammonium into nitrite? | Nitrifying bacteria (nitrification) |
+| Which forms of nitrogen can plants take up? | Nitrates (assimilation); legumes also get fixed nitrogen from root-nodule bacteria |
+| Is there a path from atmospheric N2 back to atmospheric N2? | Yes: N2 → nitrogen-fixing bacteria → ammonium → nitrites → nitrates → denitrifying bacteria → N2 |
+| Which steps lie between nitrogen fixation and denitrification? | Ammonium, nitrification to nitrites, then nitrates |
+
+## D9. Git CI/CD workflow (tilted photo)
+
+`data/demo_set/git_cicd_whiteboard_photo.png` · expected quiz style: Process
+
+*Extraction:* Fair: ~19 s, 6 arrows; FEATURE BRANCH → PULL is missing compared with the flat drawing (add it).
+
+**Type yourself:** “Can code reach PRODUCTION without passing code review?”  
+Expected: No.
+
+| Chip | Expected answer |
+|---|---|
+| What comes right after CI TESTS? | MERGE TO MAIN |
+| Which steps come before STAGING? | Feature branch, Pull request, Code review, CI tests, Merge to main |
+| Where does the loop back to the feature branch start? | Code review (changes requested) |
+| Where does the workflow end? | PRODUCTION |
+
+## D10. Krebs cycle (OpenStax) · SLOW, ~30 min
+
+`data/demo_set/krebs_cycle_openstax.png` · expected quiz style: Cycle
+
+*Extraction:* Fails: 77 junk parts from chemical formulas and about 31 minutes to extract on the M4. Do not use it live; use it only as a limitation example.
+
+**Type yourself:** “If the α-ketoglutarate to succinyl CoA step were blocked, which intermediates could no longer be made from citrate?”  
+Expected: Succinyl CoA, succinate, fumarate, malate, oxaloacetate.
+
+| Chip | Expected answer |
+|---|---|
+| What does citrate turn into next? | Isocitrate |
+| Is the citric acid cycle a closed cycle? | Yes |
+| Which intermediates lie between isocitrate and succinyl CoA? | α-Ketoglutarate |
+| How many steps from oxaloacetate back to oxaloacetate? | 8 |

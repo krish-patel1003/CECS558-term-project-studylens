@@ -42,6 +42,28 @@ def titles_of(src: str) -> list[str]:
     return [html.unescape(re.sub(r"<[^>]+>", "", (re.search(r"<h1[^>]*>(.*?)</h1>", s, flags=re.S) or [None, ""])[1])).strip() for s in secs]
 
 
+def demo_set_section() -> list[str]:
+    """The demo set (data/demo_set/manifest.json): per image, the suggestion chips and the one question
+    left out of them to type on camera, with the expected answers."""
+    import json
+    path = HERE.parent.parent / "data" / "demo_set" / "manifest.json"
+    if not path.exists():
+        return []
+    out = ["---", "", "# Demo set: questions per image", "",
+           "Pick an image under *Demo set (real figures)* in the sample menu. The **chips** appear as suggestions;",
+           "the **type yourself** question is left out of the chips so you can type it on camera.",
+           "Expected answers follow the arrows as drawn in each figure.", ""]
+    for i, d in enumerate(json.loads(path.read_text(encoding="utf-8"))["diagrams"], 1):
+        t = d["type_yourself"]
+        out += [f"## D{i}. {d['title'].removeprefix('Demo · ')}", "",
+                f"`data/demo_set/{d['file']}` · expected quiz style: {d['expected_type']}", "",
+                f"*Extraction:* {d['extraction']}", "",
+                f"**Type yourself:** “{t['q']}”  ", f"Expected: {t['a']}", "",
+                "| Chip | Expected answer |", "|---|---|"]
+        out += [f"| {c['q']} | {c['a']} |" for c in d["chips"]] + [""]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k in ("playwright", "pymupdf", "pptx"):
@@ -93,6 +115,7 @@ def main():
         body = (n[m.end():] if m else n).replace("\n", "\n\n")  # one paragraph per line in Markdown
         lines += [f"## {i + 1}. {t}  ({m.group(1)}:{m.group(2)})" if m else f"## {i + 1}. {t}", "", body, ""]
     lines.insert(4, f"**Total budget: {total // 60}:{total % 60:02d}** (spec target 9:30, leaving a 30 s margin).\n")
+    lines += demo_set_section()
     (HERE / "video_script.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote slides.pdf, slides.pptx ({doc.page_count} slides), video_script.md (budget {total // 60}:{total % 60:02d})")
     if total > LIMIT_S:
