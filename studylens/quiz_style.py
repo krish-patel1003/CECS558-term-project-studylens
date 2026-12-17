@@ -30,7 +30,8 @@ evaporation condensation precipitation collection runoff infiltration transpirat
 anaphase telophase cytokinesis magma sediment sedimentary igneous metamorphic nebula protostar""".split())
 _SYSTEM = set("""server servers client clients database db api gateway router cache service services queue browser cloud
 firewall switch modem internet frontend backend cli web proxy dns cdn storage container kubernetes microservice
-load balancer laptop phone wifi app transformer substation transmission grid power generator turbine meter""".split())
+load balancer laptop phone wifi app transformer substation transmission grid power generator turbine meter
+redis checkout cart email productcatalog catalog recommendation currency auth inventory notification loadgenerator""".split())
 _PROCESS = set("""start end begin finish input output build test deploy commit review merge parse compile lexer parser
 tokens optimize optimizer codegen request response mouth esophagus stomach intestine step stage approve submit
 hypothesis experiment observation conclusion analyze design plan requirements implementation verification maintenance

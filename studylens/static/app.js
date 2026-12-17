@@ -247,7 +247,7 @@ function renderGraph() {
   resetQuiz();
   const nl = $("nodes"), el = $("edges");
   nl.innerHTML = ""; el.innerHTML = ""; $("warnings").innerHTML = "";
-  $("gsource").textContent = graph ? `(source: ${graph.source})` : "";
+  $("gsource").textContent = graph ? `Source: ${graph.source}` : "";
   $("graphHint").hidden = !!graph;
   if (!graph) { drawOverlay(); return; }
   for (const w of graph.warnings || []) { const d = document.createElement("div"); d.textContent = "⚠ " + w; $("warnings").append(d); }

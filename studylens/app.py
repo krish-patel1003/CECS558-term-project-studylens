@@ -359,10 +359,14 @@ def eval_runs():
             d = json.loads(p.read_text())
         except json.JSONDecodeError:
             continue
+        summ = d.get("summary") if isinstance(d, dict) else None
+        if not isinstance(summ, dict) or not isinstance(summ.get("conditions"), (list, dict)):
+            continue  # other result files (sweeps, cost model, latency): reported in docs/, not viewable here
         runs.append({"run": p.stem, "title": d.get("title", p.stem), "dataset": d.get("dataset", "synthetic"),
-                     "created": d.get("created"), "n_questions": d.get("summary", {}).get("n_questions")})
-    # AI2D runs first
-    runs.sort(key=lambda r: (r["dataset"] != "ai2d", r["run"]))
+                     "created": d.get("created"), "n_questions": summ.get("n_questions")})
+    # the headline runs first: the synthetic pilot, then the counterfactual set, then AI2D, then the rest
+    first = {"pilot_eval": 0, "counterfactual_eval": 1}
+    runs.sort(key=lambda r: (first.get(r["run"], 2), r["dataset"] != "ai2d", r["run"]))
     return {"runs": runs}
 
 

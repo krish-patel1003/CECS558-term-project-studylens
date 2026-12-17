@@ -52,10 +52,13 @@ def test_mcnemar_and_bootstrap():
 
 def test_eval_api(tmp_path, monkeypatch):
     monkeypatch.setattr(app_mod, "RESULTS", tmp_path)
-    (tmp_path / "ai2d_eval.json").write_text(json.dumps({"dataset": "ai2d", "title": "t", "summary": {"n_questions": 3}, "records": []}))
+    (tmp_path / "ai2d_eval.json").write_text(json.dumps({"dataset": "ai2d", "title": "t", "summary": {"n_questions": 3, "conditions": ["E2", "E3"]}, "records": []}))
+    (tmp_path / "pilot_eval.json").write_text(json.dumps({"title": "p", "summary": {"n_questions": 5, "conditions": ["E1"]}}))
+    (tmp_path / "detector_sweep.json").write_text(json.dumps({"title": "a sweep the tab cannot show", "rows": []}))
     c = TestClient(app_mod.app)
     runs = c.get("/api/eval").json()["runs"]
-    assert runs[0]["run"] == "ai2d_eval" and runs[0]["dataset"] == "ai2d"
+    # only runs the tab can render are listed (a sweep without per-condition results is not), the pilot first
+    assert [r["run"] for r in runs] == ["pilot_eval", "ai2d_eval"] and runs[1]["dataset"] == "ai2d"
     assert c.get("/api/eval/ai2d_eval").json()["summary"]["n_questions"] == 3
     assert c.get("/api/eval/..%2Fsecret").status_code == 404
     assert c.get("/api/ai2d/image/..%2F..%2FREADME.md").status_code == 404

@@ -3,18 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5f7">
 <title>StudyLens</title>
-<link rel="stylesheet" href="/static/style.css?v=0.6.2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071e3'/%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css?v=0.8.0">
 </head>
 <body>
-<header>
-  <h1>StudyLens</h1>
-  <nav>
-    <button class="tab active" data-tab="ask">Ask</button>
-    <button class="tab" data-tab="eval">Evaluation</button>
-  </nav>
-  <button type="button" id="histBtn" class="histbtn" aria-controls="histDrawer" aria-expanded="false">History <span id="histCount" class="histcount">0</span></button>
-  <span id="backend" class="badge">checking backend…</span>
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><circle cx="14" cy="14" r="7"/><path d="M19 19l6 6"/></svg>
+      <h1>StudyLens</h1>
+    </div>
+    <nav class="segmented" aria-label="View">
+      <button class="tab active" data-tab="ask">Ask</button>
+      <button class="tab" data-tab="eval">Evaluation</button>
+    </nav>
+    <div class="appbar-right">
+      <span id="backend" class="badge">checking backend…</span>
+      <button type="button" id="histBtn" class="histbtn" aria-controls="histDrawer" aria-expanded="false">History <span id="histCount" class="histcount">0</span></button>
+    </div>
+  </div>
 </header>
 
 <aside id="histDrawer" class="drawer" hidden role="dialog" aria-label="Session history">
@@ -28,12 +37,16 @@
 </aside>
 
 <main id="tab-ask" class="flow">
+  <div class="hero">
+    <h2 class="hero-title">Understand any diagram.<br><span>Check every answer.</span></h2>
+    <p class="hero-sub">StudyLens turns a figure into a graph of its parts and arrows that you can see and correct. Answers and quiz keys are computed from that graph, and every part the explanation mentions points back to the figure.</p>
+  </div>
   <section class="panel">
-    <h2>1 · Diagram and graph extraction</h2>
+    <div class="sechead"><span class="eyebrow">Step 1</span><h2>Diagram</h2><p class="sub">Upload, drop or paste a figure, then extract its parts and arrows.</p></div>
     <div class="split">
       <div>
         <div class="row">
-          <label class="btn">Upload image<input type="file" id="file" accept="image/*,.heic,.heif" hidden></label>
+          <label class="btn">Choose image…<input type="file" id="file" accept="image/*,.heic,.heif" hidden></label>
           <select id="samples"><option value="">…or pick a bundled sample</option></select>
         </div>
         <p class="hint" id="limits">You can also drag an image onto the page or paste it from the clipboard. Images are processed in memory and not stored on the server.</p>
@@ -58,11 +71,11 @@
         <details id="rawbox" hidden><summary>Raw model output</summary><pre id="raw"></pre></details>
       </div>
       <div>
-        <h3>Extracted graph <small id="gsource"></small></h3>
+        <h3>Extracted graph</h3><p class="gsource" id="gsource"></p>
         <div id="warnings"></div>
         <div class="cols">
           <div><h4>Entities</h4><ul id="nodes"></ul></div>
-          <div><h4>Arrows (source → target)</h4><ul id="edges"></ul>
+          <div><h4>Arrows</h4><ul id="edges"></ul>
             <div class="row small">
               <select id="addSrc"></select> → <select id="addTgt"></select>
               <button id="addEdge" title="Correct a missed arrow">add</button>
@@ -75,7 +88,7 @@
   </section>
 
   <section class="panel">
-    <h2>2 · Ask a question</h2>
+    <div class="sechead"><span class="eyebrow">Step 2</span><h2>Ask</h2><p class="sub">Ask anything about the figure, or start from a suggestion.</p></div>
     <form id="askForm">
       <div class="row"><input id="q" placeholder="Type any question, e.g. What eats the rabbit?  or pick a suggestion below" autocomplete="off">
       <button type="submit" id="askBtn">Ask</button></div>
@@ -86,7 +99,7 @@
   </section>
 
   <section class="panel" id="answerPanel">
-    <h2>3 · Answer <small>every reference is clickable and highlights the part on the diagram</small></h2>
+    <div class="sechead"><span class="eyebrow">Step 3</span><h2>Answer</h2><p class="sub">Facts come from the graph. Click any reference to see it on the figure.</p></div>
     <div class="answer-grid">
       <div>
         <div class="pipe" id="pipe-EX-wrap"><div id="pipes-main"></div></div>
@@ -98,7 +111,7 @@
       </div>
     </div>
     <details id="compareBox">
-      <summary><b>Compare with plain AI</b> <span class="hint">E1 OCR text only · E2 image only · E3 graph query (the evaluated conditions)</span></summary>
+      <summary><b>Compare with plain AI</b><span class="hint">E1 OCR text only · E2 image only · E3 graph query (the evaluated conditions)</span></summary>
       <div class="row small"><button type="button" id="compareBtn">Run the comparison for this question</button><span class="hint">They run one after another on the same GPU (≈1–2 min).</span></div>
       <div class="legend"><span class="lg st-pending">waiting</span><span class="lg st-running">running</span><span class="lg st-done">done</span><span class="lg st-skipped">not needed</span><span class="lg st-error">error</span></div>
       <div class="pipes" id="pipes"></div>
@@ -106,7 +119,7 @@
   </section>
 
   <section class="panel" id="quizPanel">
-    <h2>4 · Quiz yourself <small>the answer key is computed from the graph, never by the model</small></h2>
+    <div class="sechead"><span class="eyebrow">Step 4</span><h2>Quiz</h2><p class="sub">Questions worded for this kind of diagram. The answer key comes from the graph, never the model.</p></div>
     <div class="row"><button type="button" id="quizBtn" disabled>Make a quiz</button>
       <button type="button" id="quizNew" class="secondary" hidden>New quiz</button>
       <label class="hint quizstyle">Question style
@@ -128,8 +141,8 @@
     <div id="evalBody"><p class="hint">Loading…</p></div>
   </section>
 </main>
-<script src="/static/history.js?v=0.6.2"></script>
-<script src="/static/notes.js?v=0.6.2"></script>
-<script src="/static/app.js?v=0.6.2"></script>
+<script src="/static/history.js?v=0.8.0"></script>
+<script src="/static/notes.js?v=0.8.0"></script>
+<script src="/static/app.js?v=0.8.0"></script>
 </body>
 </html>
