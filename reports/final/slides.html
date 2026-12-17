@@ -147,7 +147,7 @@
   <div style="margin-top:1.5in" class="kicker">Live demo · about 3 minutes</div>
   <h1 style="font-size:50pt">Upload → graph → fix → ask → compare → quiz</h1>
   <p class="muted" style="font-size:20pt; margin-top:0.25in">A real run of the app with the model loaded. Waits for the model are cut and captioned, not hidden.</p>
-  <div class="foot"><span>Demo diagram: not a bundled sample</span><span>demo</span></div>
+  <div class="foot"><span>Demo diagram: not a bundled sample</span><span>6</span></div>
   <aside class="notes">[3:15] DEMO, recorded separately and spliced in. Real model running on the laptop. Use a fresh browser window, so the history starts empty. Caption every model wait as “sped up” (answers take about 40–75 s on an M4); never hide that there was a wait.
 1. (0:00–0:15) App open, “Model: qwen2.5-vl-3b” badge visible. Say: “This is StudyLens running with the real model on my laptop.”
 2. (0:15–0:45) Open data/demo_inputs/photo_rotated.jpg in Preview, copy it, and paste it into the app with Cmd+V. Click Extract graph. Say: “I paste a tilted phone photo of a pond food chain. It isn't a bundled sample. OCR, the grouping model and the arrow detector build the graph in about a second: four parts and three arrows, drawn on the photo.”
@@ -171,7 +171,7 @@
     </div>
     <div style="flex:1.25"><img class="fig" src="../../docs/figures/chart_arrows.png"></div>
   </div>
-  <div class="foot"><span>docs/evaluation.md §1–§11 · results/*.json</span><span>6</span></div>
+  <div class="foot"><span>docs/evaluation.md §1–§11 · results/*.json</span><span>7</span></div>
   <aside class="notes">[0:45] How I measured it. Every condition answers the same questions: the plain model alone, StudyLens, StudyLens on the true graph as an upper bound, and the model boxing its own answer. I report bootstrap confidence intervals and paired McNemar tests, and I froze the system before the final runs. The biggest Phase 3 change was graph detection: a trained arrow detector replaced the model's arrow list. Arrow F1 on the pilot went from 0.61 to 0.94, and on unseen textbook figures the share of cited arrows that are real went from 37 to 77 percent. I'll be honest that on real figures the end-to-end F1 is still 0.35, because only half the arrows have both of their parts found.</aside>
 </section>
 
@@ -187,7 +187,7 @@
     <p style="flex:1"><b>83.2%</b> vs <b>49.7%</b> for the plain VLM on 304 questions; all 42 remaining graph errors are extraction errors, none are reasoning errors.</p>
     <p style="flex:1">All arrows reversed: <b>98.9%</b> vs <b>11.0%</b>. StudyLens beats the plain VLM on 111 questions and loses on none (p &lt; 0.001).</p>
   </div>
-  <div class="foot"><span>95% bootstrap CIs · exact McNemar tests</span><span>7</span></div>
+  <div class="foot"><span>95% bootstrap CIs · exact McNemar tests</span><span>8</span></div>
   <aside class="notes">[0:45] The results. On the synthetic pilot, StudyLens gets 83 percent against 50 for the plain model, and every remaining error is an extraction error, not a reasoning error. The key result is on the right: diagrams of well-known processes with the arrows reversed. The plain model drops from 89 to 11 percent because it answers from memory. StudyLens stays at 99 percent when it keeps the graph's "no arrow" answers. It beats the plain model on 111 questions and loses on none.</aside>
 </section>
 
@@ -215,7 +215,7 @@
       <p><b>Edge vs free assistants:</b> they cannot show which arrow supports an answer, and they follow the textbook, not the instructor's figure.</p>
     </div>
   </div>
-  <div class="foot"><span>docs/business.md · results/cost_model*.json</span><span>8</span></div>
+  <div class="foot"><span>docs/business.md · results/cost_model*.json</span><span>9</span></div>
   <aside class="notes">[0:40] The business. Students get a freemium plan at about four dollars a month, close to Khanmigo. Using measured GPU times, a paying student costs a dollar sixty-three a month with the current model, a 59 percent margin. A product needs a commercially licensed 7-billion-parameter model. Served naively it loses money, but with batching and explanations on request it keeps a 49 percent margin, because explanations are 84 percent of GPU time. The path to market is intro courses, then a pilot with one instructor, then department licences inside the LMS, and an extraction API. The edge over free assistants is checkability and following the instructor's figure.</aside>
 </section>
 
@@ -232,7 +232,7 @@
       <p class="muted">Licence path: the 3B model and AI2D are non-commercial → a licensed VLM, and detector weights retrained on synthetic data (generator already built).</p>
     </div>
   </div>
-  <div class="foot"><span>results/load_test.json · results/latency.json</span><span>9</span></div>
+  <div class="foot"><span>results/load_test.json · results/latency.json</span><span>10</span></div>
   <aside class="notes">[0:30] Scaling. The server keeps no state. Images are processed in memory, and the graph and the session history live in the browser, so API servers scale horizontally, and one process handled about 200 requests a second with no errors. Only model calls queue for the GPU. A new diagram takes 20 seconds on a T4, and a simulation driven by the measured times puts one T4 at about 100 peak-hour students. Both the model and the dataset are non-commercial, so launch means a licensed model and retraining on synthetic data, and I've already built that generator.</aside>
 </section>
 
@@ -252,7 +252,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span>results/failure_analysis.json · docs/evaluation.md §9–§10</span><span>10</span></div>
+  <div class="foot"><span>results/failure_analysis.json · docs/evaluation.md §9–§10</span><span>11</span></div>
   <aside class="notes">[0:30] Limitations. I reviewed every one of the 85 failures by hand. Half are routing: the graph correctly says there is no arrow, and the policy lets the image model answer anyway. Every missed arrow crosses another arrow. On real textbook figures, arrow extraction is still weak, and my highlights trail the model's own boxes slightly. The test diagrams are cleaner than real pages, and there is no user study yet.</aside>
 </section>
 
@@ -261,11 +261,11 @@
   <div class="kicker">Roadmap</div>
   <h1>From prototype to a course pilot</h1>
   <div class="cols" style="margin-top:0.3in">
-    <div class="card" style="flex:1"><h2>Next 3 months</h2><ul><li>Keep the graph's “no arrow” when the detector is confident</li><li>Detector recall on crossing arrows</li><li>Arrow labels (yes/no, Query, task) as arrow relations</li><li>PDF and slide input</li></ul></div>
+    <div class="card" style="flex:1"><h2>Next improvements</h2><ul><li>Keep the graph's “no arrow” when the detector is confident</li><li>Detector recall on crossing arrows</li><li>Arrow labels (yes/no, Query, task) as arrow relations</li><li>PDF and slide input</li></ul></div>
     <div class="card" style="flex:1"><h2>Commercial model</h2><ul><li>Licensed VLM with batched serving</li><li>Detector and grouping retrained on synthetic and licensed data</li><li>Explanation caching per figure</li></ul></div>
     <div class="card" style="flex:1"><h2>Validation</h2><ul><li>One-course pilot with an instructor</li><li>Human-rated explanations</li><li>LMS (LTI) integration for department licences</li></ul></div>
   </div>
-  <div class="foot"><span>docs/business.md §8–§9</span><span>11</span></div>
+  <div class="foot"><span>docs/business.md §8–§9</span><span>12</span></div>
   <aside class="notes">[0:28] Next. In the short term: keep the graph's "no arrow" answer when the detector is confident, which removes half the failures, improve recall on crossing arrows, read arrow labels like yes and no as arrow relations, so flowcharts get questions about what flows along each arrow, and add PDF input. For a commercial product: a licensed model with batched serving, and detectors retrained on synthetic data. And to validate it: a pilot in one course with an instructor, human-rated explanations, and LMS integration.</aside>
 </section>
 
