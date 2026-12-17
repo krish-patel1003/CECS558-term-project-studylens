@@ -72,14 +72,15 @@
       <div class="card"><div class="stat amber">80%</div>
       <div class="statlab">of the time, a plain VLM gives the <b>textbook</b> answer when the figure's arrows say otherwise (our counterfactual test, 166 questions)</div></div>
     </div>
-    <div style="flex:1">
-      <p>A physiology student uploads the instructor's quiz version of a heart-circulation figure, with one arrow reversed, and asks: <i>“Can you get from the right atrium to the left ventricle by following the arrows?”</i></p>
-      <p>The model answers <b>“Yes”</b>, the textbook circuit, although the reversed arrow breaks the path. With every arrow reversed, it still says blood leaves the right ventricle for the <b>lungs</b>; the figure says the right atrium.</p>
-      <p class="muted">The answer is fluent, so the student does not notice. Reversed arrows in pathways, cycles and flowcharts become exam errors, most often on instructor-modified figures.</p>
+    <div style="flex:1.15">
+      <img class="fig" src="../../data/demo_set/raas_openstax.png" style="width:100%; border-radius:10px; border:1px solid #d9dee8">
+      <p style="font-size:15pt; margin:0.1in 0 0.06in">A physiology student asks about this OpenStax figure: <i>“What points to Aldosterone?”</i></p>
+      <p style="font-size:15pt; margin:0.04in 0"><span class="amber"><b>Plain AI:</b></span> “Widespread vasoconstriction.” <span class="muted">Wrong arrow.</span></p>
+      <p style="font-size:15pt; margin:0.04in 0"><b style="color:var(--blue)">The figure:</b> Adrenal cortex to secrete → Aldosterone.</p>
     </div>
   </div>
-  <div class="foot"><span>Sources: Hou et al. 2025 [1]; results/counterfactual_eval.json</span><span>2</span></div>
-  <aside class="notes">[0:35] The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. A physiology student checking an instructor's circulation figure, with one arrow reversed, asks whether you can get from the right atrium to the left ventricle. The model says yes, the textbook circuit, even though the reversed arrow breaks the path. Students can't see that happening, because the answer sounds right.</aside>
+  <div class="foot"><span>Sources: Hou et al. 2025 [1]; results/counterfactual_eval.json; figure: OpenStax Anatomy &amp; Physiology, CC BY 4.0</span><span>2</span></div>
+  <aside class="notes">[0:35] The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. Here's a real example. A physiology student gives this OpenStax figure of the renin-angiotensin-aldosterone system to a plain vision model and asks what points to aldosterone. It answers widespread vasoconstriction, which is a different arrow. The figure says the adrenal cortex. Students can't see that happening, because the answer sounds right.</aside>
 </section>
 
 <!-- 3 -->
@@ -147,7 +148,7 @@
 1. (0:00–0:10) Landing page, “Model: qwen2.5-vl-3b” badge. Say: “This is StudyLens running with the real model on my laptop. I'll try three real figures from three subjects.”
 2. (0:10–0:45) PHYSIOLOGY. The OpenStax renin–angiotensin–aldosterone figure is pasted in and extracted. Ask: “Is there a path from Angiotensin I to Aldosterone?” Say: “The green box is computed from the graph: Angiotensin I, the enzyme reaction, Angiotensin II, the adrenal cortex, aldosterone. Every part the explanation mentions links back to the figure.” The path animates and a part is spotlighted.
 3. (0:45–0:55) Compare with plain AI runs on the same question. Say: “On this one the plain model also says yes, but only StudyLens shows which arrows prove it.”
-4. (0:55–1:25) CELL BIOLOGY. The MAPK signalling cascade is dropped onto the page. Two arrows come out reversed (MAPK → MEK and RAS → EGFR); I delete them. Say: “Extraction isn't perfect, so I can fix the graph, and everything after this uses my corrected version.” Ask: “Which proteins are upstream of MAPK?” Answer: EGFR, GTP, GTP-RAS and MEK.
+4. (0:55–1:25) CELL BIOLOGY. The MAPK signalling cascade is dropped onto the page. One arrow comes out pointing backwards (MAPK → MEK); I delete it. Say: “Extraction isn't perfect, so I can fix the graph, and everything after this uses my corrected version.” Ask: “Which proteins are upstream of MAPK?” Answer: EGFR, RAS, GTP, GTP-RAS and MEK.
 5. (1:25–1:55) COMPUTER SCIENCE. Online Boutique microservices, picked from the demo menu. Ask: “Which entities have no incoming arrows?” The first answer wrongly includes payment, because one arrow was read the wrong way. I remove payment → email, add checkout → payment, and ask again: now only loadgenerator. Say: “One wrong arrow changes the answer, and fixing it fixes the answer.”
 6. (1:55–2:35) Make a quiz. Point at “Question style: System / architecture (detected)”. Say: “The quiz is worded for this kind of diagram, and every answer key is computed from the graph, never the model.” A wrong answer shows the arrows that prove the right one. Switch the style, make a new quiz, save it as notes.
 7. (2:35–2:55) Open History. Say: “My session stays in this browser.” The physiology figure and its question come back instantly with no model call; save its notes as Markdown.

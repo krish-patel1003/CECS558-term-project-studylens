@@ -11,7 +11,7 @@ Hi, I'm Krish Patel, and I built StudyLens on my own for this course. StudyLens 
 
 ## 2. AI reads the labels and guesses the arrows  (0:35)
 
-The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. A physiology student checking an instructor's circulation figure, with one arrow reversed, asks whether you can get from the right atrium to the left ventricle. The model says yes, the textbook circuit, even though the reversed arrow breaks the path. Students can't see that happening, because the answer sounds right.
+The problem. Vision-language models read the labels in a diagram almost perfectly, but they get the arrows wrong. Across nine models, entities were recognised 87 percent of the time and relations only 59. Worse, they answer from memory. In my counterfactual test, where I reversed the arrows in well-known diagrams, the plain model gave the textbook answer 80 percent of the time. Here's a real example. A physiology student gives this OpenStax figure of the renin-angiotensin-aldosterone system to a plain vision model and asks what points to aldosterone. It answers widespread vasoconstriction, which is a different arrow. The figure says the adrenal cortex. Students can't see that happening, because the answer sounds right.
 
 ## 3. Students studying diagrams alone, and their TAs  (0:20)
 
@@ -35,7 +35,7 @@ DEMO VIDEO: reports/final/studylens_app_demo.mp4 (3:09, silent, recorded with th
 
 3. (0:45–0:55) Compare with plain AI runs on the same question. Say: “On this one the plain model also says yes, but only StudyLens shows which arrows prove it.”
 
-4. (0:55–1:25) CELL BIOLOGY. The MAPK signalling cascade is dropped onto the page. Two arrows come out reversed (MAPK → MEK and RAS → EGFR); I delete them. Say: “Extraction isn't perfect, so I can fix the graph, and everything after this uses my corrected version.” Ask: “Which proteins are upstream of MAPK?” Answer: EGFR, GTP, GTP-RAS and MEK.
+4. (0:55–1:25) CELL BIOLOGY. The MAPK signalling cascade is dropped onto the page. One arrow comes out pointing backwards (MAPK → MEK); I delete it. Say: “Extraction isn't perfect, so I can fix the graph, and everything after this uses my corrected version.” Ask: “Which proteins are upstream of MAPK?” Answer: EGFR, RAS, GTP, GTP-RAS and MEK.
 
 5. (1:25–1:55) COMPUTER SCIENCE. Online Boutique microservices, picked from the demo menu. Ask: “Which entities have no incoming arrows?” The first answer wrongly includes payment, because one arrow was read the wrong way. I remove payment → email, add checkout → payment, and ask again: now only loadgenerator. Say: “One wrong arrow changes the answer, and fixing it fixes the answer.”
 
