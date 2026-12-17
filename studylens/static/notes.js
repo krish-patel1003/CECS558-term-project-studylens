@@ -27,7 +27,7 @@ const SLNotes = (() => {
   const mdEsc = (s) => String(s ?? "").replace(/([\\`*_[\]<>|#])/g, "\\$1");
   const htmlEsc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const labelOf = (g, id) => (g?.nodes || []).find((n) => n.id === id)?.label ?? id;
-  const arrowText = (g, e) => `${labelOf(g, e.source)} → ${labelOf(g, e.target)}`;
+  const arrowText = (g, e) => `${labelOf(g, e.source)} → ${labelOf(g, e.target)}` + (e.relation && e.relation !== "points_to" ? ` (labelled “${e.relation}”)` : "");
   const PROV = { graph: "from the scene graph", located: "located by the model (approximate)" };
   const refNote = (x) => x.kind === "part" ? (PROV[x.provenance] || "part") : x.kind === "flow" ? `flow of ${x.edges?.length || x.arrows?.length || 0} arrows` : "arrow";
   const opText = (q) => !q ? "" : q.op === "none" ? "" : `${q.negate ? "NOT " : ""}${q.op}(${[q.x, q.y].filter(Boolean).join(", ")})`;

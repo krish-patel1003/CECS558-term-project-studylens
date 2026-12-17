@@ -259,9 +259,17 @@ function renderGraph() {
   }
   graph.edges.forEach((e, i) => {
     const li = document.createElement("li");
-    li.innerHTML = `<span><span class="eid">e${i + 1}</span> ${esc(label(e.source))} → ${esc(label(e.target))}</span><button title="remove this arrow">✕</button>`;
+    const rel = hasRel(e) ? e.relation : "";
+    li.innerHTML = `<span><span class="eid">e${i + 1}</span> ${esc(label(e.source))} → ${esc(label(e.target))}`
+      + ` <button type="button" class="rel ${rel ? "" : "none"}" title="${rel ? "The label written on this arrow: click to change it" : "Add the label written on this arrow (yes/no, task, …)"}">${rel ? esc(rel) : "+ label"}</button></span>`
+      + `<button class="del" title="remove this arrow">✕</button>`;
     if (evidence.has(`${e.source}->${e.target}`)) li.className = "ev";
-    li.querySelector("button").onclick = () => { graph.edges.splice(i, 1); markEdited(); };
+    li.querySelector(".del").onclick = () => { graph.edges.splice(i, 1); markEdited(); };
+    li.querySelector(".rel").onclick = () => {
+      const v = prompt(`Label on the arrow ${label(e.source)} → ${label(e.target)} (empty = no label):`, rel);
+      if (v === null) return;
+      e.relation = v.trim() || "points_to"; if (!v.trim()) e.label_bbox = null; markEdited();
+    };
     el.append(li);
   });
   for (const sel of [$("addSrc"), $("addTgt")]) {
@@ -282,8 +290,13 @@ $("addEdge").onclick = () => {
   if (!graph) return;
   const s = $("addSrc").value, t = $("addTgt").value;
   if (s === t || graph.edges.some((e) => e.source === s && e.target === t)) return;
-  graph.edges.push({ source: s, target: t, relation: "points_to", confidence: null }); markEdited();
+  const r = $("addRel").value.trim();
+  graph.edges.push({ source: s, target: t, relation: r || "points_to", confidence: null, label_bbox: null });
+  $("addRel").value = ""; markEdited();
 };
+
+// an arrow's relation is "points_to" unless a label is written on it ("yes", "Query", "task")
+function hasRel(e) { return !!e.relation && e.relation !== "points_to"; }
 
 function center(b) { return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; }
 function clip(b, tx, ty) {
@@ -315,6 +328,12 @@ function drawOverlay() {
     const [bx, by] = center(b.bbox), [ax, ay] = center(a.bbox);
     const p = clip(a.bbox, bx, by), q = clip(b.bbox, ax, ay);
     out += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${ev ? "#e5484d" : "#2f6fde"}" stroke-opacity="${ev ? 1 : 0.55}" stroke-width="${ev ? sw * 2.2 : sw}" marker-end="url(#${ev ? "ahE" : "ah"})"/>`;
+    if (hasRel(e) && e.label_bbox) { // the label read from the image: frame the printed word
+      const [x1, y1, x2, y2] = e.label_bbox, pd = sw * 1.5;
+      out += `<rect class="rellab" x="${x1 - pd}" y="${y1 - pd}" width="${x2 - x1 + 2 * pd}" height="${y2 - y1 + 2 * pd}" rx="${pd * 2}" fill="rgba(107,63,196,.08)" stroke="#6b3fc4" stroke-width="${sw * 0.8}"><title>${esc(e.relation)}: label of ${esc(label(e.source))} → ${esc(label(e.target))}</title></rect>`;
+    } else if (hasRel(e)) { // a label typed in: write it mid-arrow
+      out += `<text class="rellab" x="${(p[0] + q[0]) / 2}" y="${(p[1] + q[1]) / 2}" text-anchor="middle" dominant-baseline="middle" font-size="${Math.max(11, W / 65)}" fill="#6b3fc4" stroke="#fff" stroke-width="${Math.max(3, W / 300)}" paint-order="stroke" font-weight="700">${esc(e.relation)}</text>`;
+    }
   }
   if (focus) {
     const byId2 = Object.fromEntries(graph.nodes.map((n) => [n.id, n]));

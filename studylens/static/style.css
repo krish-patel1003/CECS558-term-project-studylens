@@ -49,6 +49,9 @@ nav .tab.active { background:#eef2ff; color:var(--accent); font-weight:600; }
 .panel.wide { grid-column:1 / -1; }
 #tab-eval { grid-template-columns:1fr; }
 textarea { width:100%; font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; margin-top:6px; }
+button.rel { font-size:12px; padding:0 7px; margin-left:4px; border-radius:999px; border:1px solid #c9b6ee; background:#f4effc; color:#6b3fc4; cursor:pointer; font-weight:600; }
+button.rel.none { opacity:0; border-style:dashed; font-weight:normal; }
+#edges li:hover button.rel.none, button.rel.none:focus { opacity:.8; }
 .eid { font-family:ui-monospace,Menlo,monospace; color:var(--muted); font-size:12px; }
 #answer.grounded { border-color:#a6d8b8; background:var(--okbg); }
 #answer.unsupported { border-color:#f2c98a; background:var(--warnbg); }
