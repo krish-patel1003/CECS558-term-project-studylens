@@ -109,24 +109,26 @@ def health():
 
 @app.get("/api/samples")
 def samples():
+    out = []
+    demo = settings.demo_dir / "manifest.json"
+    if demo.exists():  # the demo set first: real figures, with questions checked to give a computed fact
+        out += [{"file": d["file"], "title": d["title"], "group": "Demo set (real figures)",
+                 "example_questions": d["example_questions"][:4]} for d in json.loads(demo.read_text())["diagrams"]]
     path = settings.synthetic_dir / "manifest.json"
-    if not path.exists():
-        return {"samples": []}
-    manifest = json.loads(path.read_text())
-    return {
-        "samples": [
-            {"file": d["file"], "title": d["title"], "example_questions": [q["question"] for q in d["questions"]][:4]}
-            for d in manifest["diagrams"]
-        ]
-    }
+    if path.exists():
+        out += [{"file": d["file"], "title": d["title"], "group": "Synthetic test diagrams",
+                 "example_questions": [q["question"] for q in d["questions"]][:4]}
+                for d in json.loads(path.read_text())["diagrams"]]
+    return {"samples": out}
 
 
 @app.get("/api/samples/{name}")
 def sample_image(name: str):
-    path = (settings.synthetic_dir / name).resolve()
-    if path.parent != settings.synthetic_dir.resolve() or path.suffix != ".png" or not path.exists():
-        raise HTTPException(404, "sample not found")
-    return FileResponse(path)
+    for folder in (settings.demo_dir, settings.synthetic_dir):
+        path = (folder / name).resolve()
+        if path.parent == folder.resolve() and path.suffix in (".png", ".jpg") and path.exists():
+            return FileResponse(path)
+    raise HTTPException(404, "sample not found")
 
 
 async def _read_upload(file: UploadFile) -> bytes:

@@ -1,0 +1,17 @@
+{
+ "note": "Demo set: real figures checked in the app (main, arrow detector + grouping model). Listed first in the sample menu. Questions below each give a computed fact. See README.md.",
+ "diagrams": [
+  {"file": "microservices_online_boutique.png", "title": "Demo · Microservices (Online Boutique)",
+   "example_questions": ["Is there a path from loadgenerator to Redis cache?", "What does checkout point to?",
+                         "Which entities lead to Redis cache, directly or indirectly?", "Which entities have no incoming arrows?"]},
+  {"file": "food_chain_reversed.png", "title": "Demo · Food chain with reversed arrows (key moment)",
+   "example_questions": ["What eats the grasshopper?", "What does the grasshopper eat?", "Is there an arrow from Grass to Grasshopper?",
+                         "Which entities have no incoming arrows?"]},
+  {"file": "git_cicd_whiteboard.png", "title": "Demo · Git CI/CD workflow (whiteboard)",
+   "example_questions": ["Is there a path from FEATURE to PRODUCTION?", "What comes right after CI TESTS?",
+                         "Which entities lead to STAGING, directly or indirectly?", "Is there a path from PRODUCTION to FEATURE?"]},
+  {"file": "raas_openstax.png", "title": "Demo · Renin–angiotensin–aldosterone system (OpenStax)",
+   "example_questions": ["Is there a path from Angiotensin I to Aldosterone?", "What points to Aldosterone?",
+                         "Is there a path from Aldosterone to Angiotensin I?", "Which entities lead to Aldosterone, directly or indirectly?"]}
+ ]
+}

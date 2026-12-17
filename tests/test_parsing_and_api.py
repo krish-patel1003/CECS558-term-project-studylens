@@ -205,3 +205,14 @@ def test_static_history_and_notes_scripts_are_served_before_app():
     assert i_hist < i_notes < i_app
     for n in ("history", "notes"):
         assert client.get(f"/static/{n}.js").status_code == 200
+
+
+def test_demo_set_is_listed_first_and_served():
+    s = client.get("/api/samples").json()["samples"]
+    demo = json.loads((settings.demo_dir / "manifest.json").read_text())["diagrams"]
+    assert [x["file"] for x in s[: len(demo)]] == [d["file"] for d in demo]
+    assert all(x["group"].startswith("Demo set") and x["example_questions"] for x in s[: len(demo)])
+    for d in demo:
+        r = client.get(f"/api/samples/{d['file']}")
+        assert r.status_code == 200 and r.content[:4] == b"\x89PNG"
+    assert client.get("/api/samples/..%2Fmanifest.json").status_code == 404

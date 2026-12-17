@@ -47,6 +47,7 @@ class Settings:
     # Interpreter of the separate PaddleOCR environment used by the E1 baseline (see docs/code_guide.md)
     ocr_python: str = str(ROOT / os.environ.get("OCR_PYTHON", "external/venv-ocr/bin/python"))  # relative to the repo root
     synthetic_dir: Path = ROOT / "data" / "synthetic"
+    demo_dir: Path = ROOT / "data" / "demo_set"  # real figures checked for the demo, listed first
 
 
 settings = Settings()

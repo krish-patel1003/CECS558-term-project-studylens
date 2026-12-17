@@ -33,7 +33,9 @@ async function init() {
   } catch { $("backend").textContent = "backend unreachable"; }
   const s = await (await fetch("/api/samples")).json();
   for (const smp of s.samples) {
-    const o = document.createElement("option"); o.value = smp.file; o.textContent = smp.title; $("samples").append(o);
+    let grp = [...$("samples").children].find((c) => c.tagName === "OPTGROUP" && c.label === (smp.group || "Samples"));
+    if (!grp) { grp = document.createElement("optgroup"); grp.label = smp.group || "Samples"; $("samples").append(grp); }
+    const o = document.createElement("option"); o.value = smp.file; o.textContent = smp.title; grp.append(o);
   }
   $("samples").onchange = async (e) => {
     if (!e.target.value) return;
